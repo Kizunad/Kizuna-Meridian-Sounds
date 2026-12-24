@@ -184,6 +184,9 @@
 | ambience/pines_a.ogg | tools/synth.py（ambience.pines，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
 | ambience/waterfall/near_a.ogg | tools/synth.py（ambience.waterfall.near，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
 | ambience/waterfall/far_a.ogg | tools/synth.py（ambience.waterfall.far，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/furnace/smolder_a.ogg | tools/synth.py（ambience.furnace.smolder，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/furnace/smolder_b.ogg | tools/synth.py（ambience.furnace.smolder，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/furnace/smolder_c.ogg | tools/synth.py（ambience.furnace.smolder，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
 | restraint/shackle/close_a.ogg | tools/synth.py（restraint.shackle.close，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
 | restraint/shackle/close_b.ogg | tools/synth.py（restraint.shackle.close，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
 | restraint/shackle/close_c.ogg | tools/synth.py（restraint.shackle.close，变体 3） | 本项目 | 自制合成，未用任何外部素材 |

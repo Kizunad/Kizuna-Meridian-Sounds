@@ -14,9 +14,9 @@ OUT = ROOT / 'src/main/resources/assets/meridian_sounds/sounds'
 EVENTS = {}
 
 
-def event(name, n, zh, en, when, loop=0):
+def event(name, n, zh, en, when, loop=0, overlap=0):
     def deco(fn):
-        EVENTS[name] = dict(fn=fn, n=n, zh=zh, en=en, when=when, loop=loop)
+        EVENTS[name] = dict(fn=fn, n=n, zh=zh, en=en, when=when, loop=loop, overlap=overlap)
         return fn
     return deco
 
@@ -811,6 +811,16 @@ def _(r, v):
     return tfnoise(r, 11.1, lambda t, f: band(f, 300, .9), n=2048, hop=512) * slow(r, 11.1, 1.5, .2)
 
 
+@event('ambience.furnace.smolder', 3, '丹炉闷烧', 'Furnace smolders', '丹炉、药釜炼着时；每 80 刻放一次，首尾各 1 秒交叠', overlap=1.0)
+def _(r, v):
+    d = 5.1; m = drift(r, d, 1.6, .3)
+    # 炉膛里闷着的火：低频滚动，加铜炉壁的两处共鸣
+    x = tfnoise(r, d, lambda t, f: m(t) * (band(f, 150, .8) + .8 * band(f, pick(v, 232, 224, 240), .07) + .35 * band(f, pick(v, 545, 560, 530), .08)), n=2048, hop=512)
+    x = x / np.std(x) * slow(r, d, 9, .22)
+    b = lpf(bubbles(r, d, 26, 260, 900), 1100)[:len(x)]                   # 药液微沸，隔着炉盖
+    return x + .55 * b / np.std(b) * slow(r, d, 2, .35)
+
+
 # ---------- 镣铐和零碎 ----------
 def links(rng, dur, n, spread, lo=1500, hi=4200, env=lambda k: 1.0):
     """粗铁链：比锁子甲的环大，音低，余音稍长。"""
@@ -1250,6 +1260,10 @@ def render(job):
         k = int(e['loop'] * FS); w = np.linspace(0, np.pi / 2, k)
         y = hpf(x, 35)[int(.1 * FS):]; z = y[:-k].copy(); z[:k] = z[:k] * np.sin(w) + y[-k:] * np.cos(w)
         x = z * 10 ** ((-26 - loudness(z)) / 20)
+    elif e['overlap']:                                # 定时接播件：首尾等功率淡入淡出，前后两次交叠时响度不塌
+        k = int(e['overlap'] * FS); w = np.linspace(0, np.pi / 2, k)
+        x = hpf(x, 35)[int(.1 * FS):]; x *= 10 ** ((-26 - loudness(x)) / 20)
+        x[:k] *= np.sin(w); x[-k:] *= np.cos(w)
     else:
         x = finish(x, fade_out=.3 if len(x) > 2.5 * FS else .03)
     p = path(name, i)

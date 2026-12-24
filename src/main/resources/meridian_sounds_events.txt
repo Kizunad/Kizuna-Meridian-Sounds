@@ -68,6 +68,7 @@ ambience.bamboo
 ambience.pines
 ambience.waterfall.near
 ambience.waterfall.far
+ambience.furnace.smolder
 restraint.shackle.close
 restraint.shackle.open
 restraint.chain.rattle

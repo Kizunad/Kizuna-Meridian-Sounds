@@ -531,6 +531,14 @@
       "meridian_sounds:ambience/waterfall/far_a"
     ]
   },
+  "ambience.furnace.smolder": {
+    "subtitle": "subtitles.meridian_sounds.ambience.furnace.smolder",
+    "sounds": [
+      "meridian_sounds:ambience/furnace/smolder_a",
+      "meridian_sounds:ambience/furnace/smolder_b",
+      "meridian_sounds:ambience/furnace/smolder_c"
+    ]
+  },
   "restraint.shackle.close": {
     "subtitle": "subtitles.meridian_sounds.restraint.shackle.close",
     "sounds": [
