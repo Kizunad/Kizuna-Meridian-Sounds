@@ -1243,6 +1243,1189 @@ def _(r, v):
     return x
 
 
+# ---------- 神兵 ----------
+# 十二件各一套：声音跟料走（陨铁、寒玉、雷击木、赤铜、建木、龙骨、灵泉），来历见神兵的特效单。命中声是整声，不用再叠普通命中声。
+CHIP = np.array([1, 1.53, 2.2])
+
+
+def ringing(r, dur, f, ring, parts=(1, 2.01, 3.02, 5.1), amps=(1, .35, .18, .08), beat=.0015):
+    """磬、玉一类的清音：泛音少而整，收得慢。"""
+    return modes(r, dur, f * np.array(parts), [ring / p ** .7 for p in parts], amps, attack=.002, beat=beat)
+
+
+def specks(r, dur, n, lo, hi, a, b, ring=.02, drift=0.0):
+    """细碎的亮点：星屑、霜晶。a、b 定疏密的走向，drift 为正时越往后音越高。"""
+    x = silence(dur + .15)
+    for _ in range(n):
+        k = r.beta(a, b); f = min(14000, r.uniform(lo, hi) * 2 ** (drift * k))
+        put(x, modes(r, .12, f * CHIP, [ring, ring * .6, ring * .4], [1, .5, .25]), dur * k, r.uniform(.15, 1) * (1 - .6 * k))
+    return x
+
+
+def embers(r, dur, n, lo=1500, hi=6000, a=1.2, b=2.4):
+    """火星噼啪。"""
+    x = silence(dur + .05)
+    for _ in range(n):
+        k = r.beta(a, b)
+        put(x, tick(r, .015, .002, r.uniform(lo, hi), .5), dur * k, r.uniform(.2, 1.2) * (1 - .5 * k))
+    return x
+
+
+def arcs(r, dur, rate, fade=.6):
+    """电弧：一簇簇尖响。"""
+    x = silence(dur + .05); t = 0.0
+    while t < dur:
+        for _ in range(r.integers(3, 9)):
+            put(x, tick(r, .012, .0015, r.uniform(2500, 7500), .7), min(dur, t + r.exponential(.01)), r.uniform(.3, 1.2) * (1 - fade * t / dur))
+        t += r.exponential(rate)
+    return x
+
+
+def knock(r, f, ring=.05, g=1.0):
+    """木头磕一下。"""
+    return g * modes(r, .3, f * np.array([1, 1.9, 2.9, 4.6]), [ring, ring * .6, ring * .35, ring * .2], [1, .8, .5, .3])
+
+
+def clack(r, f, g=1.0):
+    """骨头碰骨头：比木头脆、比石头空。"""
+    return g * (modes(r, .14, f * np.array([1, 1.71, 2.62, 4.1]), [.02, .013, .008, .004], [1, .8, .6, .3]) + .35 * tick(r, .14, .004, f * 1.8))
+
+
+def leaves(r, dur, peak, fc=4200):
+    return rustle(r, tfnoise(r, dur, lambda t, f: band(f, fc, .6) * bell(t, peak, peak * .5, (dur - peak) * .35)), 90, 1.0)
+
+
+def pull(d, power=.8, stop=.015):
+    return lambda t: (t / d) ** power * np.minimum(1, (d - t) / stop)
+
+
+def push(d):
+    return lambda t: np.minimum(1, t / .02) * (1 - .7 * t / d)
+
+
+def level(x, rms):
+    return x * rms / (np.std(x) + 1e-9)
+
+
+# 坠星：陨铁长剑，正。清、长，一声到底
+@event('divine.falling_star.draw', 2, '坠星出鞘', 'Falling Star rings free', '神兵坠星（陨铁长剑）出鞘')
+def _(r, v):
+    d = pick(v, .36, .44); x = silence(2.3)
+    put(x, scrape(r, d, 2800, pick(v, 7200, 6600), 880, pull(d)), 0, .55)
+    put(x, steel(r, .8, pick(v, 880, 830), .16, .7), d, .3)
+    put(x, ringing(r, 1.9, pick(v, 1318, 1245), .62), d - .01, .34)             # 磬尾
+    return room(r, put(x, specks(r, .5, 7, 5200, 7800, 1.2, 1.5, .05, .4), d, .06))
+
+
+@event('divine.falling_star.sheathe', 2, '坠星归鞘', 'Falling Star comes to rest', '神兵坠星收回鞘里')
+def _(r, v):
+    d = pick(v, .4, .48); x = silence(1.2)
+    put(x, scrape(r, d, 5600, 1900, 880, push(d)), 0, .5)
+    put(x, tick(r, .08, .012, 1000, .9), d, 1.2); put(x, thump(r, .12, 240, 150, .03), d, .4)
+    return room(r, put(x, ringing(r, .6, pick(v, 988, 932), .13), d + .004, .3))  # 金口轻合
+
+
+@event('divine.falling_star.swing', 3, '坠星划过', 'Falling Star streaks', '神兵坠星挥动')
+def _(r, v):
+    d, p = pick(v, .36, .44, .32), pick(v, .13, .18, .1); t = tt(.75); x = silence(.75)
+    put(x, swish(r, d, p, 900, pick(v, 4600, 3900, 5400), .5, 2.3, whistle=1.0), 0, 1.0)
+    f = pick(v, 1318, 1175, 1480) * (1 + .05 * bell(t, p, .05, .08))          # 剑身自己的一线清音，过了刀风还留一点
+    tone = np.sin(2 * np.pi * np.cumsum(f) / FS) * bell(t, p, .04, .14)
+    put(x, level(tone, .35 * np.std(x)), 0)
+    return put(x, level(specks(r, .4, 9, 4200, 6000, 1.3, 1.6, .03, .7), .2 * np.std(x)), p)
+
+
+@event('divine.falling_star.hit', 3, '坠星斩中', 'Falling Star bites', '神兵坠星打中人')
+def _(r, v):
+    x = silence(1.2)
+    put(x, tfnoise(r, .2, lambda t, f: band(f, 4400 - 10000 * t, .6) * bell(t, .02, .008, .04)), 0, 1.7)
+    put(x, thump(r, .2, pick(v, 220, 195, 245), 90, .045), .01, .7); put(x, wet(r, .16, 1400), .02, .18)
+    put(x, ringing(r, .9, pick(v, 1318, 1175, 1480), .2), .004, .2)
+    return put(x, specks(r, .55, 14, 3800, 5600, 1.1, 2.2, .035, .9), .02, .14)  # 星屑往上散
+
+
+# 荧惑：陨铁长剑，邪。双锋，两声总差一点
+@event('divine.baleful_star.draw', 2, '荧惑出鞘', 'Baleful Star slides out', '神兵荧惑（陨铁长剑）出鞘')
+def _(r, v):
+    d = pick(v, .46, .56); x = silence(2.0)
+    put(x, level(creak(r, d * .7, 40, 70, [310, 720, 1500], .02), .05), 0)    # 铁擦漆木
+    put(x, scrape(r, d, 1700, pick(v, 7600, 7000), 620, pull(d, 1.3)), 0, .9)
+    f = pick(v, 740, 690)                                                     # 两锋先后离鞘，隔小二度
+    put(x, ringing(r, 1.3, f * 2, .34, beat=.004), d, .24); put(x, ringing(r, 1.3, f * 2.12, .38, beat=.004), d + pick(v, .07, .09), .26)
+    return room(r, put(x, steel(r, .6, f, .12, .7), d, .25))
+
+
+@event('divine.baleful_star.sheathe', 2, '荧惑归鞘', 'Baleful Star goes dark', '神兵荧惑收回鞘里')
+def _(r, v):
+    d = pick(v, .42, .5); x = silence(1.1)
+    put(x, scrape(r, d, 5200, 1100, 620, push(d)), 0, .7)
+    put(x, tick(r, .06, .008, 1700, .7), d, 1.1); put(x, steel(r, .35, 1480, .05, .5), d, .3)
+    put(x, thump(r, .3, 120, 62, .09), d, .5)                                 # 光灭时闷闷一沉
+    return room(r, x)
+
+
+@event('divine.baleful_star.swing', 3, '荧惑裂风', 'Baleful Star tears the air', '神兵荧惑挥动')
+def _(r, v):
+    d, p, gap = pick(v, .36, .42, .32), pick(v, .13, .17, .1), pick(v, .055, .07, .045); x = silence(.75)
+    put(x, swish(r, d, p, 500, pick(v, 3300, 2800, 3900), .5, 2.4, whistle=1.3, body=.5, rough=.5), 0, 1.0)
+    put(x, swish(r, d, p, 700, pick(v, 4500, 3900, 5300), .3, 2.8, whistle=1.6, rough=.5), gap, .55)     # 副锋晚一步
+    return put(x, level(embers(r, .4, 16, 900, 3200), .22 * np.std(x)), p)
+
+
+@event('divine.baleful_star.hit', 3, '荧惑撕开皮肉', 'Baleful Star rends', '神兵荧惑打中人')
+def _(r, v):
+    gap = pick(v, .05, .065, .04); x = silence(.95)
+    for at, g, fc in ((0, 1, 3300), (gap, .7, 4300)):
+        put(x, tfnoise(r, .2, lambda t, f: band(f, fc - 8500 * t, .55) * bell(t, .02, .008, .045)), at, 1.7 * g)
+        put(x, thump(r, .2, pick(v, 190, 170, 210), 72, .055), at + .008, .7 * g)
+    put(x, wet(r, .28, pick(v, 1000, 900, 1150)), .03, .28)
+    put(x, ringing(r, .5, pick(v, 1400, 1300, 1520), .09), 0, .1); put(x, ringing(r, .5, pick(v, 1484, 1378, 1611), .09), gap, .1)
+    return put(x, embers(r, .5, 22, 700, 2800, 1.1, 2.0), .06, .3)
+
+
+# 潮骨：龙骨刀。低，带水和骨头
+@event('divine.tide_bone.draw', 2, '潮骨出鞘', 'Tide Bone stirs', '神兵潮骨（龙骨刀）出鞘')
+def _(r, v):
+    d = pick(v, .32, .4); x = silence(1.5)
+    put(x, scrape(r, d, 1100, pick(v, 3400, 3000), 430, pull(d, .6, .01)), 0, .8)
+    put(x, steel(r, .7, pick(v, 460, 415), .13, .55), d, .4)
+    g = hum(r, 1.1, lambda t: pick(v, 74, 66) * (1 + .12 * np.exp(-t / .2)), ends(1.1, .12, .7), 10, .012)       # 底下一声骨头响
+    put(x, level(g * slow(r, 1.1, 32, .8), .09), .12)
+    for i in range(5):                                                        # 骨节一节节松开
+        put(x, clack(r, pick(v, 620, 560) * 1.09 ** i, .22), .08 + i * d / 5)
+    return room(r, x)
+
+
+@event('divine.tide_bone.sheathe', 2, '潮骨归鞘', 'Tide Bone settles', '神兵潮骨收回鞘里')
+def _(r, v):
+    d = pick(v, .28, .35); x = silence(1.1)
+    put(x, scrape(r, d, 2800, 800, 430, push(d)), 0, .6)
+    put(x, thump(r, .15, 210, 105, .035), d, .9); put(x, tick(r, .08, .012, 1000), d, 1.3)
+    put(x, ringing(r, .4, pick(v, 2350, 2200), .06, (1, 2.76, 5.2)), d + pick(v, .11, .14), .22)                   # 玉环磕柄
+    return room(r, x)
+
+
+@event('divine.tide_bone.swing', 3, '潮骨卷浪', 'Tide Bone rolls like surf', '神兵潮骨挥动')
+def _(r, v):
+    d, p = pick(v, .46, .54, .4), pick(v, .18, .24, .14); x = silence(.95)
+    put(x, swish(r, d, p, 300, pick(v, 1900, 1600, 2300), .75, 1.8, body=1.0), 0, 1.0)
+    foam = rustle(r, tfnoise(r, .8, lambda t, f: band(f, 3600 - 2600 * t, .7) * bell(t, p + .08, .05, .2)), 70, .7)                 # 浪头碎开退下去
+    return put(x, level(foam, .55 * np.std(x)), 0)
+
+
+@event('divine.tide_bone.hit', 3, '潮骨劈落', 'Tide Bone chops down', '神兵潮骨打中人')
+def _(r, v):
+    x = silence(.9)
+    put(x, tfnoise(r, .2, lambda t, f: band(f, 2700 - 7000 * t, .65) * bell(t, .022, .009, .05)), 0, 1.5)
+    put(x, thump(r, .35, pick(v, 170, 150, 190), 60, .075), .006, .9); put(x, clack(r, pick(v, 540, 480, 610)), .004, .7)
+    put(x, clack(r, pick(v, 830, 760, 920)), .05, .3); put(x, wet(r, .2, 950), .03, .25)
+    return put(x, rustle(r, tfnoise(r, .5, lambda t, f: band(f, 2400, .7) * bell(t, .07, .03, .12)), 120, 1.0), .03, .45)       # 骨粉扑开
+
+
+# 扶桑枝：建木弓。活的木头
+@event('divine.living_bough.draw', 2, '扶桑枝醒来', 'Living Bough wakes', '神兵扶桑枝（建木弓）取到手里')
+def _(r, v):
+    d = pick(v, .55, .7); x = silence(1.3)
+    put(x, level(creak(r, d, 18, pick(v, 48, 40), pick(v, [390, 930, 1700], [340, 850, 1600]), .035), .08), 0)
+    put(x, level(leaves(r, .7, .4), .025), d - .3)
+    return put(x, ringing(r, .7, pick(v, 659, 587), .2), d, .1)
+
+
+@event('divine.living_bough.sheathe', 2, '扶桑枝松下来', 'Living Bough eases', '神兵扶桑枝收起')
+def _(r, v):
+    d = pick(v, .4, .5); x = silence(1.1)
+    put(x, level(creak(r, d, 42, 12, pick(v, [360, 880, 1600], [320, 800, 1500]), .035), .07), 0)
+    put(x, knock(r, pick(v, 300, 270), .05), d, .25)
+    return put(x, level(leaves(r, .6, .15, 3800), .04), d + .02)
+
+
+@event('divine.living_bough.pull', 2, '扶桑枝拉满', 'Living Bough bends', '神兵扶桑枝开弓')
+def _(r, v):
+    d = pick(v, .8, 1.0); x = silence(d + .15)
+    put(x, level(creak(r, d, 16, pick(v, 62, 52), pick(v, [460, 1090, 1950], [410, 990, 1800]), .03), .08), 0)
+    put(x, level(hum(r, d, lambda t: pick(v, 165, 147) * 2 ** (.58 * t / d), lambda t: (t / d) ** 1.8 * np.clip((d - t) / .06, 0, 1), 5), .035), 0)  # 光一路亮到弓梢
+    return put(x, level(leaves(r, d, d * .8, 4600), .012), 0)
+
+
+@event('divine.living_bough.release', 3, '扶桑枝弦响', 'Living Bough sings', '神兵扶桑枝放箭')
+def _(r, v):
+    x = silence(1.0); f = pick(v, 110, 123, 98)
+    put(x, pluck(r, .8, f, pick(v, .965, .96, .97), .5), 0, 1.0); put(x, tick(r, .06, .007, 1500, 1.0), 0, 1.1)
+    put(x, knock(r, pick(v, 420, 455, 385), .06), .002, .35)
+    put(x, swish(r, .32, .04, 1000, pick(v, 3900, 4300, 3500), .45, 1.6, whistle=.6), .01, .8)
+    return put(x, level(leaves(r, .5, .12), .03), .06)
+
+
+@event('divine.living_bough.hit', 3, '扶桑箭没入', 'A living arrow sinks in', '神兵扶桑枝的箭打中')
+def _(r, v):
+    x = silence(.9)
+    put(x, tick(r, .05, .006, 2500, .9), 0, 1.7); put(x, thump(r, .18, pick(v, 280, 250, 310), 110, .03, .015), .003, .6)
+    put(x, knock(r, pick(v, 520, 470, 580), .035), .002, .4); put(x, cracks(r, .16, 7, 2300), .012, .35)          # 崩几根木屑
+    put(x, wet(r, .1, 1100), .02, .15)
+    return put(x, level(leaves(r, .5, .12, 5000), .022), .12)
+
+
+# 霜信：寒玉细剑。玉声，短、凉
+JADE = (1, 2.76, 5.4, 8.9)
+
+
+def jade(r, dur, f, ring):
+    return ringing(r, dur, f, ring, JADE, (1, .5, .25, .1), beat=.001)
+
+
+@event('divine.frost_letter.draw', 2, '霜信出鞘', 'Frost Letter chills the air', '神兵霜信（寒玉细剑）出鞘')
+def _(r, v):
+    d = pick(v, .3, .38); x = silence(1.7)
+    put(x, scrape(r, d, 4200, pick(v, 9000, 8300), 1400, pull(d, 1.0)), 0, .4)
+    put(x, jade(r, 1.1, pick(v, 1760, 1661), .3), d, .4)
+    return room(r, put(x, specks(r, .8, 26, 3400, 8200, 1.4, 1.8, .025), d * .5, .12))       # 鞘口结霜
+
+
+@event('divine.frost_letter.sheathe', 2, '霜信归鞘', 'Frost Letter stills', '神兵霜信收回鞘里')
+def _(r, v):
+    d = pick(v, .34, .42); x = silence(1.0)
+    put(x, scrape(r, d, 7800, 3000, 1400, push(d)), 0, .4); put(x, tick(r, .05, .006, 2100, .8), d, 1.0)
+    put(x, jade(r, .5, pick(v, 1318, 1245), .07), d, .45)
+    return room(r, put(x, cracks(r, .25, 5, 3300), d + .05, .1))
+
+
+@event('divine.frost_letter.swing', 3, '霜信掠过', 'Frost Letter whispers past', '神兵霜信挥动')
+def _(r, v):
+    d, p = pick(v, .28, .34, .24), pick(v, .1, .14, .08); x = silence(.75)
+    put(x, swish(r, d, p, 1600, pick(v, 6800, 5900, 7800), .4, 2.4, whistle=1.5), 0, 1.0)
+    return put(x, level(specks(r, .45, 24, 4200, 9500, 1.2, 1.9, .016), .3 * np.std(x)), p)
+
+
+@event('divine.frost_letter.hit', 3, '霜信刺骨', 'Frost Letter freezes the wound', '神兵霜信打中人')
+def _(r, v):
+    x = silence(1.0)
+    put(x, tick(r, .05, .005, 3400, .8), 0, 1.7); put(x, thump(r, .15, pick(v, 300, 270, 330), 130, .028), .004, .5)
+    put(x, tfnoise(r, .14, lambda t, f: band(f, 4800 - 14000 * t, .5) * bell(t, .02, .008, .03)), 0, 1.3)
+    put(x, jade(r, .5, pick(v, 1760, 1568, 1976), .08), .002, .25)
+    return put(x, cracks(r, .55, pick(v, 16, 20, 13), 3000), .04, .3)         # 伤口上结冰，喀喀往外爬
+
+
+# 惊蛰：雷击木古剑。阴天还会响
+@event('divine.waking_thunder.draw', 2, '惊蛰出鞘', 'Waking Thunder crackles awake', '神兵惊蛰（雷击木古剑）出鞘')
+def _(r, v):
+    d = pick(v, .4, .5); x = silence(1.8)
+    put(x, scrape(r, d, 1900, pick(v, 5200, 4700), 690, pull(d, .7)), 0, .7); put(x, steel(r, .9, pick(v, 690, 640), .2, .6), d, .4)
+    put(x, arcs(r, .55, .05), d * .6, .5)
+    return room(r, put(x, level(tfnoise(r, 1.1, lambda t, f: band(f, 95, .6) * bell(t, .25, .12, .3)) * slow(r, 1.1, 11, .7), .07), d))          # 远处滚一声闷雷
+
+
+@event('divine.waking_thunder.sheathe', 2, '惊蛰归鞘', 'Waking Thunder falls silent', '神兵惊蛰收回鞘里')
+def _(r, v):
+    d = pick(v, .34, .42); x = silence(1.0)
+    put(x, scrape(r, d, 4400, 1300, 690, push(d)), 0, .6); put(x, arcs(r, d, .09, .2), 0, .22)
+    put(x, knock(r, pick(v, 340, 305), .05), d, .7); put(x, tick(r, .08, .012, 900), d, 1.3)
+    return room(r, put(x, arcs(r, .05, .02), d + .16, .3))                    # 最后一点火花
+
+
+@event('divine.waking_thunder.swing', 3, '惊蛰带电', 'Waking Thunder sparks', '神兵惊蛰挥动')
+def _(r, v):
+    d, p = pick(v, .36, .42, .32), pick(v, .14, .18, .11); x = silence(.65)
+    put(x, swish(r, d, p, 600, pick(v, 3700, 3200, 4300), .6, 2.0, whistle=.5, body=.3), 0, 1.0)
+    return put(x, level(arcs(r, .32, .03, .8), .5 * np.std(x)), p - .04)
+
+
+@event('divine.waking_thunder.hit', 3, '惊蛰炸响', 'Waking Thunder strikes', '神兵惊蛰打中人')
+def _(r, v):
+    x = silence(1.1)
+    put(x, tick(r, .3, .045, pick(v, 620, 540, 720), 1.3), 0, 2.4); put(x, tick(r, .03, .002, 5200), 0, 2.0)
+    put(x, thump(r, .4, pick(v, 160, 145, 178), 58, .08), 0, .7); put(x, arcs(r, .4, .035, .8), .01, .7)
+    put(x, tfnoise(r, .15, lambda t, f: band(f, 3000 - 7000 * t, .6) * bell(t, .02, .008, .04)), .004, .9)
+    return put(x, level(tfnoise(r, .8, lambda t, f: band(f, 110, .6) * bell(t, .12, .05, .22)) * slow(r, .8, 14, .7), .08), .1)
+
+
+# 流火：陨铁雁翎刀。刀背上有火星跟着
+@event('divine.flowing_ember_yi.draw', 2, '流火出鞘', 'Flowing Ember kindles', '神兵流火（陨铁雁翎刀）出鞘')
+def _(r, v):
+    d = pick(v, .26, .33); x = silence(1.4)
+    put(x, scrape(r, d, 1500, pick(v, 4600, 4100), 540, pull(d, .5, .01)), 0, .9); put(x, steel(r, .9, pick(v, 587, 540), .2, .65), d, .45)
+    put(x, level(rustle(r, tfnoise(r, .7, lambda t, f: (band(f, 320, .8) + .5 * band(f, 1300, .8)) * bell(t, .08, .03, .16)), 30, .7), .07), d - .05)  # 腾地一下着了
+    return room(r, put(x, embers(r, .7, 20), d, .25))
+
+
+@event('divine.flowing_ember_yi.sheathe', 2, '流火入鞘', 'Flowing Ember is banked', '神兵流火收回鞘里')
+def _(r, v):
+    d = pick(v, .24, .3); x = silence(1.0)
+    put(x, scrape(r, d, 3400, 950, 540, push(d)), 0, .7); put(x, thump(r, .15, 230, 120, .035), d, .9); put(x, tick(r, .08, .012, 1200), d, 1.4)
+    return room(r, put(x, level(tfnoise(r, .5, lambda t, f: band(f, 5200, .6) * bell(t, .03, .015, .13)), .03), d + .02))     # 火气嗤地灭掉
+
+
+@event('divine.flowing_ember_yi.swing', 3, '流火拖尾', 'Flowing Ember trails sparks', '神兵流火挥动')
+def _(r, v):
+    d, p = pick(v, .38, .46, .34), pick(v, .15, .2, .12); x = silence(.85)
+    put(x, swish(r, d, p, 450, pick(v, 2700, 2300, 3200), .7, 1.9, whistle=.5, body=.6), 0, 1.0)
+    f = rustle(r, tfnoise(r, .7, lambda t, g: (band(g, 380, .8) + .4 * band(g, 1500, .8)) * bell(t, p + .07, .05, .13)), 32, .8)
+    put(x, level(f, .45 * np.std(x)), 0)
+    return put(x, level(embers(r, .5, 30, 2200, 7500), .3 * np.std(x)), p)
+
+
+@event('divine.flowing_ember_yi.hit', 3, '流火灼开', 'Flowing Ember sears', '神兵流火打中人')
+def _(r, v):
+    x = silence(1.0)
+    put(x, tfnoise(r, .2, lambda t, f: band(f, 3200 - 8000 * t, .6) * bell(t, .022, .009, .045)), 0, 1.7)
+    put(x, thump(r, .25, pick(v, 200, 180, 225), 78, .055), .01, .8); put(x, steel(r, .4, pick(v, 587, 540, 640), .06, .6), 0, .2)
+    put(x, level(rustle(r, tfnoise(r, .8, lambda t, f: band(f, 5600, .6) * bell(t, .08, .03, .18)), 80, .5), .035), .02)       # 皮肉滋的一声
+    return put(x, embers(r, .5, 18), .03, .4)
+
+
+# 燎原：地火赤铜枪。铜声厚、火声大
+def copper(r, dur, f, ring):
+    return modes(r, dur, f * np.array([1, 2.0, 2.42, 3.01, 4.2, 5.4]), [ring, ring * .8, ring * .6, ring * .5, ring * .3, ring * .2], [1, .7, .6, .45, .3, .2], attack=.0015, beat=.006)
+
+
+def blaze(r, dur, peak, fall, fc=240):
+    return rustle(r, tfnoise(r, dur, lambda t, f: (band(f, fc, .9) + .45 * band(f, fc * 4, .9)) * bell(t, peak, peak * .4, fall)), 26, .7)
+
+
+@event('divine.prairie_fire.draw', 2, '燎原横枪', 'Prairie Fire is leveled', '神兵燎原（赤铜枪）取到手里')
+def _(r, v):
+    at = pick(v, .3, .36); x = silence(1.8)
+    put(x, swish(r, .4, .18, 220, 900, .6, 1.5, body=.8), 0, .7)
+    put(x, copper(r, 1.3, pick(v, 294, 262), .4), at, .35); put(x, tick(r, .07, .01, 1100), at, 1.2)              # 手掌拍住枪杆，铜身嗡一声
+    return room(r, put(x, level(blaze(r, .9, .14, .22), .08), at))
+
+
+@event('divine.prairie_fire.sheathe', 2, '燎原收枪', 'Prairie Fire is grounded', '神兵燎原收起')
+def _(r, v):
+    x = silence(1.3)
+    put(x, swish(r, .3, .12, 200, 700, .6, 1.5, body=.8), 0, .5); at = pick(v, .24, .29)
+    put(x, thump(r, .25, 150, 70, .06), at, .9); put(x, tick(r, .08, .012, 700), at, 1.6)                         # 枪尾顿地
+    put(x, copper(r, .7, pick(v, 220, 196), .15), at, .35)
+    return room(r, put(x, embers(r, .5, 9, 900, 3000), at + .05, .25))
+
+
+@event('divine.prairie_fire.swing', 3, '燎原卷火', 'Prairie Fire roars around', '神兵燎原挥动')
+def _(r, v):
+    d, p = pick(v, .52, .62, .34), pick(v, .22, .28, .11); x = silence(1.0)
+    put(x, swish(r, d, p, 220, pick(v, 1200, 1000, 1900), .6, 1.6, body=1.1, rough=.2), 0, 1.0)
+    put(x, level(blaze(r, .95, p + .05, pick(v, .18, .22, .13)), .8 * np.std(x)), 0)
+    return put(x, level(embers(r, .5, 14, 1200, 4800), .2 * np.std(x)), p)
+
+
+@event('divine.prairie_fire.hit', 3, '燎原贯入', 'Prairie Fire burns through', '神兵燎原打中人')
+def _(r, v):
+    x = silence(1.2)
+    put(x, tick(r, .05, .006, 2200, .9), 0, 1.8); put(x, thump(r, .3, pick(v, 230, 205, 255), 75, .06, .02), .003, .8)
+    put(x, tick(r, .1, .016, 640, .7), .003, 1.2); put(x, copper(r, .6, pick(v, 294, 262, 330), .1), 0, .25)
+    return put(x, put(level(blaze(r, 1.0, .09, .2, 210), .15), embers(r, .6, 22), .05, .4), .015)                # 枪尖上轰地一团火
+
+
+# 撑云：建木长棍。木声圆，会长
+@event('divine.cloud_prop.draw', 2, '撑云舒展', 'Cloud Prop stretches', '神兵撑云（建木长棍）取到手里')
+def _(r, v):
+    d = pick(v, .5, .62); x = silence(1.4)
+    put(x, level(creak(r, d, 60, 20, pick(v, [250, 610, 1180], [220, 560, 1080]), .04), .07), 0)                  # 抽长一截
+    put(x, knock(r, pick(v, 196, 175), .12), d, .8); put(x, tick(r, .06, .009, 800), d, 1.0)
+    return room(r, put(x, level(hum(r, .7, lambda t: pick(v, 98, 87) * (1 + .5 * np.clip(t / .5, 0, 1)), ends(.7, .3, .3), 4), .03), .1))
+
+
+@event('divine.cloud_prop.sheathe', 2, '撑云顿地', 'Cloud Prop taps the ground', '神兵撑云收起')
+def _(r, v):
+    x = silence(.9); f = pick(v, 185, 165)
+    put(x, knock(r, f, .1), 0, .8); put(x, thump(r, .2, 140, 72, .05), 0, .7); put(x, tick(r, .06, .009, 650), 0, 1.2)
+    put(x, knock(r, f * 1.03, .07), pick(v, .13, .16), .25)
+    return room(r, put(x, level(leaves(r, .5, .15, 3200), .015), .1))
+
+
+@event('divine.cloud_prop.swing', 3, '撑云扫过', 'Cloud Prop sweeps', '神兵撑云挥动')
+def _(r, v):
+    d, p = pick(v, .58, .7, .42), pick(v, .26, .33, .17); x = swish(r, d, p, 160, pick(v, 820, 680, 1150), .55, 1.5, body=1.8, rough=.15)
+    t = tt(len(x) / FS); turn = np.cumsum(pick(v, 11, 9, 14) * (.6 + .8 * bell(t, p, .15, .15))) / FS             # 一圈圈抡圆了
+    x *= .55 + .6 * np.abs(np.sin(np.pi * turn))
+    return put(np.concatenate([x, silence(.1)]), level(leaves(r, d, p, 3000), .12 * np.std(x)), 0)
+
+
+@event('divine.cloud_prop.hit', 3, '撑云砸实', 'Cloud Prop lands', '神兵撑云打中人')
+def _(r, v):
+    x = silence(.8)
+    put(x, thump(r, .4, pick(v, 175, 155, 195), pick(v, 62, 55, 70), .075), 0, .9); put(x, tick(r, .12, .02, pick(v, 460, 400, 540), .9), 0, 2.0)
+    put(x, knock(r, pick(v, 262, 233, 294), .08), 0, .55)                     # 打实了，棍身空空地应一声
+    return room(r, put(x, cracks(r, .1, 4, 1500), .01, .15))
+
+
+# 寒：寒玉月牙短戟。脆、凉，像冰
+@event('divine.cold_halberd.draw', 2, '冰锥折断', 'An icicle snaps', '神兵寒（一对短戟里的寒玉那把）出鞘')
+def _(r, v):
+    d = pick(v, .2, .24); x = silence(1.3)
+    put(x, scrape(r, d, 3800, 8600, 1500, pull(d)), 0, .3)
+    put(x, tick(r, .05, .004, pick(v, 3000, 3400), .7), d, 1.5); put(x, cracks(r, .16, 6, 3600), d + .005, .5)       # 一折
+    put(x, jade(r, .9, pick(v, 2093, 1976), .16), d + .01, .4)
+    return room(r, put(x, specks(r, .55, 12, 3600, 8600, 1.2, 2, .022), d + .08, .14))      # 碎碴往下掉
+
+
+@event('divine.cold_halberd.sheathe', 2, '冰口合拢', 'The ice closes', '神兵寒收回鞘里')
+def _(r, v):
+    d = pick(v, .26, .31); x = silence(1.0)
+    put(x, scrape(r, d, 7200, 2600, 1500, push(d)), 0, .35)
+    put(x, tick(r, .06, .009, 1900, .7), d, 1.0); put(x, jade(r, .4, pick(v, 1047, 988), .05), d, .5)
+    return room(r, put(x, cracks(r, .3, pick(v, 9, 7), 2700), d + .03, .22))                # 冰一路结上
+
+
+@event('divine.cold_halberd.swing', 3, '寒戟掠过', 'A cold crescent sweeps by', '神兵寒挥动')
+def _(r, v):
+    d, p = pick(v, .27, .32, .23), pick(v, .1, .13, .08); x = silence(.7)
+    put(x, swish(r, d, p, 1200, pick(v, 5400, 4800, 6100), .45, 2.1, whistle=.9), 0, 1.0)
+    return put(x, level(cracks(r, .3, 9, 4200), .22 * np.std(x)), p + .02)
+
+
+@event('divine.cold_halberd.hit', 3, '寒戟凿裂', 'Ice splits the flesh', '神兵寒打中人')
+def _(r, v):
+    x = silence(.9)
+    put(x, tfnoise(r, .13, lambda t, f: band(f, 4400 - 14000 * t, .55) * bell(t, .014, .006, .028)), 0, 1.4)
+    put(x, thump(r, .16, pick(v, 280, 300, 260), 110, .035), .004, .7)
+    put(x, jade(r, .5, pick(v, 1568, 1480, 1661), .08), .004, .3); put(x, cracks(r, .35, 12, 3000), .015, .35)
+    return put(x, wet(r, .14, 1500), .03, .15)
+
+
+# 暑：赤铜月牙短戟。烧红的铜，闷、烫
+@event('divine.heat_halberd.draw', 2, '热铜一响', 'Hot copper rings', '神兵暑（一对短戟里的赤铜那把）出鞘')
+def _(r, v):
+    d = pick(v, .22, .27); x = silence(1.4)
+    put(x, scrape(r, d, 1500, 4000, 600, pull(d)), 0, .35)
+    put(x, tick(r, .06, .007, 1300, .7), d, 1.1); put(x, copper(r, 1.0, pick(v, 440, 415), .3), d, .6)                # 敲一下
+    put(x, thump(r, .15, 210, 120, .04), d, .35)
+    return room(r, put(x, embers(r, .6, 12), d + .05, .22))
+
+
+@event('divine.heat_halberd.sheathe', 2, '热气一嘶', 'Heat hisses out', '神兵暑收回鞘里')
+def _(r, v):
+    d = pick(v, .28, .33); x = silence(1.25)
+    put(x, scrape(r, d, 3400, 1000, 600, push(d)), 0, .4)
+    put(x, tick(r, .07, .01, 850, .7), d, 1.1); put(x, copper(r, .4, pick(v, 294, 277), .07), d, .5)
+    hiss = tfnoise(r, .7, lambda t, f: band(f, 5200 - 2600 * t, .7) * bell(t, .05, .025, .2))
+    return room(r, put(x, level(hiss, .55 * np.std(x)), d + .03))
+
+
+@event('divine.heat_halberd.swing', 3, '暑戟卷热', 'A hot crescent rolls past', '神兵暑挥动')
+def _(r, v):
+    d, p = pick(v, .32, .37, .28), pick(v, .13, .16, .11); x = silence(.8)
+    put(x, swish(r, d, p, 340, pick(v, 1900, 1650, 2200), .7, 1.7, body=.6), 0, 1.0); s = np.std(x)
+    return put(x, level(embers(r, .4, pick(v, 16, 13, 19)), .25 * s), p)
+
+
+@event('divine.heat_halberd.hit', 3, '暑戟烙下', 'Hot copper brands', '神兵暑打中人')
+def _(r, v):
+    x = silence(1.0)
+    put(x, tfnoise(r, .15, lambda t, f: band(f, 2700 - 8000 * t, .6) * bell(t, .02, .008, .035)), 0, 1.3)
+    put(x, thump(r, .2, pick(v, 200, 215, 185), 75, .05), .004, .9); put(x, copper(r, .5, pick(v, 392, 370, 415), .09), .006, .3)
+    sear = tfnoise(r, .5, lambda t, f: band(f, 4300, .8) * bell(t, .06, .03, .14))
+    put(x, level(sear, .4 * np.std(x)), .04)                                                # 皮肉烫着的嘶声
+    return put(x, embers(r, .35, 9), .05, .25)
+
+
+# 游脊：龙骨九节鞭。九节，一节一声
+def nine(r, at, f, step=1.05, g=.5):
+    """九节脊骨挨个响，at(i) 给第 i 节的时刻。"""
+    x = silence(at(8) + .3)
+    for i in range(9):
+        put(x, clack(r, f * step ** i * r.uniform(.98, 1.02)), at(i) + r.uniform(0, .008), g * r.uniform(.7, 1))
+    return x
+
+
+@event('divine.spine_whip.draw', 2, '游脊抖开', 'Wandering Spine uncoils', '神兵游脊（九节鞭）取到手里')
+def _(r, v):
+    d = pick(v, .5, .62); x = silence(d + .7)
+    put(x, nine(r, lambda i: d * (i / 8) ** .7, pick(v, 640, 580), 1.06), 0, 1.0)
+    put(x, clack(r, pick(v, 430, 390)), d + .06, .9)                          # 末节坠到底，绷直
+    return room(r, put(x, thump(r, .15, 200, 110, .03), d + .06, .4))
+
+
+@event('divine.spine_whip.sheathe', 2, '游脊盘起', 'Wandering Spine curls up', '神兵游脊收起')
+def _(r, v):
+    d = pick(v, .55, .68); x = silence(d + .5)
+    put(x, nine(r, lambda i: d * (i / 8) ** 1.3, pick(v, 900, 830), .94, .4), 0, 1.0)
+    y = rustle(r, tfnoise(r, d, lambda t, f: band(f, 2300, .5) * np.sin(np.pi * t / d)), 70, .8)                   # 自己往一处盘
+    return room(r, put(x, level(y, .02), 0))
+
+
+@event('divine.spine_whip.swing', 3, '游脊甩出', 'Wandering Spine lashes', '神兵游脊挥动')
+def _(r, v):
+    d, p = pick(v, .46, .54, .4), pick(v, .22, .27, .18); x = silence(.8)
+    put(x, swish(r, d, p, 260, pick(v, 2900, 2500, 3400), .45, 2.1, whistle=.9, body=.5), 0, 1.0); s = np.std(x)
+    put(x, level(nine(r, lambda i: p * (i / 8) ** .8, pick(v, 760, 690, 840), 1.05), .4 * s), 0)
+    return put(x, tick(r, .05, .004, pick(v, 3000, 2700, 3400), 1.1), p + .03, 14 * s if v < 2 else 9 * s)       # 鞭梢脆响
+
+
+@event('divine.spine_whip.hit', 3, '游脊抽中', 'Wandering Spine cracks down', '神兵游脊打中人')
+def _(r, v):
+    x = silence(.8)
+    put(x, tick(r, .05, .005, 3200, 1.1), 0, 2.6); put(x, thump(r, .2, pick(v, 260, 235, 290), 95, .04), .002, .6)
+    put(x, tick(r, .08, .012, 900, .8), .002, 1.4)
+    for i in range(pick(v, 5, 6, 4)):                                         # 后几节跟着砸上来
+        put(x, clack(r, pick(v, 700, 640, 780) * r.uniform(.85, 1.2)), .025 + i * .032, .55 * .72 ** i)
+    return put(x, wet(r, .12, 1300), .02, .15)
+
+
+# 摇光：建木扇。扇骨、风和一点暖光
+def ribs(r, dur, n, f, up=True):
+    x = silence(dur + .15)
+    for i in range(n):
+        k = i / (n - 1)
+        put(x, knock(r, f * (1 + (.35 * k if up else -.25 * k)), .012), dur * k ** (.8 if up else 1.2), .35 + .3 * k)
+        put(x, tick(r, .02, .003, 2600), dur * k ** (.8 if up else 1.2), .5)
+    return x
+
+
+@event('divine.swaying_light.draw', 2, '摇光展开', 'Swaying Light unfolds', '神兵摇光（建木扇）打开')
+def _(r, v):
+    d = pick(v, .16, .21); x = silence(1.3)
+    put(x, ribs(r, d, 13, pick(v, 900, 820)), 0, .8); put(x, tick(r, .06, .008, 1300, .9), d, 2.2)               # 唰，啪
+    put(x, level(leaves(r, .35, .12, 3600), .05), 0)
+    return room(r, put(x, ringing(r, .9, pick(v, 1047, 988), .26, (1, 1.5, 2.01, 3.0), (1, .5, .4, .15)), d, .14))
+
+
+@event('divine.swaying_light.sheathe', 2, '摇光合拢', 'Swaying Light folds', '神兵摇光合上')
+def _(r, v):
+    d = pick(v, .14, .18); x = silence(.6)
+    put(x, ribs(r, d, 13, pick(v, 1150, 1040), False), 0, .7); put(x, knock(r, pick(v, 620, 560), .03), d, .9)
+    return room(r, put(x, tick(r, .05, .007, 1500, .8), d, 1.8))
+
+
+@event('divine.swaying_light.swing', 3, '摇光扇风', 'Swaying Light stirs a breeze', '神兵摇光挥动')
+def _(r, v):
+    d, p = pick(v, .46, .56, .4), pick(v, .17, .22, .14); x = silence(.9)
+    put(x, swish(r, d, p, 280, pick(v, 1300, 1100, 1600), .95, 1.2, body=.8, rough=.35), 0, 1.0); s = np.std(x)
+    put(x, level(leaves(r, d, p, 3400), .3 * s), .02)
+    f = pick(v, 1047, 932, 1175)                                              # 叶子的光晃一晃：两个轻音前后叠着
+    return put(x, level(put(np.pad(ringing(r, .5, f, .1), (0, 4410)), ringing(r, .5, f * 1.5, .1), .06, .7), .16 * s), p)
+
+
+@event('divine.swaying_light.hit', 3, '摇光拍中', 'Swaying Light slaps home', '神兵摇光打中人')
+def _(r, v):
+    x = silence(.9)
+    put(x, tick(r, .07, .01, pick(v, 1400, 1250, 1600), .9), 0, 2.4); put(x, thump(r, .15, pick(v, 300, 270, 330), 130, .03), 0, .5)
+    put(x, ribs(r, .05, 6, pick(v, 850, 780, 940)), .006, .6)
+    put(x, level(blaze(r, .6, .06, .1, 420), .05), .02)                       # 扇着了一下
+    return put(x, ringing(r, .7, pick(v, 1047, 932, 1175), .16, (1, 1.5, 2.01), (1, .5, .3)), .01, .13)
+
+
+# 照水：灵泉淬匕首。短，带水滴
+def drop(r, f, g=1.0):
+    """一滴水：音高往上挑。"""
+    t = tt(.16); y = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.1 * t / .06 * (t < .06) + 1.1 * (t >= .06))) / FS)
+    return tail(g * y * np.exp(-t / .028) * (1 - np.exp(-t / .002)))
+
+
+@event('divine.spring_mirror.draw', 2, '照水离鞘', 'Spring Mirror slips out', '神兵照水（灵泉淬匕首）出鞘')
+def _(r, v):
+    d = pick(v, .15, .19); x = silence(1.1)
+    put(x, scrape(r, d, 3000, pick(v, 7400, 6800), 1150, pull(d, .9, .008)), 0, .6); put(x, steel(r, .5, pick(v, 1244, 1175), .1, .7), d, .3)
+    put(x, drop(r, pick(v, 980, 900)), d + .13, .45)
+    return room(r, put(x, drop(r, pick(v, 1250, 1150)), d + pick(v, .27, .31), .22), .12, .2)
+
+
+@event('divine.spring_mirror.sheathe', 2, '照水归鞘', 'Spring Mirror settles', '神兵照水收回鞘里')
+def _(r, v):
+    d = pick(v, .14, .18); x = silence(.8)
+    put(x, scrape(r, d, 5600, 2100, 1150, push(d)), 0, .5); put(x, tick(r, .05, .007, 1700, .8), d, 1.4)
+    return room(r, put(x, drop(r, pick(v, 640, 580)), d + .07, .5), .12, .2)
+
+
+@event('divine.spring_mirror.swing', 3, '照水一闪', 'Spring Mirror flashes', '神兵照水挥动')
+def _(r, v):
+    d, p = pick(v, .2, .25, .17), pick(v, .07, .09, .055); x = silence(.55)
+    put(x, swish(r, d, p, 1300, pick(v, 5400, 4700, 6200), .4, 2.2, whistle=.9), 0, 1.0); s = np.std(x)
+    y = bubbles(r, .3, 26, 700, 2600, lambda k: (1 - k) ** 1.5)               # 甩出去一串水珠
+    return put(x, level(y, .4 * s), p)
+
+
+@event('divine.spring_mirror.hit', 3, '照水没入', 'Spring Mirror slides in', '神兵照水打中人')
+def _(r, v):
+    x = silence(.75)
+    put(x, tick(r, .04, .005, 2900, .9), 0, 1.7); put(x, tick(r, .08, .012, 780, .7), .003, 1.1); put(x, thump(r, .13, pick(v, 330, 300, 365), 140, .025, .012), .003, .45)
+    put(x, tfnoise(r, .1, lambda t, f: band(f, 2200 - 9000 * t, .5) * bell(t, .02, .008, .025)), .005, 1.0)
+    put(x, drop(r, pick(v, 760, 690, 840)), .07, .4)
+    return put(x, drop(r, pick(v, 1100, 1000, 1220)), pick(v, .18, .21, .16), .18)
+
+
+# ---------- 功法各式 ----------
+# 一式一声，照剪辑的节拍做：时长和里头各段的时刻对着动作，变体只换音色、不挪时刻。接线时刻见交付的对照表。
+def jian(r, dur, *segs):
+    """剑走的一路：segs 每段 (起点, 长, 峰, 低频, 高频, 响度, 哨音, 低风)。"""
+    x = silence(dur)
+    for at, d, p, lo, hi, g, wh, body in segs:
+        put(x, swish(r, d, p, lo, hi, .5, 1.9, whistle=wh, body=body), at, g)
+    return x
+
+
+def puff(r, d, k=1.0, out=True, peak=.35):
+    """口鼻的气：呼暗吸亮。"""
+    f1, f2, f3, tilt = (720, 1250, 2500, .5) if out else (480, 1750, 2900, 0)
+    return tfnoise(r, d, lambda t, f: bell(t, d * peak, d * peak * .45, d * (1 - peak) * .38) * (f / 1000) ** -tilt *
+                   (band(f, f1 * k, .2) + .75 * band(f, f2 * k, .16) + .45 * band(f, f3 * k, .16) + .05))
+
+
+def sleeve(r, d, peak, rate=20, fc=900):
+    x = tfnoise(r, d, lambda t, f: bell(t, peak, peak * .45, (d - peak) * .35) * (band(f, fc, .8) + .4 * band(f, fc * 3, .6)))
+    return x * (.3 + np.maximum(0, np.sin(2 * np.pi * np.cumsum(rate * slow(r, d, 9, .25)) / FS)) ** 2)
+
+
+def sole(r, fc=430, g=1.0):
+    """鞋底落地。"""
+    return g * (tick(r, .1, .016, fc, .9) + .25 * np.pad(thump(r, .09, 150, 80, .03), (0, 441))[:4410])
+
+
+def mix(x, y, at, k, ref=None):
+    """按参照件的强弱混入。"""
+    return put(x, level(y, k * np.std(x if ref is None else ref)), at)
+
+
+# 太极剑：缓式没有破风声，各配各的
+@event('form.taiji.opening', 3, '起势开合', 'Arms open and close', '太极剑·起势；出手前 0.6 秒起')
+def _(r, v):
+    k = pick(v, 1, .9, 1.12)
+    x = jian(r, 1.1, (0, .5, .2, 200, 700 * k, .7, 0, .9), (.36, .55, .24, 260, 1000 * k, 1.0, 0, 1.3))
+    mix(x, sleeve(r, .9, .3, 11, 700 * k), .05, .5); return mix(x, puff(r, .5, k), .5, .3)
+
+
+@event('form.taiji.close_sword', 3, '上步合剑', 'Sword gathered and thrust', '太极剑·上步合剑；出手前 0.5 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1)
+    x = jian(r, .85, (.3, .32, .19, 900, 3600 * k, 1.0, .7, 0)); s = np.std(x)
+    put(x, tick(r, .06, .009, 820 * k, .8), .08, 9 * s); put(x, knock(r, 520 * k, .02), .08, 2.2 * s)          # 掌心接住剑柄
+    return put(x, sole(r, 460), .22, 5 * s)
+
+
+@event('form.taiji.point_way', 3, '仙人指路', 'Sword points afar', '太极剑·仙人指路；出手前 0.45 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); d = 1.0; t = tt(d)
+    x = jian(r, 1.15, (.1, .55, .35, 1100, 4300 * k, 1.0, .5, 0))
+    f = (1500 + 900 * np.clip(t / .45, 0, 1)) * k                             # 剑尖远远指出去，一线细音留在后头
+    return mix(x, np.sin(2 * np.pi * np.cumsum(f) / FS) * bell(t, .45, .16, .22), .02, .4)
+
+
+@event('form.taiji.swallow_right', 3, '燕子回抄', 'Swallow skims back', '太极剑·燕子抄水（右）；出手前 0.5 秒起')
+def _(r, v):
+    k = pick(v, 1, .9, 1.12)
+    x = jian(r, .95, (0, .34, .12, 420, 2100 * k, .7, .2, .4), (.28, .42, .22, 500, 2900 * k, 1.0, .4, .5))
+    return mix(x, rustle(r, tfnoise(r, .6, lambda t, f: band(f, 3300, .6) * bell(t, .3, .14, .13)), 110, .9), .15, .45)       # 贴地带起的草屑
+
+
+@event('form.taiji.small_star', 3, '小魁星上挑', 'Sword flicks upward', '太极剑·小魁星；出手前 0.4 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); d = .5
+    x = silence(.95)
+    put(x, tfnoise(r, d, lambda t, f: bell(t, .38, .13, .04) * band(f, 700 * k * 2 ** (2.6 * np.clip(t / .4, 0, 1)), .45)), 0, 1.0)            # 一路往上收在高处
+    return mix(x, steel(r, .5, 1650 * k, .11, .7), .39, .5)                   # 剑尖一颤
+
+
+@event('form.taiji.great_star', 3, '大魁星劈落', 'Sword held high, then falls', '太极剑·大魁星；出手前 0.7 秒起')
+def _(r, v):
+    k = pick(v, 1, .9, 1.1)
+    x = jian(r, 1.2, (.5, .42, .2, 380, 2600 * k, 1.0, .35, 1.1)); s = np.std(x)
+    mix(x, sleeve(r, .45, .2, 16, 800), 0, .35, x.copy()); put(x, sole(r, 340), .68, 9 * s)
+    return put(x, thump(r, .3, 150, 62, .07), .68, 2.5 * s)                   # 跟着一踏
+
+
+@event('form.taiji.bees_to_wood', 3, '送蜂入林', 'Sword hums around behind', '太极剑·送蜂入林；出手前 0.65 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); d = 1.05; t = tt(d)
+    x = jian(r, 1.15, (0, .5, .25, 500, 1700 * k, .5, 0, .3), (.3, .6, .35, 600, 3000 * k, 1.0, .3, .3))
+    buzz = signal.sawtooth(2 * np.pi * np.cumsum(k * (205 + 60 * bell(t, .62, .2, .15) + 7 * np.sin(2 * np.pi * 9 * t))) / FS)
+    return mix(x, bpf(buzz, 380, 2600) * bell(t, .58, .24, .16), 0, .3)       # 蜂鸣似的剑颤，绕到身后
+
+
+@event('form.taiji.dragon_tail', 3, '乌龙摆尾', 'Sword sways aside', '太极剑·乌龙摆尾；出手前 0.45 秒起')
+def _(r, v):
+    k = pick(v, 1, .9, 1.12)
+    x = jian(r, 1.1, (.08, .6, .36, 260, 1500 * k, 1.0, .15, 1.2)); t = tt(1.1)
+    x *= 1 + .5 * np.sin(2 * np.pi * 7 * t) * (t > .42) * np.exp(-(t - .42) / .25)                                # 尾巴甩两下才停
+    return mix(x, sleeve(r, .6, .35, 8, 520 * k), .1, .4)
+
+
+@event('form.taiji.goose_draw', 3, '射雁抽剑', 'Sword drawn back across', '太极剑·射雁抽剑；出手前 0.35 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1)
+    x = silence(.85); put(x, sole(r, 520), .05, 1.3)                          # 退步坐身
+    put(x, scrape(r, .42, 5600 * k, 2300 * k, 980, lambda t: bell(t, .2, .08, .09)), .12, .55)                    # 抽着割过去
+    return put(x, swish(r, .45, .24, 700, 2500 * k, .45, 2.0), .1, .9)
+
+
+@event('form.taiji.crane_wings', 3, '白鹤展翅', 'Crane spreads both wings', '太极剑·白鹤双展翅；出手前 0.4 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.12)
+    x = jian(r, 1.0, (.12, .5, .28, 600, 2200 * k, 1.0, .2, .3), (.15, .5, .28, 1500, 4800 * k, .55, .4, 0))
+    return mix(x, sleeve(r, .8, .36, 27, 1500 * k), .08, .7)                  # 两翅扑开，羽声细密
+
+
+@event('form.taiji.fence_step', 3, '左右拦扫', 'Sword wards left and right', '太极剑·左右拦扫；出手前 0.5 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1)
+    x = jian(r, .95, (0, .22, .09, 700, 2400 * k, .7, .3, .2), (.19, .22, .09, 800, 2900 * k, .8, .3, .2), (.36, .36, .15, 500, 2000 * k, 1.0, .2, .7))
+    s = np.std(x); put(x, sole(r, 480), .1, 4 * s); return put(x, sole(r, 430), .3, 4 * s)
+
+
+@event('form.taiji.lift_way', 3, '仙人托架', 'Sword raised level overhead', '太极剑·仙人托架；出手前 0.45 秒起')
+def _(r, v):
+    k = pick(v, 1, .9, 1.1)
+    x = jian(r, 1.15, (0, .55, .36, 240, 1100 * k, 1.0, 0, 1.3)); mix(x, ringing(r, .75, 494 * k, .22, (1, 2.76, 5.4), (1, .5, .2), .004), .42, .45)  # 托住一声沉铁
+    return mix(x, puff(r, .35, .9 * k, False), 0, .3)
+
+
+@event('form.taiji.ivory_tablet', 3, '手捧牙笏', 'Sword offered with both hands', '太极剑·手捧牙笏；出手前 0.4 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1)
+    x = jian(r, .95, (.1, .5, .28, 800, 2300 * k, 1.0, .6, .2)); mix(x, sleeve(r, .3, .1, 14, 650), 0, .4)
+    return mix(x, puff(r, .4, 1.05 * k), .34, .45)                            # 稳稳一送，随一口气
+
+
+@event('form.taiji.return_origin', 3, '抱剑归原', 'Sword held close, breath settles', '太极剑·抱剑归原；出手前 0.45 秒起')
+def _(r, v):
+    k = pick(v, 1, .9, 1.1)
+    x = jian(r, 1.6, (0, .5, .22, 350, 1300 * k, .6, .1, .5), (.22, .5, .24, 300, 1700 * k, 1.0, .1, 1.0)); s = x.copy()
+    mix(x, puff(r, .85, .85 * k, True, .25), .62, .55, s)                     # 长长吐一口气
+    return put(x, sole(r, 330), .55, 3.5 * np.std(s))
+
+
+# 苇间剑
+def reeds(r, d, peak, fc=3100):
+    x = rustle(r, tfnoise(r, d, lambda t, f: band(f, fc, .55) * bell(t, peak, peak * .4, (d - peak) * .35)), 140, 1.0)
+    return x
+
+
+@event('form.weijian.root_stab', 3, '俯身刺根', 'Low thrust at the roots', '苇间剑·俯身刺根；出手前 0.45 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1)
+    x = jian(r, 1.0, (.18, .4, .26, 700, 3000 * k, 1.0, .5, .4)); s = x.copy(); mix(x, reeds(r, .7, .38, 2600 * k), 0, .7, s)
+    return put(put(x, sole(r, 300), .14, 5 * np.std(s)), tick(r, .06, .01, 700, .8), .46, 4 * np.std(s))           # 剑尖带到泥
+
+
+@event('form.weijian.level_offer', 3, '捧剑平送', 'Sword offered level and heavy', '苇间剑·捧剑平送；出手前 0.5 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08)
+    x = jian(r, 1.3, (0, .75, .48, 300, 2000 * k, 1.0, .3, 1.5)); s = x.copy()
+    mix(x, reeds(r, .55, .1, 3700 * k), .5, .6, s)                            # 剑过之后苇叶才往两边倒
+    return put(x, thump(r, .3, 130, 60, .08), .48, 2.2 * np.std(s))
+
+
+# 练身
+@event('form.basic.stone_lock_lift', 3, '举起石锁', 'Stone lock heaved up', '举石锁，一举一放一声，2.4 秒一回')
+def _(r, v):
+    k = pick(v, 1, .92, 1.07); x = silence(2.0)
+    put(x, puff(r, .3, .95 * k, False), 0, .5); put(x, level(creak(r, .4, 25, 40, [260 * k, 640, 1200], .02), .03), .15)
+    put(x, puff(r, .55, .85 * k, True, .2), .4, 1.0)                          # 举过顶时吐气
+    put(x, level(rustle(r, tfnoise(r, .35, lambda t, f: band(f, 1500, .7) * bell(t, .12, .05, .08))), .05), .3)
+    put(x, thump(r, .2, 130 * k, 70, .05), 1.45, .35); return put(x, pebble(r, 640 * k), 1.45, .25)                # 落回来，手里一沉
+
+
+@event('form.basic.sand_palm', 4, '掌插铁砂', 'Palm drives into iron sand', '铁砂掌，一插一声，0.9 秒一下')
+def _(r, v):
+    k = pick(v, 1, .93, 1.07, .97); x = silence(.75)
+    y = silence(.6)
+    for _ in range(170):                                                      # 铁砂粒互相挤
+        at = r.exponential(.055); put(y, tick(r, .008, .0012, r.uniform(2600, 7500) * k, .5), at, r.uniform(.15, 1) * np.exp(-at / .12))
+    put(x, y, 0, 1.0); put(x, thump(r, .14, 210 * k, 95, .03), 0, .6); put(x, tick(r, .1, .02, 900 * k, .8), 0, 1.3)
+    return put(x, level(rustle(r, tfnoise(r, .3, lambda t, f: band(f, 4300, .5) * bell(t, .1, .04, .07)), 160, .9), .03), .27)                     # 抽手，砂往回流
+
+
+@event('form.basic.water_bucket_hold', 3, '桶水轻晃', 'Bucket water sways', '平举水桶，3 秒一回')
+def _(r, v):
+    d = pick(v, 1.5, 1.8, 1.3); x = bubbles(r, d, 16, 260, 900, lambda k: np.sin(np.pi * k))
+    n = tfnoise(r, d, lambda t, f: band(f, 520 + 260 * np.sin(2 * np.pi * 1.1 * t), .5) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2)
+    put(x, level(n, .8 * np.std(x)), 0); s = np.std(x)
+    return put(x, level(creak(r, .3, 14, 22, [700, 1650, 2900], .016), .5 * s), pick(v, .3, .8, .5))               # 桶梁吱一声
+
+
+@event('form.basic.frog_jump', 3, '蛙跳', 'Squat leap and landing', '蛙跳，起跳到落地一声，3 秒一回')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(1.4)
+    put(x, sole(r, 520 * k), 0, 1.0); put(x, puff(r, .3, k, True, .2), .02, .6)
+    put(x, level(sleeve(r, .5, .2, 19, 850), .025), .1)
+    for at, g in ((.66, 1), (.69, .7)):                                       # 双脚一先一后
+        put(x, sole(r, 360 * k), at, 1.7 * g)
+    put(x, thump(r, .3, 150, 60, .06), .66, .6); return put(x, puff(r, .3, .9 * k), .8, .35)
+
+
+@event('form.basic.step_up', 3, '踏上石阶', 'Up the step and down', '踏阶，一上一下四步一声，2 秒一回')
+def _(r, v):
+    k = pick(v, 1, .94, 1.06); x = silence(1.65)
+    for at, fc, g in ((0, 620, 1), (.42, 560, .8), (.9, 400, 1.1), (1.3, 440, .8)):                                  # 踏上、跟上、踩下、跟下
+        put(x, sole(r, fc * k * r.uniform(.96, 1.04)), at, g); put(x, pebble(r, 1500 * k), at, .08 if at < .8 else .03)
+    return put(x, puff(r, .35, k), .5, .25)
+
+
+@event('form.basic.high_knee', 4, '急踏', 'Quick stamping steps', '急踏调息的急踏，一踏一声，半秒一下')
+def _(r, v):
+    x = silence(.35); put(x, sole(r, pick(v, 470, 430, 510, 450)), 0, 1.5); return put(x, level(sleeve(r, .2, .06, 25, 1100), .02), 0)
+
+
+@event('form.basic.settle_breath', 2, '站定调息', 'Breath brought to rest', '急踏调息的调息，四秒一轮')
+def _(r, v):
+    k = pick(v, 1, .93); x = silence(3.6)
+    for at, a, b, g in ((0, .55, .75, 1), (1.45, .75, 1.15, .7)):             # 头一口急，第二口匀
+        put(x, puff(r, a, k, False, .5), at, .6 * g); put(x, puff(r, b, k), at + a, g)
+    return x
+
+
+@event('form.basic.trace_breath', 2, '溯息入定', 'Breath traced to its source', '溯息诀起运')
+def _(r, v):
+    d = pick(v, 2.2, 2.6); x = silence(d + .2)
+    put(x, puff(r, 1.1, .9, False, .6), 0, 1.0); s = x.copy()
+    y = hum(r, d - .5, lambda t: pick(v, 82, 73) * 2 ** (.5 * t / d), ends(d - .5, .6, .8), 5)                     # 气往下沉，低音反着往上找
+    mix(x, y, .5, .8, s); return mix(x, bubbles(r, .8, 9, 500, 1400), d - 1.0, .12, s)
+
+
+# 熬药
+@event('form.brewing.stir', 3, '长勺搅锅', 'Ladle stirs the cauldron', '熬药搅动，1 秒一圈')
+def _(r, v):
+    k = pick(v, 1, .93, 1.08); d = .9; x = bubbles(r, d, 55, 180, 1100, lambda q: np.sin(np.pi * q) ** .6)
+    n = tfnoise(r, d, lambda t, f: band(f, k * (420 + 380 * bell(t, .4, .2, .2)), .5) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5)
+    put(x, level(n, 1.2 * np.std(x)), 0); s = np.std(x)
+    return put(x, copper(r, .4, 520 * k, .05), pick(v, .62, .55, .68), 1.0 * s)                                     # 勺背蹭到锅壁
+
+
+@event('form.brewing.fan', 3, '扇旺灶火', 'Hearth fanned to life', '熬药扇火')
+def _(r, v):
+    x = silence(.9)
+    for i in range(2):
+        put(x, swish(r, .3, .12, 260, pick(v, 900, 800, 1050), .8, 1.4, body=.6), i * .26, 1 - .2 * i)
+    s = x.copy(); mix(x, blaze(r, .7, .3, .14, 260), .1, .6, s); return mix(x, embers(r, .5, 9), .25, .25, s)
+
+
+@event('form.brewing.sniff', 3, '凑近闻药', 'A sniff at the brew', '熬药闻气味')
+def _(r, v):
+    k = pick(v, 1, 1.12, .9); x = silence(.7)
+    for at, d, g in ((0, .16, .7), (.21, .3, 1)):
+        put(x, tfnoise(r, d, lambda t, f: bell(t, d * .5, d * .22, d * .17) * (band(f, 1900 * k, .3) + .6 * band(f, 3900 * k, .3))), at, g)
+    return x
+
+
+# 尸行六式
+def rot(r, d, f, g=1.0):
+    """尸腔里的喉声：低、破、带痰。"""
+    t = tt(d); src = signal.sawtooth(2 * np.pi * np.cumsum(f * slow(r, d, 16, .18) * (1 - .25 * t / d)) / FS) * slow(r, d, 38, .9)
+    y = .9 * bpf(src, 260, 620) + .6 * bpf(src, 900, 1500) + .06 * r.standard_normal(len(t)) * slow(r, d, 30, 1)
+    return g * level(y * ends(d, .06, d * .45)(t), .15)
+
+
+@event('form.undead.leap', 3, '尸身扑起', 'Corpse springs', '尸行·尸跃起跳')
+def _(r, v):
+    k = pick(v, 1, .9, 1.1); x = silence(.9)
+    put(x, cracks(r, .12, 5, 1100 * k), 0, .5); put(x, rot(r, .5, 84 * k), .02, .8); put(x, sole(r, 330), .05, 1.4)
+    return put(x, sleeve(r, .6, .22, 15, 600), .08, .8)
+
+
+@event('form.undead.bronze_hide', 3, '铜色漫身', 'Hide hardens to bronze', '尸行·铜皮')
+def _(r, v):
+    f = pick(v, 175, 158, 194); x = silence(1.7)
+    put(x, rot(r, .6, 66), 0, .5)
+    for i in range(7):                                                        # 从骨缝一片片漫上来
+        put(x, copper(r, .7, f * (1 + .19 * i), .1 + .03 * i), .12 + .075 * i, .12 + .035 * i)
+    return room(r, put(x, copper(r, .9, f, .3), .72, .5))
+
+
+@event('form.undead.moon_bow', 2, '拜月吐丹', 'Corpse breathes to the moon', '尸行·拜月')
+def _(r, v):
+    k = pick(v, 1, .92); x = silence(3.4)
+    put(x, cracks(r, .5, 6, 900 * k), .1, .2)                                 # 颈骨一节节仰上去
+    put(x, rot(r, 2.0, 58 * k), .5, .7); s = x.copy()
+    y = hum(r, 2.2, lambda t: 294 * k * (1 + .01 * np.sin(2 * np.pi * 3 * t)), ends(2.2, 1.1, .9), 4); mix(x, y, 1.0, .45, s)
+    return mix(x, puff(r, 1.6, .7, True, .4), 1.1, .4, s)
+
+
+@event('form.undead.throttle', 3, '尸手扼喉', 'Dead hands close on a throat', '尸行·锁喉；出手前 0.3 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(1.2)
+    put(x, sleeve(r, .4, .22, 13, 650), 0, .7); put(x, rot(r, .4, 78 * k), 0, .5)
+    put(x, tick(r, .08, .012, 780 * k, .8), .3, 1.8); put(x, thump(r, .15, 230, 120, .03), .3, .6)                 # 十指合上
+    return put(x, level(creak(r, .6, 55, 30, [380 * k, 860, 1700], .018), .07), .36)
+
+
+@event('form.undead.inhale', 3, '夺人生气', 'Living breath torn away', '尸行·夺气')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); d = 1.0; x = silence(1.3)
+    put(x, tfnoise(r, d, lambda t, f: (t / d) ** 1.5 * np.clip((d - t) / .05, 0, 1) * (band(f, k * 500 * 2 ** (1.6 * t / d), .3) + .5 * band(f, k * 2200 * 2 ** (.6 * t / d), .25))), 0, 1.6)
+    put(x, rot(r, .9, 62 * k), .05, .4); return put(x, tick(r, .07, .01, 520, .7), d, 1.5)                        # 嘴一合
+
+
+@event('form.undead.corpse_venom', 3, '尸爪撕开', 'Rotten nails rake', '尸行·尸毒；出手前 0.25 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(.95); put(x, swish(r, .32, .2, 500, 2300 * k, .6, 1.8, body=.4), 0, 1.0)
+    for i in range(4):                                                        # 四道指甲
+        put(x, tfnoise(r, .12, lambda t, f: band(f, (2100 + 380 * i) * k, .3) * bell(t, .02, .008, .035)), .23 + .014 * i, 1.0)
+    put(x, wet(r, .3, 800 * k), .27, .35)
+    return put(x, level(tfnoise(r, .5, lambda t, f: band(f, 5000, .5) * bell(t, .1, .04, .12)), .02), .32)         # 毒液嘶嘶渗着
+
+
+# 猪灵金身四式
+def coins(r, d, n, f=3100):
+    x = silence(d + .2)
+    for _ in range(n):
+        q = f * r.uniform(.8, 1.5); put(x, modes(r, .2, q * np.array([1, 1.57, 2.4]), [.035, .022, .012], [1, .6, .3]), d * r.beta(1.2, 2), r.uniform(.2, 1))
+    return x
+
+
+@event('form.piglin.swallow_gold', 2, '吞下金子', 'Gold goes down', '猪灵·服金')
+def _(r, v):
+    k = pick(v, 1, .92); x = silence(1.8)
+    put(x, coins(r, .25, 7, 3000 * k), .15, .5)                               # 摸出来
+    put(x, coins(r, .08, 3, 2600 * k), .72, .4); put(x, tick(r, .05, .007, 1300, .7), .8, 1.3)                      # 咬住
+    put(x, thump(r, .16, 330 * k, 120, .04, .03), 1.05, .9); put(x, wet(r, .15, 700), 1.05, .3)                     # 咕咚一口
+    return put(x, copper(r, .5, 260 * k, .12), 1.18, .25)
+
+
+@event('form.piglin.gilding', 3, '金色漫上皮肤', 'Gold spreads over skin', '猪灵·鎏金')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(1.6)
+    put(x, coins(r, .9, 26, 3600 * k), 0, .18); return room(r, put(x, ringing(r, 1.1, 660 * k, .3, (1, 1.5, 2.42, 4.2), (1, .5, .4, .2), .004), .45, .4))
+
+
+@event('form.piglin.midas_touch', 3, '一掌点金', 'A palm turns metal to gold', '猪灵·点金；出手前 0.2 秒起')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(1.3)
+    put(x, swish(r, .28, .17, 300, 1500 * k, .8, 1.7, body=.6), 0, .9); put(x, tick(r, .07, .01, 950 * k, .8), .2, 2.0)
+    put(x, steel(r, .5, 620 * k, .08, .6), .2, .4); put(x, ringing(r, .9, 990 * k, .22, (1, 1.5, 2.42), (1, .6, .4), .003), .25, .3)                 # 铁声变成金声
+    return put(x, coins(r, .4, 8, 4200 * k), .28, .12)
+
+
+@event('form.piglin.gold_cast', 2, '铸成金像', 'Body cast in gold', '猪灵·铸金')
+def _(r, v):
+    k = pick(v, 1, .92); x = silence(2.4)
+    n = rustle(r, tfnoise(r, .8, lambda t, f: band(f, 300 + 500 * t, .7) * bell(t, .5, .2, .1)), 40, .7); put(x, level(n, .1), 0)                  # 金汁浇下来
+    put(x, thump(r, .5, 120, 48, .14), .68, 1.0); put(x, tick(r, .08, .012, 700), .68, 1.6)                          # 一下凝住
+    return room(r, put(x, copper(r, 1.6, 147 * k, .55), .68, .7))
+
+
+# 行客射艺：放箭声由出手那边放，这里只管搭箭、上弦、拉开
+def tighten(r, d, wood, r0, r1, bright=1.0):
+    """拉弦：弓臂越来越紧的顿挫，弦上一丝往上走的细声。"""
+    x = level(creak(r, d, r0, r1, [wood, wood * 2.35, wood * 4.3], .028), .08)
+    return put(x, tfnoise(r, d, lambda t, f: band(f, bright * (800 + 1500 * t / d), .5) * (.25 + t / d)), 0, .3)
+
+
+def nock(r, k=1.0):
+    """箭尾扣上弦。"""
+    x = silence(.12); put(x, tick(r, .03, .004, 2100 * k, .7), 0, 1.0); return put(x, knock(r, 900 * k, .012), .012, .4)
+
+
+@event('form.wayfarer.full_draw', 2, '弓开满月', 'Bow drawn to the full moon', '行客射艺·满月拉弓')
+def _(r, v):
+    k = pick(v, 1, .93); x = silence(1.45)
+    put(x, tighten(r, .85, 330 * k, 12, 58), 0, 1.0); return put(x, level(creak(r, .45, 20, 9, [330 * k, 800, 1450], .03), .035), .9)              # 满弓撑着，弓臂还在微响
+
+
+@event('form.wayfarer.pearls', 3, '连珠搭箭', 'Arrow after arrow nocked', '行客射艺·连珠每箭拉弦')
+def _(r, v):
+    k = pick(v, 1, 1.12, .92); x = silence(.42); put(x, nock(r, k), 0, 1.0); return put(x, tighten(r, .26, 520 * k, 45, 110, 1.3), .06, 1.0)
+
+
+@event('form.wayfarer.repeater', 3, '弩机连上', 'Repeating latch racks', '行客射艺·连弩每次上弦')
+def _(r, v):
+    k = pick(v, 1, 1.08, .92); x = silence(.42)
+    for i in range(5):                                                        # 棘齿一溜咔咔
+        put(x, tick(r, .025, .003, 2300 * k * (1 + .06 * i)), .02 + i * .045, .8)
+    put(x, tick(r, .05, .007, 1200 * k), .29, 2.2); return put(x, modes(r, .12, k * np.array([410, 980, 1900]), [.025, .015, .009], [1, .7, .4]), .29, .35)
+
+
+@event('form.wayfarer.gale', 3, '横弩甩身', 'Crossbow swings level', '行客射艺·横风每次上弦')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = swish(r, .42, .16, 300, 1300 * k, .8, 1.4, body=.6); s = np.std(x)
+    put(x, tick(r, .04, .005, 1700 * k), .05, 6 * s); return put(x, tick(r, .05, .007, 950 * k), .29, 11 * s)
+
+
+@event('form.wayfarer.kneeling', 3, '跪地稳弦', 'One knee down, string held', '行客射艺·跪射每次拉弦')
+def _(r, v):
+    k = pick(v, 1, .94, 1.06); x = silence(.8)
+    put(x, thump(r, .16, 170, 85, .035), 0, .7); put(x, rustle(r, tick(r, .12, .03, 1500, .9)), 0, .9)              # 膝头压草
+    return put(x, tighten(r, .5, 420 * k, 16, 60, .9), .16, 1.0)
+
+
+@event('form.wayfarer.kneeling_again', 3, '膝不离地再上弦', 'Still kneeling, string drawn again', '行客射艺·跪射第二箭起每次拉弦')
+def _(r, v):
+    k = pick(v, 1, .94, 1.06); x = silence(.42); put(x, nock(r, .9 * k), 0, .8); return put(x, tighten(r, .27, 440 * k, 30, 85, .95), .05, 1.0)
+
+
+@event('form.wayfarer.parthian', 2, '拧身回弓', 'Bow drawn on the turn', '行客射艺·回马转身拉弓')
+def _(r, v):
+    k = pick(v, 1, 1.08); x = silence(.85); y = rustle(r, tfnoise(r, .3, lambda t, f: band(f, 1300, .8) * bell(t, .08, .03, .08)), 90, .9)
+    put(x, level(y, .1), 0); put(x, level(sleeve(r, .45, .2, 22, 950), .05), .05)                                   # 脚下一拧，衣摆甩开
+    return put(x, tighten(r, .3, 470 * k, 40, 95, 1.1), .28, 1.0)
+
+
+@event('form.wayfarer.arrow_rain', 3, '仰弓抛箭', 'Bow raised to the sky', '行客射艺·箭雨每箭拉弦')
+def _(r, v):
+    k = pick(v, 1, .9, 1.1); x = silence(.45); put(x, nock(r, .8 * k), 0, .8)
+    put(x, tighten(r, .24, 290 * k, 35, 80, .8), .04, 1.0); return put(x, level(sleeve(r, .35, .14, 18, 1200), .03), 0)
+
+
+@event('form.wayfarer.convergence', 3, '天地搭弦', 'Heaven and earth on one string', '行客射艺·天地同至拉弦')
+def _(r, v):
+    k = pick(v, 1, .94, 1.06); x = silence(.95); put(x, tighten(r, .36, 380 * k, 28, 72), 0, 1.0); s = x.copy()
+    mix(x, hum(r, .8, lambda t: 110 * k * 2 ** (t / .8), ends(.8, .3, .35), 4), .05, .5, s)                         # 一低一高往中间合
+    return mix(x, hum(r, .8, lambda t: 440 * k * 2 ** (-t / .8), ends(.8, .3, .35), 3), .05, .35, s)
+
+
+@event('form.wayfarer.dry_draw', 3, '空弓拉开', 'Empty bow pulled', '行客射艺·拉空弓，拉开那一下')
+def _(r, v):
+    k = pick(v, 1, .93, 1.08); x = silence(1.7); put(x, tighten(r, 1.25, 360 * k, 9, 40, .9), 0, 1.0); return put(x, puff(r, .6, k, False, .5), .2, .3)
+
+
+@event('form.wayfarer.dry_ease', 3, '空弓缓松', 'Empty bow eased', '行客射艺·拉空弓，慢慢松回来')
+def _(r, v):
+    k = pick(v, 1, .93, 1.08); x = silence(1.5); put(x, level(creak(r, .95, 34, 8, [340 * k, 800, 1450], .03), .06), 0)
+    put(x, puff(r, .8, .95 * k), .25, .6); return put(x, pluck(r, .4, 92 * k, .9, .3), .97, .25)                    # 弦归位，轻轻一颤
+
+
+# ---------- 替换原版借用声的补缺 ----------
+@event('form.undead.bathing', 2, '尸身沐月', 'Corpse basks in moonlight', '尸行·拜月站定之后')
+def _(r, v):
+    k = pick(v, 1, .9); x = silence(2.4); put(x, rot(r, 1.6, 52 * k), 0, .8)
+    return mix(x, hum(r, 1.8, lambda t: 220 * k * (1 + .008 * np.sin(2 * np.pi * 2.3 * t)), ends(1.8, .7, .8), 3), .3, .5, x.copy())
+
+
+@event('form.undead.swallow_breath', 3, '生气入丹', 'Stolen breath swallowed', '尸行·夺气吸到嘴')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(1.0); put(x, thump(r, .2, 260 * k, 85, .05, .04), 0, 1.0); put(x, wet(r, .2, 600 * k), 0, .3)
+    return put(x, rot(r, .7, 60 * k), .14, .6)
+
+
+@event('form.undead.venom_set', 3, '尸毒入肉', 'Corpse venom takes', '尸行·尸毒中了')
+def _(r, v):
+    k = pick(v, 1, .9, 1.12); x = silence(.9); put(x, bubbles(r, .7, 60, 300 * k, 1300 * k, lambda q: (1 - q) ** 1.2), 0, .5)
+    return put(x, level(tfnoise(r, .8, lambda t, f: band(f, 4300 * k, .5) * bell(t, .1, .05, .2)), .05), 0)
+
+
+@event('form.undead.bronze_step', 4, '铜皮拖步', 'Bronze-skinned tread', '尸行·铜皮在身时挪步')
+def _(r, v):
+    k = pick(v, 1, .93, 1.07, .97); x = silence(.55); put(x, sole(r, 260), 0, 1.6); put(x, thump(r, .2, 120, 62, .05), 0, .6)
+    return put(x, copper(r, .4, 138 * k, .06), .005, .45)
+
+
+@event('form.door_breaker.ram_hit', 3, '合身撞实', 'Whole body slams home', '破门斩·撞门打中')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(.8); put(x, thump(r, .4, 150 * k, 50, .1), 0, 1.1); put(x, tick(r, .15, .03, 340 * k, 1.0), 0, 2.4)
+    put(x, sleeve(r, .3, .05, 14, 700), 0, .4); return put(x, cracks(r, .12, 4, 1000), .015, .2)
+
+
+@event('form.basic.breath', 3, '一呼一吸', 'One slow breath', '基础功法·吐纳')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(2.2); put(x, puff(r, .95, k, False, .55), 0, .7); return put(x, puff(r, 1.15, k), .98, 1.0)
+
+
+@event('form.basic.breath_clear', 3, '气息一清', 'Breath runs clear', '基础功法·吐纳一轮走完')
+def _(r, v):
+    k = pick(v, 1, .94, 1.06); x = silence(1.2); put(x, ringing(r, 1.1, 523 * k, .3, (1, 2.0, 3.01), (1, .3, .12)), 0, .6)
+    return mix(x, puff(r, .8, .9, True, .2), .05, .3, x.copy())
+
+
+@event('form.basic.light_step', 3, '轻身一提', 'Body lifts light', '基础功法·轻身')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(.9); put(x, sole(r, 700), 0, .8)
+    put(x, tfnoise(r, .55, lambda t, f: bell(t, .16, .06, .13) * band(f, 600 * k * 2 ** (1.4 * np.clip(t / .4, 0, 1)), .5)), 0, 1.0)
+    return mix(x, ringing(r, .6, 880 * k, .14, (1, 1.5), (1, .4)), .1, .25, x.copy())
+
+
+@event('form.basic.charge', 2, '沉气蓄劲', 'Breath sinks, force gathers', '基础功法·蓄力起')
+def _(r, v):
+    k = pick(v, 1, .93); d = 1.6; x = silence(1.7); put(x, puff(r, .8, .85 * k, False, .6), 0, .8)
+    return mix(x, hum(r, d, lambda t: 73 * k * 2 ** (.8 * t / d), lambda t: (t / d) ** 1.4 * np.clip((d - t) / .08, 0, 1), 7), 0, .9, x.copy())
+
+
+@event('form.basic.charge_full', 3, '劲力蓄满', 'Force brimming', '基础功法·蓄力满')
+def _(r, v):
+    k = pick(v, 1, .93, 1.07); x = silence(.9); put(x, thump(r, .3, 180 * k, 74, .08), 0, 1.0); put(x, tick(r, .08, .012, 600), 0, 1.0)
+    return put(x, hum(r, .7, lambda t: 147 * k + 0 * t, ends(.7, .01, .6), 6), 0, .3)
+
+
+@event('form.villager.golem_lift', 3, '托举千斤', 'A golem-heavy heave', '村民拳·举傀儡打中')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(1.1); put(x, puff(r, .3, .8 * k, True, .2), 0, .8); put(x, thump(r, .4, 110 * k, 46, .12), .03, 1.1)
+    put(x, copper(r, .7, 116 * k, .12), .03, .45); return put(x, level(sleeve(r, .5, .15, 12, 600), .05), .05)
+
+
+@event('form.villager.inch_power', 3, '寸劲迸出', 'One-inch burst', '村民拳·寸劲打中')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(.6); put(x, tick(r, .04, .004, 1500 * k, 1.0), 0, 2.6); put(x, thump(r, .3, 260 * k, 58, .06, .012), 0, 1.0)
+    return put(x, tfnoise(r, .2, lambda t, f: band(f, 420, .9) * bell(t, .02, .01, .04)), 0, 1.0)
+
+
+@event('form.piglin_sword.coil_cut', 3, '缠剑回割', 'Coiled blade cuts back', '猪灵剑·缠剑收势割中')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(.75); put(x, scrape(r, .3, 3200 * k, 5200 * k, 700, lambda t: bell(t, .14, .06, .06)), 0, .8)
+    put(x, tfnoise(r, .22, lambda t, f: band(f, 3400 * k - 8000 * t, .6) * bell(t, .05, .015, .05)), .1, 1.5); return put(x, wet(r, .18, 1200), .16, .25)
+
+
+@event('body.choke', 3, '喉头被扼', 'A choked gasp', '被掐住脖子')
+def _(r, v):
+    k = pick(v, 1, .86, 1.18); x = silence(.8)
+    for at, d, g in ((0, .14, 1), (.2, .1, .7), (.36, .24, .9)):
+        put(x, puff(r, d, k * 1.1, False, .3) * slow(r, d, 60, .9), at, g); put(x, rot(r, d, 130 * k), at, .4 * g)
+    return x
+
+
+@event('weapon.whetstone.done', 3, '刃口磨成', 'Edge honed true', '磨刀磨完，指弹刀身')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(1.1); put(x, scrape(r, .22, 3600, 6200, 900, lambda t: bell(t, .1, .05, .05)), 0, .5)
+    return room(r, put(x, ringing(r, .8, 1175 * k, .24, (1, 2.76, 5.4), (1, .4, .2), .003), .3, .6))
+
+
+@event('weapon.whetstone.slip', 3, '磨石打滑', 'Whetstone skids', '磨不动时石头滑开')
+def _(r, v):
+    k = pick(v, 1, .92, 1.1); x = silence(.5); put(x, scrape(r, .16, 1700 * k, 900 * k, 420, lambda t: bell(t, .04, .02, .05)), 0, 1.0)
+    return put(x, pebble(r, 1200 * k), .13, .5)
+
+
+@event('weapon.scabbard.surge', 2, '鞘中剑鸣', 'Sword sings in its scabbard', '剑鞘护主那一下')
+def _(r, v):
+    k = pick(v, 1, .93); x = silence(2.0); t = tt(1.7)
+    y = ringing(r, 1.7, 587 * k, .55, (1, 2.4, 3.9), (1, .5, .25), .006) * (1 + .5 * np.sin(2 * np.pi * 13 * t) * np.exp(-t / .5))                    # 在鞘里打颤
+    put(x, y, .04, .7); return room(r, put(x, knock(r, 420, .03), 0, .5))
+
+
+@event('weapon.scabbard.snap', 3, '剑在鞘中断', 'Blade snaps in the scabbard', '剑鞘里的剑断掉')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(1.0); put(x, tick(r, .05, .004, 2800 * k, 1.0), 0, 2.4); put(x, steel(r, .5, 940 * k, .05, .8), 0, .8)
+    put(x, thump(r, .15, 240, 120, .03), 0, .5)
+    for at in (.16, .25, .31):
+        put(x, steel(r, .2, 2300 * k * r.uniform(.9, 1.2), .02, .7), at, .25)
+    return room(r, x)
+
+
+@event('restraint.chain.fasten', 3, '锁链拴上', 'Chain made fast', '把锁链拴到桩上、方块上')
+def _(r, v):
+    k = pick(v, 1, .92, 1.08); x = silence(.9)
+    for i in range(6):
+        put(x, steel(r, .15, 1500 * k * r.uniform(.85, 1.2), .02, .6), .05 * i + r.uniform(0, .015), .4)
+    put(x, tick(r, .05, .007, 1300 * k), .4, 1.8); return room(r, put(x, steel(r, .3, 760 * k, .05, .5), .4, .7))
+
+
+@event('ui.incense.plant', 3, '香插入土', 'Incense set in the ground', '求签时插香')
+def _(r, v):
+    x = silence(.45); put(x, rustle(r, tick(r, .2, .035, pick(v, 1700, 1500, 1950), .9)), 0, 1.0); return put(x, knock(r, pick(v, 1300, 1180, 1450), .008), .03, .25)
+
+
+@event('ui.lots.settle', 3, '签意已定', 'Lot accepted', '定下一签')
+def _(r, v):
+    k = pick(v, 1, .93, 1.07); x = silence(.6); put(x, knock(r, 480 * k, .035), 0, .7); put(x, tick(r, .05, .007, 1100 * k), 0, 1.0)
+    return put(x, rustle(r, tfnoise(r, .3, lambda t, f: band(f, 2600, .7) * bell(t, .1, .04, .07))), .06, .5)
+
+
+@event('ui.goal.done', 2, '一件事了结', 'A matter settled', '剧情目标达成')
+def _(r, v):
+    k = pick(v, 1, .944); x = silence(2.4); put(x, ringing(r, 2.2, 392 * k, .75, (1, 2.0, 2.76, 5.4), (1, .5, .3, .1), .002), 0, .6)
+    return room(r, put(x, tick(r, .04, .005, 1500, .7), 0, .5))
+
+
+@event('ui.goal.revealed', 2, '心里有了数', 'A new thread appears', '剧情目标刚透露')
+def _(r, v):
+    k = pick(v, 1, .944); x = silence(1.8)
+    for at, f, g in ((0, 294, .6), (.22, 440, .45)):                          # 低低两声，后一声往上
+        put(x, ringing(r, 1.4, f * k, .4, (1, 2.01, 3.0), (1, .25, .1), .002), at, g)
+    return x
+
+
+@event('ui.study.done', 2, '豁然贯通', 'Insight falls into place', '学会一式')
+def _(r, v):
+    k = pick(v, 1, .944); x = silence(2.0)
+    for at, f in ((0, 440), (.12, 587), (.24, 880)):
+        put(x, ringing(r, 1.6, f * k, .42, (1, 2.01, 3.02), (1, .3, .12)), at, .4)
+    return put(x, puff(r, .8, 1, True, .3), .1, .12)
+
+
 def files():
     return [(n, i) for n, e in EVENTS.items() for i in range(e['n'])]
 
@@ -1265,7 +2448,7 @@ def render(job):
         x = hpf(x, 35)[int(.1 * FS):]; x *= 10 ** ((-26 - loudness(x)) / 20)
         x[:k] *= np.sin(w); x[-k:] *= np.cos(w)
     else:
-        x = finish(x, fade_out=.3 if len(x) > 2.5 * FS else .03)
+        x = finish(x, fade_out=.3 if len(x) > 2.5 * FS else .03, keep_head=name.startswith('form.'))   # 各式的声音照动作排时刻，头上不裁
     p = path(name, i)
     p.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(FS), '-ac', '1', '-i', '-', '-c:a', 'libvorbis',

@@ -13,6 +13,17 @@ EVENTS = {**SYN, **CC0, **ready()}
 
 CLASSES = {'weapon': ('兵器', '1-兵器挥空、出鞘、弓'), 'hit': ('命中', '2-命中和格挡'), 'body': ('身体和治疗', '3-身体和治疗'),
            'voice': ('人声', '4-人声'), 'ui.town': ('界面和城镇', '5-界面和城镇'), 'qi': ('真炁内功', '7-真炁内功'), 'restraint.status': ('束缚和状态', '9-束缚和状态'), 'thrown': ('暗器', '10-暗器'), 'move.wild.ambience': ('野外和氛围', '6-移动、野外和氛围')}
+FIRST = {'falling_star', 'baleful_star', 'tide_bone', 'living_bough'}     # 神兵里先建成模型的四把
+FILL = {'body.choke', 'weapon.whetstone.done', 'weapon.whetstone.slip', 'weapon.scabbard.surge', 'weapon.scabbard.snap', 'restraint.chain.fasten',
+        'ui.incense.plant', 'ui.lots.settle', 'ui.goal.done', 'ui.goal.revealed', 'ui.study.done'}
+SHORT = {'form.taiji.great_star', 'form.taiji.close_sword', 'form.wayfarer.arrow_rain', 'form.basic.stone_lock_lift', 'form.basic.sand_palm', 'form.brewing.stir',
+         'form.door_breaker.ram_hit', 'ui.goal.done'}
+PICK = {'divine1': ('神兵·前四把', '12-神兵前四把', lambda n: n.startswith('divine.') and n.split('.')[1] in FIRST, 9),      # 按条件挑事件；末位是每个事件最多放几个变体
+        'divine2': ('神兵·后十件', '13-神兵后十件', lambda n: n.startswith('divine.') and n.split('.')[1] not in FIRST, 9),
+        'divine0': ('神兵·短片', '12-神兵短片', lambda n: n.startswith('divine.') and n.split('.')[1] in FIRST and n.split('.')[2] in ('draw', 'swing', 'release', 'hit'), 1),
+        'form0': ('功法各式·短片', '14-功法各式短片', lambda n: any(n.startswith(x) for x in SHORT), 1),
+        'form1': ('功法各式', '14-功法各式', lambda n: n.startswith('form.'), 2),
+        'form2': ('替换原版的补缺', '15-补缺', lambda n: n in FILL, 3)}
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 
 
@@ -21,12 +32,12 @@ def ts(s):
 
 
 for key in sys.argv[2:] or CLASSES:
-    title, name = CLASSES[key]
+    title, name, keep, most = PICK[key] if key in PICK else (*CLASSES[key], None, 9)
     audio, lines, now = [np.zeros(FS)], [], 1.0
-    ev = [(n, e) for n, e in EVENTS.items() if n.split('.')[0] in key.split('.')]
+    ev = [(n, e) for n, e in EVENTS.items() if (keep(n) if keep else n.split('.')[0] in key.split('.'))]
     for k, (n, e) in enumerate(ev):
         start = now
-        for i in range(e['n']):
+        for i in range(min(most, e['n'])):
             raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path(n, i)), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
             x = np.concatenate([np.zeros(int(.25 * FS)), np.frombuffer(raw, '<f4')[:int(6 * FS)], np.zeros(int(.45 * FS))])
             lines.append((now, now + len(x) / FS, 'V', f'变体 {i + 1} / {e["n"]}'))

@@ -861,6 +861,999 @@
       "meridian_sounds:thrown/locust_stone/land/stone_c"
     ]
   },
+  "divine.falling_star.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.falling_star.draw",
+    "sounds": [
+      "meridian_sounds:divine/falling_star/draw_a",
+      "meridian_sounds:divine/falling_star/draw_b"
+    ]
+  },
+  "divine.falling_star.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.falling_star.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/falling_star/sheathe_a",
+      "meridian_sounds:divine/falling_star/sheathe_b"
+    ]
+  },
+  "divine.falling_star.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.falling_star.swing",
+    "sounds": [
+      "meridian_sounds:divine/falling_star/swing_a",
+      "meridian_sounds:divine/falling_star/swing_b",
+      "meridian_sounds:divine/falling_star/swing_c"
+    ]
+  },
+  "divine.falling_star.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.falling_star.hit",
+    "sounds": [
+      "meridian_sounds:divine/falling_star/hit_a",
+      "meridian_sounds:divine/falling_star/hit_b",
+      "meridian_sounds:divine/falling_star/hit_c"
+    ]
+  },
+  "divine.baleful_star.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.baleful_star.draw",
+    "sounds": [
+      "meridian_sounds:divine/baleful_star/draw_a",
+      "meridian_sounds:divine/baleful_star/draw_b"
+    ]
+  },
+  "divine.baleful_star.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.baleful_star.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/baleful_star/sheathe_a",
+      "meridian_sounds:divine/baleful_star/sheathe_b"
+    ]
+  },
+  "divine.baleful_star.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.baleful_star.swing",
+    "sounds": [
+      "meridian_sounds:divine/baleful_star/swing_a",
+      "meridian_sounds:divine/baleful_star/swing_b",
+      "meridian_sounds:divine/baleful_star/swing_c"
+    ]
+  },
+  "divine.baleful_star.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.baleful_star.hit",
+    "sounds": [
+      "meridian_sounds:divine/baleful_star/hit_a",
+      "meridian_sounds:divine/baleful_star/hit_b",
+      "meridian_sounds:divine/baleful_star/hit_c"
+    ]
+  },
+  "divine.tide_bone.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.tide_bone.draw",
+    "sounds": [
+      "meridian_sounds:divine/tide_bone/draw_a",
+      "meridian_sounds:divine/tide_bone/draw_b"
+    ]
+  },
+  "divine.tide_bone.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.tide_bone.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/tide_bone/sheathe_a",
+      "meridian_sounds:divine/tide_bone/sheathe_b"
+    ]
+  },
+  "divine.tide_bone.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.tide_bone.swing",
+    "sounds": [
+      "meridian_sounds:divine/tide_bone/swing_a",
+      "meridian_sounds:divine/tide_bone/swing_b",
+      "meridian_sounds:divine/tide_bone/swing_c"
+    ]
+  },
+  "divine.tide_bone.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.tide_bone.hit",
+    "sounds": [
+      "meridian_sounds:divine/tide_bone/hit_a",
+      "meridian_sounds:divine/tide_bone/hit_b",
+      "meridian_sounds:divine/tide_bone/hit_c"
+    ]
+  },
+  "divine.living_bough.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.living_bough.draw",
+    "sounds": [
+      "meridian_sounds:divine/living_bough/draw_a",
+      "meridian_sounds:divine/living_bough/draw_b"
+    ]
+  },
+  "divine.living_bough.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.living_bough.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/living_bough/sheathe_a",
+      "meridian_sounds:divine/living_bough/sheathe_b"
+    ]
+  },
+  "divine.living_bough.pull": {
+    "subtitle": "subtitles.meridian_sounds.divine.living_bough.pull",
+    "sounds": [
+      "meridian_sounds:divine/living_bough/pull_a",
+      "meridian_sounds:divine/living_bough/pull_b"
+    ]
+  },
+  "divine.living_bough.release": {
+    "subtitle": "subtitles.meridian_sounds.divine.living_bough.release",
+    "sounds": [
+      "meridian_sounds:divine/living_bough/release_a",
+      "meridian_sounds:divine/living_bough/release_b",
+      "meridian_sounds:divine/living_bough/release_c"
+    ]
+  },
+  "divine.living_bough.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.living_bough.hit",
+    "sounds": [
+      "meridian_sounds:divine/living_bough/hit_a",
+      "meridian_sounds:divine/living_bough/hit_b",
+      "meridian_sounds:divine/living_bough/hit_c"
+    ]
+  },
+  "divine.frost_letter.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.frost_letter.draw",
+    "sounds": [
+      "meridian_sounds:divine/frost_letter/draw_a",
+      "meridian_sounds:divine/frost_letter/draw_b"
+    ]
+  },
+  "divine.frost_letter.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.frost_letter.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/frost_letter/sheathe_a",
+      "meridian_sounds:divine/frost_letter/sheathe_b"
+    ]
+  },
+  "divine.frost_letter.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.frost_letter.swing",
+    "sounds": [
+      "meridian_sounds:divine/frost_letter/swing_a",
+      "meridian_sounds:divine/frost_letter/swing_b",
+      "meridian_sounds:divine/frost_letter/swing_c"
+    ]
+  },
+  "divine.frost_letter.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.frost_letter.hit",
+    "sounds": [
+      "meridian_sounds:divine/frost_letter/hit_a",
+      "meridian_sounds:divine/frost_letter/hit_b",
+      "meridian_sounds:divine/frost_letter/hit_c"
+    ]
+  },
+  "divine.waking_thunder.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.waking_thunder.draw",
+    "sounds": [
+      "meridian_sounds:divine/waking_thunder/draw_a",
+      "meridian_sounds:divine/waking_thunder/draw_b"
+    ]
+  },
+  "divine.waking_thunder.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.waking_thunder.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/waking_thunder/sheathe_a",
+      "meridian_sounds:divine/waking_thunder/sheathe_b"
+    ]
+  },
+  "divine.waking_thunder.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.waking_thunder.swing",
+    "sounds": [
+      "meridian_sounds:divine/waking_thunder/swing_a",
+      "meridian_sounds:divine/waking_thunder/swing_b",
+      "meridian_sounds:divine/waking_thunder/swing_c"
+    ]
+  },
+  "divine.waking_thunder.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.waking_thunder.hit",
+    "sounds": [
+      "meridian_sounds:divine/waking_thunder/hit_a",
+      "meridian_sounds:divine/waking_thunder/hit_b",
+      "meridian_sounds:divine/waking_thunder/hit_c"
+    ]
+  },
+  "divine.flowing_ember_yi.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.flowing_ember_yi.draw",
+    "sounds": [
+      "meridian_sounds:divine/flowing_ember_yi/draw_a",
+      "meridian_sounds:divine/flowing_ember_yi/draw_b"
+    ]
+  },
+  "divine.flowing_ember_yi.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.flowing_ember_yi.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/flowing_ember_yi/sheathe_a",
+      "meridian_sounds:divine/flowing_ember_yi/sheathe_b"
+    ]
+  },
+  "divine.flowing_ember_yi.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.flowing_ember_yi.swing",
+    "sounds": [
+      "meridian_sounds:divine/flowing_ember_yi/swing_a",
+      "meridian_sounds:divine/flowing_ember_yi/swing_b",
+      "meridian_sounds:divine/flowing_ember_yi/swing_c"
+    ]
+  },
+  "divine.flowing_ember_yi.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.flowing_ember_yi.hit",
+    "sounds": [
+      "meridian_sounds:divine/flowing_ember_yi/hit_a",
+      "meridian_sounds:divine/flowing_ember_yi/hit_b",
+      "meridian_sounds:divine/flowing_ember_yi/hit_c"
+    ]
+  },
+  "divine.prairie_fire.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.prairie_fire.draw",
+    "sounds": [
+      "meridian_sounds:divine/prairie_fire/draw_a",
+      "meridian_sounds:divine/prairie_fire/draw_b"
+    ]
+  },
+  "divine.prairie_fire.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.prairie_fire.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/prairie_fire/sheathe_a",
+      "meridian_sounds:divine/prairie_fire/sheathe_b"
+    ]
+  },
+  "divine.prairie_fire.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.prairie_fire.swing",
+    "sounds": [
+      "meridian_sounds:divine/prairie_fire/swing_a",
+      "meridian_sounds:divine/prairie_fire/swing_b",
+      "meridian_sounds:divine/prairie_fire/swing_c"
+    ]
+  },
+  "divine.prairie_fire.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.prairie_fire.hit",
+    "sounds": [
+      "meridian_sounds:divine/prairie_fire/hit_a",
+      "meridian_sounds:divine/prairie_fire/hit_b",
+      "meridian_sounds:divine/prairie_fire/hit_c"
+    ]
+  },
+  "divine.cloud_prop.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.cloud_prop.draw",
+    "sounds": [
+      "meridian_sounds:divine/cloud_prop/draw_a",
+      "meridian_sounds:divine/cloud_prop/draw_b"
+    ]
+  },
+  "divine.cloud_prop.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.cloud_prop.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/cloud_prop/sheathe_a",
+      "meridian_sounds:divine/cloud_prop/sheathe_b"
+    ]
+  },
+  "divine.cloud_prop.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.cloud_prop.swing",
+    "sounds": [
+      "meridian_sounds:divine/cloud_prop/swing_a",
+      "meridian_sounds:divine/cloud_prop/swing_b",
+      "meridian_sounds:divine/cloud_prop/swing_c"
+    ]
+  },
+  "divine.cloud_prop.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.cloud_prop.hit",
+    "sounds": [
+      "meridian_sounds:divine/cloud_prop/hit_a",
+      "meridian_sounds:divine/cloud_prop/hit_b",
+      "meridian_sounds:divine/cloud_prop/hit_c"
+    ]
+  },
+  "divine.cold_halberd.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.cold_halberd.draw",
+    "sounds": [
+      "meridian_sounds:divine/cold_halberd/draw_a",
+      "meridian_sounds:divine/cold_halberd/draw_b"
+    ]
+  },
+  "divine.cold_halberd.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.cold_halberd.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/cold_halberd/sheathe_a",
+      "meridian_sounds:divine/cold_halberd/sheathe_b"
+    ]
+  },
+  "divine.cold_halberd.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.cold_halberd.swing",
+    "sounds": [
+      "meridian_sounds:divine/cold_halberd/swing_a",
+      "meridian_sounds:divine/cold_halberd/swing_b",
+      "meridian_sounds:divine/cold_halberd/swing_c"
+    ]
+  },
+  "divine.cold_halberd.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.cold_halberd.hit",
+    "sounds": [
+      "meridian_sounds:divine/cold_halberd/hit_a",
+      "meridian_sounds:divine/cold_halberd/hit_b",
+      "meridian_sounds:divine/cold_halberd/hit_c"
+    ]
+  },
+  "divine.heat_halberd.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.heat_halberd.draw",
+    "sounds": [
+      "meridian_sounds:divine/heat_halberd/draw_a",
+      "meridian_sounds:divine/heat_halberd/draw_b"
+    ]
+  },
+  "divine.heat_halberd.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.heat_halberd.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/heat_halberd/sheathe_a",
+      "meridian_sounds:divine/heat_halberd/sheathe_b"
+    ]
+  },
+  "divine.heat_halberd.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.heat_halberd.swing",
+    "sounds": [
+      "meridian_sounds:divine/heat_halberd/swing_a",
+      "meridian_sounds:divine/heat_halberd/swing_b",
+      "meridian_sounds:divine/heat_halberd/swing_c"
+    ]
+  },
+  "divine.heat_halberd.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.heat_halberd.hit",
+    "sounds": [
+      "meridian_sounds:divine/heat_halberd/hit_a",
+      "meridian_sounds:divine/heat_halberd/hit_b",
+      "meridian_sounds:divine/heat_halberd/hit_c"
+    ]
+  },
+  "divine.spine_whip.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.spine_whip.draw",
+    "sounds": [
+      "meridian_sounds:divine/spine_whip/draw_a",
+      "meridian_sounds:divine/spine_whip/draw_b"
+    ]
+  },
+  "divine.spine_whip.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.spine_whip.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/spine_whip/sheathe_a",
+      "meridian_sounds:divine/spine_whip/sheathe_b"
+    ]
+  },
+  "divine.spine_whip.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.spine_whip.swing",
+    "sounds": [
+      "meridian_sounds:divine/spine_whip/swing_a",
+      "meridian_sounds:divine/spine_whip/swing_b",
+      "meridian_sounds:divine/spine_whip/swing_c"
+    ]
+  },
+  "divine.spine_whip.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.spine_whip.hit",
+    "sounds": [
+      "meridian_sounds:divine/spine_whip/hit_a",
+      "meridian_sounds:divine/spine_whip/hit_b",
+      "meridian_sounds:divine/spine_whip/hit_c"
+    ]
+  },
+  "divine.swaying_light.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.swaying_light.draw",
+    "sounds": [
+      "meridian_sounds:divine/swaying_light/draw_a",
+      "meridian_sounds:divine/swaying_light/draw_b"
+    ]
+  },
+  "divine.swaying_light.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.swaying_light.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/swaying_light/sheathe_a",
+      "meridian_sounds:divine/swaying_light/sheathe_b"
+    ]
+  },
+  "divine.swaying_light.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.swaying_light.swing",
+    "sounds": [
+      "meridian_sounds:divine/swaying_light/swing_a",
+      "meridian_sounds:divine/swaying_light/swing_b",
+      "meridian_sounds:divine/swaying_light/swing_c"
+    ]
+  },
+  "divine.swaying_light.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.swaying_light.hit",
+    "sounds": [
+      "meridian_sounds:divine/swaying_light/hit_a",
+      "meridian_sounds:divine/swaying_light/hit_b",
+      "meridian_sounds:divine/swaying_light/hit_c"
+    ]
+  },
+  "divine.spring_mirror.draw": {
+    "subtitle": "subtitles.meridian_sounds.divine.spring_mirror.draw",
+    "sounds": [
+      "meridian_sounds:divine/spring_mirror/draw_a",
+      "meridian_sounds:divine/spring_mirror/draw_b"
+    ]
+  },
+  "divine.spring_mirror.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.divine.spring_mirror.sheathe",
+    "sounds": [
+      "meridian_sounds:divine/spring_mirror/sheathe_a",
+      "meridian_sounds:divine/spring_mirror/sheathe_b"
+    ]
+  },
+  "divine.spring_mirror.swing": {
+    "subtitle": "subtitles.meridian_sounds.divine.spring_mirror.swing",
+    "sounds": [
+      "meridian_sounds:divine/spring_mirror/swing_a",
+      "meridian_sounds:divine/spring_mirror/swing_b",
+      "meridian_sounds:divine/spring_mirror/swing_c"
+    ]
+  },
+  "divine.spring_mirror.hit": {
+    "subtitle": "subtitles.meridian_sounds.divine.spring_mirror.hit",
+    "sounds": [
+      "meridian_sounds:divine/spring_mirror/hit_a",
+      "meridian_sounds:divine/spring_mirror/hit_b",
+      "meridian_sounds:divine/spring_mirror/hit_c"
+    ]
+  },
+  "form.taiji.opening": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.opening",
+    "sounds": [
+      "meridian_sounds:form/taiji/opening_a",
+      "meridian_sounds:form/taiji/opening_b",
+      "meridian_sounds:form/taiji/opening_c"
+    ]
+  },
+  "form.taiji.close_sword": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.close_sword",
+    "sounds": [
+      "meridian_sounds:form/taiji/close_sword_a",
+      "meridian_sounds:form/taiji/close_sword_b",
+      "meridian_sounds:form/taiji/close_sword_c"
+    ]
+  },
+  "form.taiji.point_way": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.point_way",
+    "sounds": [
+      "meridian_sounds:form/taiji/point_way_a",
+      "meridian_sounds:form/taiji/point_way_b",
+      "meridian_sounds:form/taiji/point_way_c"
+    ]
+  },
+  "form.taiji.swallow_right": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.swallow_right",
+    "sounds": [
+      "meridian_sounds:form/taiji/swallow_right_a",
+      "meridian_sounds:form/taiji/swallow_right_b",
+      "meridian_sounds:form/taiji/swallow_right_c"
+    ]
+  },
+  "form.taiji.small_star": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.small_star",
+    "sounds": [
+      "meridian_sounds:form/taiji/small_star_a",
+      "meridian_sounds:form/taiji/small_star_b",
+      "meridian_sounds:form/taiji/small_star_c"
+    ]
+  },
+  "form.taiji.great_star": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.great_star",
+    "sounds": [
+      "meridian_sounds:form/taiji/great_star_a",
+      "meridian_sounds:form/taiji/great_star_b",
+      "meridian_sounds:form/taiji/great_star_c"
+    ]
+  },
+  "form.taiji.bees_to_wood": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.bees_to_wood",
+    "sounds": [
+      "meridian_sounds:form/taiji/bees_to_wood_a",
+      "meridian_sounds:form/taiji/bees_to_wood_b",
+      "meridian_sounds:form/taiji/bees_to_wood_c"
+    ]
+  },
+  "form.taiji.dragon_tail": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.dragon_tail",
+    "sounds": [
+      "meridian_sounds:form/taiji/dragon_tail_a",
+      "meridian_sounds:form/taiji/dragon_tail_b",
+      "meridian_sounds:form/taiji/dragon_tail_c"
+    ]
+  },
+  "form.taiji.goose_draw": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.goose_draw",
+    "sounds": [
+      "meridian_sounds:form/taiji/goose_draw_a",
+      "meridian_sounds:form/taiji/goose_draw_b",
+      "meridian_sounds:form/taiji/goose_draw_c"
+    ]
+  },
+  "form.taiji.crane_wings": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.crane_wings",
+    "sounds": [
+      "meridian_sounds:form/taiji/crane_wings_a",
+      "meridian_sounds:form/taiji/crane_wings_b",
+      "meridian_sounds:form/taiji/crane_wings_c"
+    ]
+  },
+  "form.taiji.fence_step": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.fence_step",
+    "sounds": [
+      "meridian_sounds:form/taiji/fence_step_a",
+      "meridian_sounds:form/taiji/fence_step_b",
+      "meridian_sounds:form/taiji/fence_step_c"
+    ]
+  },
+  "form.taiji.lift_way": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.lift_way",
+    "sounds": [
+      "meridian_sounds:form/taiji/lift_way_a",
+      "meridian_sounds:form/taiji/lift_way_b",
+      "meridian_sounds:form/taiji/lift_way_c"
+    ]
+  },
+  "form.taiji.ivory_tablet": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.ivory_tablet",
+    "sounds": [
+      "meridian_sounds:form/taiji/ivory_tablet_a",
+      "meridian_sounds:form/taiji/ivory_tablet_b",
+      "meridian_sounds:form/taiji/ivory_tablet_c"
+    ]
+  },
+  "form.taiji.return_origin": {
+    "subtitle": "subtitles.meridian_sounds.form.taiji.return_origin",
+    "sounds": [
+      "meridian_sounds:form/taiji/return_origin_a",
+      "meridian_sounds:form/taiji/return_origin_b",
+      "meridian_sounds:form/taiji/return_origin_c"
+    ]
+  },
+  "form.weijian.root_stab": {
+    "subtitle": "subtitles.meridian_sounds.form.weijian.root_stab",
+    "sounds": [
+      "meridian_sounds:form/weijian/root_stab_a",
+      "meridian_sounds:form/weijian/root_stab_b",
+      "meridian_sounds:form/weijian/root_stab_c"
+    ]
+  },
+  "form.weijian.level_offer": {
+    "subtitle": "subtitles.meridian_sounds.form.weijian.level_offer",
+    "sounds": [
+      "meridian_sounds:form/weijian/level_offer_a",
+      "meridian_sounds:form/weijian/level_offer_b",
+      "meridian_sounds:form/weijian/level_offer_c"
+    ]
+  },
+  "form.basic.stone_lock_lift": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.stone_lock_lift",
+    "sounds": [
+      "meridian_sounds:form/basic/stone_lock_lift_a",
+      "meridian_sounds:form/basic/stone_lock_lift_b",
+      "meridian_sounds:form/basic/stone_lock_lift_c"
+    ]
+  },
+  "form.basic.sand_palm": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.sand_palm",
+    "sounds": [
+      "meridian_sounds:form/basic/sand_palm_a",
+      "meridian_sounds:form/basic/sand_palm_b",
+      "meridian_sounds:form/basic/sand_palm_c",
+      "meridian_sounds:form/basic/sand_palm_d"
+    ]
+  },
+  "form.basic.water_bucket_hold": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.water_bucket_hold",
+    "sounds": [
+      "meridian_sounds:form/basic/water_bucket_hold_a",
+      "meridian_sounds:form/basic/water_bucket_hold_b",
+      "meridian_sounds:form/basic/water_bucket_hold_c"
+    ]
+  },
+  "form.basic.frog_jump": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.frog_jump",
+    "sounds": [
+      "meridian_sounds:form/basic/frog_jump_a",
+      "meridian_sounds:form/basic/frog_jump_b",
+      "meridian_sounds:form/basic/frog_jump_c"
+    ]
+  },
+  "form.basic.step_up": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.step_up",
+    "sounds": [
+      "meridian_sounds:form/basic/step_up_a",
+      "meridian_sounds:form/basic/step_up_b",
+      "meridian_sounds:form/basic/step_up_c"
+    ]
+  },
+  "form.basic.high_knee": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.high_knee",
+    "sounds": [
+      "meridian_sounds:form/basic/high_knee_a",
+      "meridian_sounds:form/basic/high_knee_b",
+      "meridian_sounds:form/basic/high_knee_c",
+      "meridian_sounds:form/basic/high_knee_d"
+    ]
+  },
+  "form.basic.settle_breath": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.settle_breath",
+    "sounds": [
+      "meridian_sounds:form/basic/settle_breath_a",
+      "meridian_sounds:form/basic/settle_breath_b"
+    ]
+  },
+  "form.basic.trace_breath": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.trace_breath",
+    "sounds": [
+      "meridian_sounds:form/basic/trace_breath_a",
+      "meridian_sounds:form/basic/trace_breath_b"
+    ]
+  },
+  "form.brewing.stir": {
+    "subtitle": "subtitles.meridian_sounds.form.brewing.stir",
+    "sounds": [
+      "meridian_sounds:form/brewing/stir_a",
+      "meridian_sounds:form/brewing/stir_b",
+      "meridian_sounds:form/brewing/stir_c"
+    ]
+  },
+  "form.brewing.fan": {
+    "subtitle": "subtitles.meridian_sounds.form.brewing.fan",
+    "sounds": [
+      "meridian_sounds:form/brewing/fan_a",
+      "meridian_sounds:form/brewing/fan_b",
+      "meridian_sounds:form/brewing/fan_c"
+    ]
+  },
+  "form.brewing.sniff": {
+    "subtitle": "subtitles.meridian_sounds.form.brewing.sniff",
+    "sounds": [
+      "meridian_sounds:form/brewing/sniff_a",
+      "meridian_sounds:form/brewing/sniff_b",
+      "meridian_sounds:form/brewing/sniff_c"
+    ]
+  },
+  "form.undead.leap": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.leap",
+    "sounds": [
+      "meridian_sounds:form/undead/leap_a",
+      "meridian_sounds:form/undead/leap_b",
+      "meridian_sounds:form/undead/leap_c"
+    ]
+  },
+  "form.undead.bronze_hide": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.bronze_hide",
+    "sounds": [
+      "meridian_sounds:form/undead/bronze_hide_a",
+      "meridian_sounds:form/undead/bronze_hide_b",
+      "meridian_sounds:form/undead/bronze_hide_c"
+    ]
+  },
+  "form.undead.moon_bow": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.moon_bow",
+    "sounds": [
+      "meridian_sounds:form/undead/moon_bow_a",
+      "meridian_sounds:form/undead/moon_bow_b"
+    ]
+  },
+  "form.undead.throttle": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.throttle",
+    "sounds": [
+      "meridian_sounds:form/undead/throttle_a",
+      "meridian_sounds:form/undead/throttle_b",
+      "meridian_sounds:form/undead/throttle_c"
+    ]
+  },
+  "form.undead.inhale": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.inhale",
+    "sounds": [
+      "meridian_sounds:form/undead/inhale_a",
+      "meridian_sounds:form/undead/inhale_b",
+      "meridian_sounds:form/undead/inhale_c"
+    ]
+  },
+  "form.undead.corpse_venom": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.corpse_venom",
+    "sounds": [
+      "meridian_sounds:form/undead/corpse_venom_a",
+      "meridian_sounds:form/undead/corpse_venom_b",
+      "meridian_sounds:form/undead/corpse_venom_c"
+    ]
+  },
+  "form.piglin.swallow_gold": {
+    "subtitle": "subtitles.meridian_sounds.form.piglin.swallow_gold",
+    "sounds": [
+      "meridian_sounds:form/piglin/swallow_gold_a",
+      "meridian_sounds:form/piglin/swallow_gold_b"
+    ]
+  },
+  "form.piglin.gilding": {
+    "subtitle": "subtitles.meridian_sounds.form.piglin.gilding",
+    "sounds": [
+      "meridian_sounds:form/piglin/gilding_a",
+      "meridian_sounds:form/piglin/gilding_b",
+      "meridian_sounds:form/piglin/gilding_c"
+    ]
+  },
+  "form.piglin.midas_touch": {
+    "subtitle": "subtitles.meridian_sounds.form.piglin.midas_touch",
+    "sounds": [
+      "meridian_sounds:form/piglin/midas_touch_a",
+      "meridian_sounds:form/piglin/midas_touch_b",
+      "meridian_sounds:form/piglin/midas_touch_c"
+    ]
+  },
+  "form.piglin.gold_cast": {
+    "subtitle": "subtitles.meridian_sounds.form.piglin.gold_cast",
+    "sounds": [
+      "meridian_sounds:form/piglin/gold_cast_a",
+      "meridian_sounds:form/piglin/gold_cast_b"
+    ]
+  },
+  "form.wayfarer.full_draw": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.full_draw",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/full_draw_a",
+      "meridian_sounds:form/wayfarer/full_draw_b"
+    ]
+  },
+  "form.wayfarer.pearls": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.pearls",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/pearls_a",
+      "meridian_sounds:form/wayfarer/pearls_b",
+      "meridian_sounds:form/wayfarer/pearls_c"
+    ]
+  },
+  "form.wayfarer.repeater": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.repeater",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/repeater_a",
+      "meridian_sounds:form/wayfarer/repeater_b",
+      "meridian_sounds:form/wayfarer/repeater_c"
+    ]
+  },
+  "form.wayfarer.gale": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.gale",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/gale_a",
+      "meridian_sounds:form/wayfarer/gale_b",
+      "meridian_sounds:form/wayfarer/gale_c"
+    ]
+  },
+  "form.wayfarer.kneeling": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.kneeling",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/kneeling_a",
+      "meridian_sounds:form/wayfarer/kneeling_b",
+      "meridian_sounds:form/wayfarer/kneeling_c"
+    ]
+  },
+  "form.wayfarer.kneeling_again": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.kneeling_again",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/kneeling_again_a",
+      "meridian_sounds:form/wayfarer/kneeling_again_b",
+      "meridian_sounds:form/wayfarer/kneeling_again_c"
+    ]
+  },
+  "form.wayfarer.parthian": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.parthian",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/parthian_a",
+      "meridian_sounds:form/wayfarer/parthian_b"
+    ]
+  },
+  "form.wayfarer.arrow_rain": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.arrow_rain",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/arrow_rain_a",
+      "meridian_sounds:form/wayfarer/arrow_rain_b",
+      "meridian_sounds:form/wayfarer/arrow_rain_c"
+    ]
+  },
+  "form.wayfarer.convergence": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.convergence",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/convergence_a",
+      "meridian_sounds:form/wayfarer/convergence_b",
+      "meridian_sounds:form/wayfarer/convergence_c"
+    ]
+  },
+  "form.wayfarer.dry_draw": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.dry_draw",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/dry_draw_a",
+      "meridian_sounds:form/wayfarer/dry_draw_b",
+      "meridian_sounds:form/wayfarer/dry_draw_c"
+    ]
+  },
+  "form.wayfarer.dry_ease": {
+    "subtitle": "subtitles.meridian_sounds.form.wayfarer.dry_ease",
+    "sounds": [
+      "meridian_sounds:form/wayfarer/dry_ease_a",
+      "meridian_sounds:form/wayfarer/dry_ease_b",
+      "meridian_sounds:form/wayfarer/dry_ease_c"
+    ]
+  },
+  "form.undead.bathing": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.bathing",
+    "sounds": [
+      "meridian_sounds:form/undead/bathing_a",
+      "meridian_sounds:form/undead/bathing_b"
+    ]
+  },
+  "form.undead.swallow_breath": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.swallow_breath",
+    "sounds": [
+      "meridian_sounds:form/undead/swallow_breath_a",
+      "meridian_sounds:form/undead/swallow_breath_b",
+      "meridian_sounds:form/undead/swallow_breath_c"
+    ]
+  },
+  "form.undead.venom_set": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.venom_set",
+    "sounds": [
+      "meridian_sounds:form/undead/venom_set_a",
+      "meridian_sounds:form/undead/venom_set_b",
+      "meridian_sounds:form/undead/venom_set_c"
+    ]
+  },
+  "form.undead.bronze_step": {
+    "subtitle": "subtitles.meridian_sounds.form.undead.bronze_step",
+    "sounds": [
+      "meridian_sounds:form/undead/bronze_step_a",
+      "meridian_sounds:form/undead/bronze_step_b",
+      "meridian_sounds:form/undead/bronze_step_c",
+      "meridian_sounds:form/undead/bronze_step_d"
+    ]
+  },
+  "form.door_breaker.ram_hit": {
+    "subtitle": "subtitles.meridian_sounds.form.door_breaker.ram_hit",
+    "sounds": [
+      "meridian_sounds:form/door_breaker/ram_hit_a",
+      "meridian_sounds:form/door_breaker/ram_hit_b",
+      "meridian_sounds:form/door_breaker/ram_hit_c"
+    ]
+  },
+  "form.basic.breath": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.breath",
+    "sounds": [
+      "meridian_sounds:form/basic/breath_a",
+      "meridian_sounds:form/basic/breath_b",
+      "meridian_sounds:form/basic/breath_c"
+    ]
+  },
+  "form.basic.breath_clear": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.breath_clear",
+    "sounds": [
+      "meridian_sounds:form/basic/breath_clear_a",
+      "meridian_sounds:form/basic/breath_clear_b",
+      "meridian_sounds:form/basic/breath_clear_c"
+    ]
+  },
+  "form.basic.light_step": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.light_step",
+    "sounds": [
+      "meridian_sounds:form/basic/light_step_a",
+      "meridian_sounds:form/basic/light_step_b",
+      "meridian_sounds:form/basic/light_step_c"
+    ]
+  },
+  "form.basic.charge": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.charge",
+    "sounds": [
+      "meridian_sounds:form/basic/charge_a",
+      "meridian_sounds:form/basic/charge_b"
+    ]
+  },
+  "form.basic.charge_full": {
+    "subtitle": "subtitles.meridian_sounds.form.basic.charge_full",
+    "sounds": [
+      "meridian_sounds:form/basic/charge_full_a",
+      "meridian_sounds:form/basic/charge_full_b",
+      "meridian_sounds:form/basic/charge_full_c"
+    ]
+  },
+  "form.villager.golem_lift": {
+    "subtitle": "subtitles.meridian_sounds.form.villager.golem_lift",
+    "sounds": [
+      "meridian_sounds:form/villager/golem_lift_a",
+      "meridian_sounds:form/villager/golem_lift_b",
+      "meridian_sounds:form/villager/golem_lift_c"
+    ]
+  },
+  "form.villager.inch_power": {
+    "subtitle": "subtitles.meridian_sounds.form.villager.inch_power",
+    "sounds": [
+      "meridian_sounds:form/villager/inch_power_a",
+      "meridian_sounds:form/villager/inch_power_b",
+      "meridian_sounds:form/villager/inch_power_c"
+    ]
+  },
+  "form.piglin_sword.coil_cut": {
+    "subtitle": "subtitles.meridian_sounds.form.piglin_sword.coil_cut",
+    "sounds": [
+      "meridian_sounds:form/piglin_sword/coil_cut_a",
+      "meridian_sounds:form/piglin_sword/coil_cut_b",
+      "meridian_sounds:form/piglin_sword/coil_cut_c"
+    ]
+  },
+  "body.choke": {
+    "subtitle": "subtitles.meridian_sounds.body.choke",
+    "sounds": [
+      "meridian_sounds:body/choke_a",
+      "meridian_sounds:body/choke_b",
+      "meridian_sounds:body/choke_c"
+    ]
+  },
+  "weapon.whetstone.done": {
+    "subtitle": "subtitles.meridian_sounds.weapon.whetstone.done",
+    "sounds": [
+      "meridian_sounds:weapon/whetstone/done_a",
+      "meridian_sounds:weapon/whetstone/done_b",
+      "meridian_sounds:weapon/whetstone/done_c"
+    ]
+  },
+  "weapon.whetstone.slip": {
+    "subtitle": "subtitles.meridian_sounds.weapon.whetstone.slip",
+    "sounds": [
+      "meridian_sounds:weapon/whetstone/slip_a",
+      "meridian_sounds:weapon/whetstone/slip_b",
+      "meridian_sounds:weapon/whetstone/slip_c"
+    ]
+  },
+  "weapon.scabbard.surge": {
+    "subtitle": "subtitles.meridian_sounds.weapon.scabbard.surge",
+    "sounds": [
+      "meridian_sounds:weapon/scabbard/surge_a",
+      "meridian_sounds:weapon/scabbard/surge_b"
+    ]
+  },
+  "weapon.scabbard.snap": {
+    "subtitle": "subtitles.meridian_sounds.weapon.scabbard.snap",
+    "sounds": [
+      "meridian_sounds:weapon/scabbard/snap_a",
+      "meridian_sounds:weapon/scabbard/snap_b",
+      "meridian_sounds:weapon/scabbard/snap_c"
+    ]
+  },
+  "restraint.chain.fasten": {
+    "subtitle": "subtitles.meridian_sounds.restraint.chain.fasten",
+    "sounds": [
+      "meridian_sounds:restraint/chain/fasten_a",
+      "meridian_sounds:restraint/chain/fasten_b",
+      "meridian_sounds:restraint/chain/fasten_c"
+    ]
+  },
+  "ui.incense.plant": {
+    "subtitle": "subtitles.meridian_sounds.ui.incense.plant",
+    "sounds": [
+      "meridian_sounds:ui/incense/plant_a",
+      "meridian_sounds:ui/incense/plant_b",
+      "meridian_sounds:ui/incense/plant_c"
+    ]
+  },
+  "ui.lots.settle": {
+    "subtitle": "subtitles.meridian_sounds.ui.lots.settle",
+    "sounds": [
+      "meridian_sounds:ui/lots/settle_a",
+      "meridian_sounds:ui/lots/settle_b",
+      "meridian_sounds:ui/lots/settle_c"
+    ]
+  },
+  "ui.goal.done": {
+    "subtitle": "subtitles.meridian_sounds.ui.goal.done",
+    "sounds": [
+      "meridian_sounds:ui/goal/done_a",
+      "meridian_sounds:ui/goal/done_b"
+    ]
+  },
+  "ui.goal.revealed": {
+    "subtitle": "subtitles.meridian_sounds.ui.goal.revealed",
+    "sounds": [
+      "meridian_sounds:ui/goal/revealed_a",
+      "meridian_sounds:ui/goal/revealed_b"
+    ]
+  },
+  "ui.study.done": {
+    "subtitle": "subtitles.meridian_sounds.ui.study.done",
+    "sounds": [
+      "meridian_sounds:ui/study/done_a",
+      "meridian_sounds:ui/study/done_b"
+    ]
+  },
   "voice.hurt.male": {
     "subtitle": "subtitles.meridian_sounds.voice.hurt.male",
     "sounds": [

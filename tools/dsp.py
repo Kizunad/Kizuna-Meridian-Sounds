@@ -152,12 +152,12 @@ def loudness(x):
     return -0.691 + 10 * np.log10(m + 1e-12)
 
 
-def finish(x, target=TARGET_LUFS, fade_in=0.002, fade_out=0.03):
+def finish(x, target=TARGET_LUFS, fade_in=0.002, fade_out=0.03, keep_head=False):
     """去直流、裁尾、淡入淡出、规整响度；冲得太高的峰用软限幅收住。"""
     x = hpf(np.asarray(x, float), 35)
     env = np.abs(x)
     keep = np.nonzero(env > env.max() * 0.002)[0]
-    x = x[max(0, keep[0] - 40):keep[-1] + int(fade_out * FS)].copy()
+    x = x[0 if keep_head else max(0, keep[0] - 40):keep[-1] + int(fade_out * FS)].copy()
     i, o = int(fade_in * FS), min(len(x) // 3, int(fade_out * FS))
     x[:i] *= np.linspace(0, 1, i)
     x[-o:] *= np.cos(np.linspace(0, np.pi / 2, o)) ** 2
