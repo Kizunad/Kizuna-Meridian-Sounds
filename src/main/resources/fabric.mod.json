@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "meridian_sounds",
+  "version": "${version}",
+  "name": "经脉 - 通用音效",
+  "contact": {
+    "homepage": "https://github.com/Kizunad/Kizuna-Meridian-Sounds",
+    "sources": "https://github.com/Kizunad/Kizuna-Meridian-Sounds",
+    "issues": "https://github.com/Kizunad/Kizuna-Meridian-Sounds/issues"
+  },
+  "description": "Shared sound events for the Meridian mods: weapons, voices, treatment, movement, qi, towns and wilds.\n各附属共用的音效：兵器、人声、治疗、身法、真炁、城镇和野外。",
+  "authors": [
+    "Kizunad"
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "icon": "assets/meridian_sounds/icon.png",
+  "environment": "*",
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.2",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "main": [
+      "dev.kizuna.meridian.sounds.MeridianSounds"
+    ]
+  }
+}

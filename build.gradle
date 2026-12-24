@@ -1,0 +1,88 @@
+plugins {
+    id 'java-library'
+    alias(libs.plugins.fabric.loom)
+}
+
+group = 'dev.kizuna.meridian.sounds'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
+    withSourcesJar()
+}
+
+dependencies {
+    // 26.x 不混淆：直接用官方名编译。主代码只用原版和 Fabric，不依赖别的附属。
+    minecraft libs.minecraft
+    implementation libs.fabric.loader
+    implementation libs.fabric.api
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = libs.versions.java.get().toInteger()
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand([version: project.version]) { escapeBackslash = true }
+    }
+}
+
+jar { from 'LICENSE', 'NOTICE', 'CREDITS.md' }
+
+apply from: new File(kizunaWorkspace.directory('framework'), 'scripts/full-assembly.gradle')
+
+def gametestRunDirectory = providers.gradleProperty('gametestRunDir').getOrElse('build/gametest')
+
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    mods {
+        meridian_sounds { sourceSet sourceSets.main }
+        meridian_sounds_gametest { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            server()
+            name '通用音效库 GameTest'
+            source sourceSets.gametest
+            runDir gametestRunDirectory
+            vmArg '-Dfabric-api.gametest'
+            vmArg '-Dfabric-api.gametest.report-file=build/gametest-results.xml'
+            if (providers.gradleProperty('gametestFilter').isPresent()) {
+                vmArg "-Dfabric-api.gametest.filter=${providers.gradleProperty('gametestFilter').get()}"
+            }
+        }
+    }
+}
+
+afterEvaluate {
+    tasks.named('runGametest') {
+        doFirst {
+            // 每局从空目录新建世界；完整装配里的 owo 缺 eula.txt 时会读控制台确认，预先写好。
+            def runDirectory = file(gametestRunDirectory)
+            runDirectory.mkdirs()
+            new File(runDirectory, 'world').deleteDir()
+            new File(runDirectory, 'eula.txt').text = 'eula=true\n'
+            new File(runDirectory, 'server.properties').text = '''online-mode=false
+server-ip=127.0.0.1
+server-port=0
+generate-structures=false
+view-distance=2
+simulation-distance=2
+'''
+        }
+    }
+}

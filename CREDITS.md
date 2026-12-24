@@ -1,0 +1,395 @@
+# 音效来源与许可
+
+| 文件 | 来源 | 作者 | 许可和改动 |
+|---|---|---|---|
+| weapon/sword/swing_a.ogg | tools/synth.py（weapon.sword.swing，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/sword/swing_b.ogg | tools/synth.py（weapon.sword.swing，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/sword/swing_c.ogg | tools/synth.py（weapon.sword.swing，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/swing_a.ogg | tools/synth.py（weapon.blade.swing，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/swing_b.ogg | tools/synth.py（weapon.blade.swing，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/swing_c.ogg | tools/synth.py（weapon.blade.swing，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/polearm/swing_a.ogg | tools/synth.py（weapon.polearm.swing，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/polearm/swing_b.ogg | tools/synth.py（weapon.polearm.swing，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/polearm/swing_c.ogg | tools/synth.py（weapon.polearm.swing，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/hammer/swing_a.ogg | tools/synth.py（weapon.hammer.swing，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/hammer/swing_b.ogg | tools/synth.py（weapon.hammer.swing，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/fist/swing_a.ogg | tools/synth.py（weapon.fist.swing，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/fist/swing_b.ogg | tools/synth.py（weapon.fist.swing，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/fist/swing_c.ogg | tools/synth.py（weapon.fist.swing，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/throw/release_a.ogg | tools/synth.py（weapon.throw.release，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/throw/release_b.ogg | tools/synth.py（weapon.throw.release，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/throw/release_c.ogg | tools/synth.py（weapon.throw.release，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/sword/draw_a.ogg | tools/synth.py（weapon.sword.draw，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/sword/draw_b.ogg | tools/synth.py（weapon.sword.draw，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/sword/sheathe_a.ogg | tools/synth.py（weapon.sword.sheathe，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/sword/sheathe_b.ogg | tools/synth.py（weapon.sword.sheathe，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/draw_a.ogg | tools/synth.py（weapon.blade.draw，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/draw_b.ogg | tools/synth.py（weapon.blade.draw，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/sheathe_a.ogg | tools/synth.py（weapon.blade.sheathe，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/blade/sheathe_b.ogg | tools/synth.py（weapon.blade.sheathe，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/bow/draw_a.ogg | tools/synth.py（weapon.bow.draw，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/bow/draw_b.ogg | tools/synth.py（weapon.bow.draw，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/bow/release_a.ogg | tools/synth.py（weapon.bow.release，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/bow/release_b.ogg | tools/synth.py（weapon.bow.release，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/bow/release_c.ogg | tools/synth.py（weapon.bow.release，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/crossbow/load_a.ogg | tools/synth.py（weapon.crossbow.load，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/crossbow/load_b.ogg | tools/synth.py（weapon.crossbow.load，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/crossbow/release_a.ogg | tools/synth.py（weapon.crossbow.release，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/crossbow/release_b.ogg | tools/synth.py（weapon.crossbow.release，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/crossbow/release_c.ogg | tools/synth.py（weapon.crossbow.release，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/slash_a.ogg | tools/synth.py（hit.flesh.slash，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/slash_b.ogg | tools/synth.py（hit.flesh.slash，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/slash_c.ogg | tools/synth.py（hit.flesh.slash，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/pierce_a.ogg | tools/synth.py（hit.flesh.pierce，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/pierce_b.ogg | tools/synth.py（hit.flesh.pierce，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/blunt_a.ogg | tools/synth.py（hit.flesh.blunt，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/blunt_b.ogg | tools/synth.py（hit.flesh.blunt，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/flesh/blunt_c.ogg | tools/synth.py（hit.flesh.blunt，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/leather_a.ogg | tools/synth.py（hit.armor.leather，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/leather_b.ogg | tools/synth.py（hit.armor.leather，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/leather_c.ogg | tools/synth.py（hit.armor.leather，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/chain_a.ogg | tools/synth.py（hit.armor.chain，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/chain_b.ogg | tools/synth.py（hit.armor.chain，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/chain_c.ogg | tools/synth.py（hit.armor.chain，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/plate_a.ogg | tools/synth.py（hit.armor.plate，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/plate_b.ogg | tools/synth.py（hit.armor.plate，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/armor/plate_c.ogg | tools/synth.py（hit.armor.plate，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/shield/wood_a.ogg | tools/synth.py（hit.shield.wood，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/shield/wood_b.ogg | tools/synth.py（hit.shield.wood，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/shield/wood_c.ogg | tools/synth.py（hit.shield.wood，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/parry_a.ogg | tools/synth.py（hit.parry，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/parry_b.ogg | tools/synth.py（hit.parry，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/parry_c.ogg | tools/synth.py（hit.parry，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/parry_d.ogg | tools/synth.py（hit.parry，变体 4） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/clash_a.ogg | tools/synth.py（hit.clash，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/clash_b.ogg | tools/synth.py（hit.clash，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/clash_c.ogg | tools/synth.py（hit.clash，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bone/break_a.ogg | tools/synth.py（body.bone.break，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bone/break_b.ogg | tools/synth.py（body.bone.break，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bone/break_c.ogg | tools/synth.py（body.bone.break，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/joint/reset_a.ogg | tools/synth.py（body.joint.reset，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/joint/reset_b.ogg | tools/synth.py（body.joint.reset，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bandage/wrap_a.ogg | tools/synth.py（body.bandage.wrap，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bandage/wrap_b.ogg | tools/synth.py（body.bandage.wrap，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bandage/wrap_c.ogg | tools/synth.py（body.bandage.wrap，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/cloth/tear_a.ogg | tools/synth.py（body.cloth.tear，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/cloth/tear_b.ogg | tools/synth.py（body.cloth.tear，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/cloth/tear_c.ogg | tools/synth.py（body.cloth.tear，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/salve/apply_a.ogg | tools/synth.py（body.salve.apply，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/salve/apply_b.ogg | tools/synth.py（body.salve.apply，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/splint/fix_a.ogg | tools/synth.py（body.splint.fix，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/splint/fix_b.ogg | tools/synth.py（body.splint.fix，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/arrow/extract_a.ogg | tools/synth.py（body.arrow.extract，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/arrow/extract_b.ogg | tools/synth.py（body.arrow.extract，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/fall_a.ogg | tools/synth.py（body.fall，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/fall_b.ogg | tools/synth.py（body.fall，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/fall_c.ogg | tools/synth.py（body.fall，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/roll_a.ogg | tools/synth.py（body.roll，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/roll_b.ogg | tools/synth.py（body.roll，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/pant_a.ogg | tools/synth.py（body.pant，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/pant_b.ogg | tools/synth.py（body.pant，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/pant_c.ogg | tools/synth.py（body.pant，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/wind/gust_a.ogg | tools/synth.py（wild.wind.gust，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/wind/gust_b.ogg | tools/synth.py（wild.wind.gust，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/wind/gust_c.ogg | tools/synth.py（wild.wind.gust，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/bell/temple_a.ogg | tools/synth.py（town.bell.temple，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/bell/temple_b.ogg | tools/synth.py（town.bell.temple，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/bell/temple_c.ogg | tools/synth.py（town.bell.temple，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/drum/big_a.ogg | tools/synth.py（town.drum.big，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/drum/big_b.ogg | tools/synth.py（town.drum.big，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/drum/big_c.ogg | tools/synth.py（town.drum.big，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/clapper/watch_a.ogg | tools/synth.py（town.clapper.watch，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/clapper/watch_b.ogg | tools/synth.py（town.clapper.watch，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/clapper/watch_c.ogg | tools/synth.py（town.clapper.watch，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/abacus_a.ogg | tools/synth.py（town.abacus，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/abacus_b.ogg | tools/synth.py（town.abacus，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/abacus_c.ogg | tools/synth.py（town.abacus，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/pour/tea_a.ogg | tools/synth.py（town.pour.tea，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/pour/tea_b.ogg | tools/synth.py（town.pour.tea，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/pour/tea_c.ogg | tools/synth.py（town.pour.tea，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/pour/wine_a.ogg | tools/synth.py（town.pour.wine，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/pour/wine_b.ogg | tools/synth.py（town.pour.wine，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/pour/wine_c.ogg | tools/synth.py（town.pour.wine，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/cart/roll_a.ogg | tools/synth.py（town.cart.roll，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/cart/roll_b.ogg | tools/synth.py（town.cart.roll，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/tile/step_a.ogg | tools/synth.py（move.tile.step，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/tile/step_b.ogg | tools/synth.py（move.tile.step，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/tile/step_c.ogg | tools/synth.py（move.tile.step，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| move/tile/step_d.ogg | tools/synth.py（move.tile.step，变体 4） | 本项目 | 自制合成，未用任何外部素材 |
+| move/cloth/flap_a.ogg | tools/synth.py（move.cloth.flap，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/cloth/flap_b.ogg | tools/synth.py（move.cloth.flap，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/cloth/flap_c.ogg | tools/synth.py（move.cloth.flap，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| move/land/light_a.ogg | tools/synth.py（move.land.light，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/land/light_b.ogg | tools/synth.py（move.land.light，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/land/light_c.ogg | tools/synth.py（move.land.light，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| move/land/heavy_a.ogg | tools/synth.py（move.land.heavy，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/land/heavy_b.ogg | tools/synth.py（move.land.heavy，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/land/heavy_c.ogg | tools/synth.py（move.land.heavy，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| move/wall/kick_a.ogg | tools/synth.py（move.wall.kick，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/wall/kick_b.ogg | tools/synth.py（move.wall.kick，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/wall/kick_c.ogg | tools/synth.py（move.wall.kick，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| move/slide_a.ogg | tools/synth.py（move.slide，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/slide_b.ogg | tools/synth.py（move.slide，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/slide_c.ogg | tools/synth.py（move.slide，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| move/climb_a.ogg | tools/synth.py（move.climb，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| move/climb_b.ogg | tools/synth.py（move.climb，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| move/climb_c.ogg | tools/synth.py（move.climb，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/circulate_a.ogg | tools/synth.py（qi.circulate，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/circulate_b.ogg | tools/synth.py（qi.circulate，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/circulate_c.ogg | tools/synth.py（qi.circulate，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/gather_a.ogg | tools/synth.py（qi.gather，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/gather_b.ogg | tools/synth.py（qi.gather，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/gather_c.ogg | tools/synth.py（qi.gather，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/breakthrough_a.ogg | tools/synth.py（qi.breakthrough，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/breakthrough_b.ogg | tools/synth.py（qi.breakthrough，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/deviation_a.ogg | tools/synth.py（qi.deviation，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/deviation_b.ogg | tools/synth.py（qi.deviation，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/wind_a.ogg | tools/synth.py（qi.element.wind，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/wind_b.ogg | tools/synth.py（qi.element.wind，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/fire_a.ogg | tools/synth.py（qi.element.fire，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/fire_b.ogg | tools/synth.py（qi.element.fire，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/water_a.ogg | tools/synth.py（qi.element.water，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/water_b.ogg | tools/synth.py（qi.element.water，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/thunder_a.ogg | tools/synth.py（qi.element.thunder，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/thunder_b.ogg | tools/synth.py（qi.element.thunder，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/ice_a.ogg | tools/synth.py（qi.element.ice，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| qi/element/ice_b.ogg | tools/synth.py（qi.element.ice，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/seal/stamp_a.ogg | tools/synth.py（ui.seal.stamp，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/seal/stamp_b.ogg | tools/synth.py（ui.seal.stamp，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/seal/stamp_c.ogg | tools/synth.py（ui.seal.stamp，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/gain_a.ogg | tools/synth.py（ui.gain，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/gain_b.ogg | tools/synth.py（ui.gain，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/gain_c.ogg | tools/synth.py（ui.gain，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/notice_a.ogg | tools/synth.py（ui.notice，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/notice_b.ogg | tools/synth.py（ui.notice，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/notice_c.ogg | tools/synth.py（ui.notice，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/fail_a.ogg | tools/synth.py（ui.fail，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/fail_b.ogg | tools/synth.py（ui.fail，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/fail_c.ogg | tools/synth.py（ui.fail，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/bounty/take_a.ogg | tools/synth.py（ui.bounty.take，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/bounty/take_b.ogg | tools/synth.py（ui.bounty.take，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/bounty/take_c.ogg | tools/synth.py（ui.bounty.take，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/wolf/howl_a.ogg | tools/synth.py（wild.wolf.howl，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/wolf/howl_b.ogg | tools/synth.py（wild.wolf.howl，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/wolf/howl_c.ogg | tools/synth.py（wild.wolf.howl，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/eagle/cry_a.ogg | tools/synth.py（wild.eagle.cry，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/eagle/cry_b.ogg | tools/synth.py（wild.eagle.cry，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/eagle/cry_c.ogg | tools/synth.py（wild.eagle.cry，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/snake/hiss_a.ogg | tools/synth.py（wild.snake.hiss，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/snake/hiss_b.ogg | tools/synth.py（wild.snake.hiss，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/snake/hiss_c.ogg | tools/synth.py（wild.snake.hiss，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/fire/earth_a.ogg | tools/synth.py（wild.fire.earth，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| wild/fire/earth_b.ogg | tools/synth.py（wild.fire.earth，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/bamboo_a.ogg | tools/synth.py（ambience.bamboo，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/pines_a.ogg | tools/synth.py（ambience.pines，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/waterfall/near_a.ogg | tools/synth.py（ambience.waterfall.near，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ambience/waterfall/far_a.ogg | tools/synth.py（ambience.waterfall.far，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/shackle/close_a.ogg | tools/synth.py（restraint.shackle.close，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/shackle/close_b.ogg | tools/synth.py（restraint.shackle.close，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/shackle/close_c.ogg | tools/synth.py（restraint.shackle.close，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/shackle/open_a.ogg | tools/synth.py（restraint.shackle.open，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/shackle/open_b.ogg | tools/synth.py（restraint.shackle.open，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/shackle/open_c.ogg | tools/synth.py（restraint.shackle.open，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/rattle_a.ogg | tools/synth.py（restraint.chain.rattle，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/rattle_b.ogg | tools/synth.py（restraint.chain.rattle，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/rattle_c.ogg | tools/synth.py（restraint.chain.rattle，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/rattle_d.ogg | tools/synth.py（restraint.chain.rattle，变体 4） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/drop_a.ogg | tools/synth.py（restraint.chain.drop，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/drop_b.ogg | tools/synth.py（restraint.chain.drop，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/drop_c.ogg | tools/synth.py（restraint.chain.drop，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/snap_a.ogg | tools/synth.py（restraint.chain.snap，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/snap_b.ogg | tools/synth.py（restraint.chain.snap，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/chain/snap_c.ogg | tools/synth.py（restraint.chain.snap，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/whetstone_a.ogg | tools/synth.py（weapon.whetstone，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/whetstone_b.ogg | tools/synth.py（weapon.whetstone，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| weapon/whetstone_c.ogg | tools/synth.py（weapon.whetstone，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bandage/unwrap_a.ogg | tools/synth.py（body.bandage.unwrap，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bandage/unwrap_b.ogg | tools/synth.py（body.bandage.unwrap，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/bandage/unwrap_c.ogg | tools/synth.py（body.bandage.unwrap，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| body/splint/remove_a.ogg | tools/synth.py（body.splint.remove，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| body/splint/remove_b.ogg | tools/synth.py（body.splint.remove，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| body/splint/remove_c.ogg | tools/synth.py（body.splint.remove，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/shield/break_a.ogg | tools/synth.py（hit.shield.break，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/shield/break_b.ogg | tools/synth.py（hit.shield.break，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/shield/break_c.ogg | tools/synth.py（hit.shield.break，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/dummy/wood_a.ogg | tools/synth.py（hit.dummy.wood，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/dummy/wood_b.ogg | tools/synth.py（hit.dummy.wood，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/dummy/wood_c.ogg | tools/synth.py（hit.dummy.wood，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| hit/dummy/wood_d.ogg | tools/synth.py（hit.dummy.wood，变体 4） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/lots/shake_a.ogg | tools/synth.py（ui.lots.shake，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/lots/shake_b.ogg | tools/synth.py（ui.lots.shake，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/lots/shake_c.ogg | tools/synth.py（ui.lots.shake，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/lots/draw_a.ogg | tools/synth.py（ui.lots.draw，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/lots/draw_b.ogg | tools/synth.py（ui.lots.draw，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/lots/draw_c.ogg | tools/synth.py（ui.lots.draw，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/item/pickup_a.ogg | tools/synth.py（ui.item.pickup，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/item/pickup_b.ogg | tools/synth.py（ui.item.pickup，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| ui/item/pickup_c.ogg | tools/synth.py（ui.item.pickup，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/flint/strike_a.ogg | tools/synth.py（town.flint.strike，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/flint/strike_b.ogg | tools/synth.py（town.flint.strike，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/flint/strike_c.ogg | tools/synth.py（town.flint.strike，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/rooster/crow_a.ogg | tools/synth.py（town.rooster.crow，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/rooster/crow_b.ogg | tools/synth.py（town.rooster.crow，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/rooster/crow_c.ogg | tools/synth.py（town.rooster.crow，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| town/horse/neigh_a.ogg | tools/synth.py（town.horse.neigh，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| town/horse/neigh_b.ogg | tools/synth.py（town.horse.neigh，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| town/horse/neigh_c.ogg | tools/synth.py（town.horse.neigh，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| status/acupoint/seal_a.ogg | tools/synth.py（status.acupoint.seal，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| status/acupoint/seal_b.ogg | tools/synth.py（status.acupoint.seal，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| status/acupoint/seal_c.ogg | tools/synth.py（status.acupoint.seal，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| status/slow_a.ogg | tools/synth.py（status.slow，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| status/slow_b.ogg | tools/synth.py（status.slow，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| status/slow_c.ogg | tools/synth.py（status.slow，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| status/poison_a.ogg | tools/synth.py（status.poison，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| status/poison_b.ogg | tools/synth.py（status.poison，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| status/poison_c.ogg | tools/synth.py（status.poison，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| status/poison/slow_a.ogg | tools/synth.py（status.poison.slow，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| status/poison/slow_b.ogg | tools/synth.py（status.poison.slow，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| status/poison/slow_c.ogg | tools/synth.py（status.poison.slow，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| status/dazed_a.ogg | tools/synth.py（status.dazed，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| status/dazed_b.ogg | tools/synth.py（status.dazed，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| status/dazed_c.ogg | tools/synth.py（status.dazed，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/rope/tie_a.ogg | tools/synth.py（restraint.rope.tie，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/rope/tie_b.ogg | tools/synth.py（restraint.rope.tie，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/rope/tie_c.ogg | tools/synth.py（restraint.rope.tie，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/rope/untie_a.ogg | tools/synth.py（restraint.rope.untie，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/rope/untie_b.ogg | tools/synth.py（restraint.rope.untie，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| restraint/rope/untie_c.ogg | tools/synth.py（restraint.rope.untie，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/launch_a.ogg | tools/synth.py（thrown.sleeve_bolt.launch，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/launch_b.ogg | tools/synth.py（thrown.sleeve_bolt.launch，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/launch_c.ogg | tools/synth.py（thrown.sleeve_bolt.launch，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/hit_a.ogg | tools/synth.py（thrown.sleeve_bolt.hit，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/hit_b.ogg | tools/synth.py（thrown.sleeve_bolt.hit，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/hit_c.ogg | tools/synth.py（thrown.sleeve_bolt.hit，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/land/wood_a.ogg | tools/synth.py（thrown.sleeve_bolt.land.wood，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/land/wood_b.ogg | tools/synth.py（thrown.sleeve_bolt.land.wood，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/land/wood_c.ogg | tools/synth.py（thrown.sleeve_bolt.land.wood，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/land/stone_a.ogg | tools/synth.py（thrown.sleeve_bolt.land.stone，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/land/stone_b.ogg | tools/synth.py（thrown.sleeve_bolt.land.stone，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/land/stone_c.ogg | tools/synth.py（thrown.sleeve_bolt.land.stone，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/empty_a.ogg | tools/synth.py（thrown.sleeve_bolt.empty，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/empty_b.ogg | tools/synth.py（thrown.sleeve_bolt.empty，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/sleeve_bolt/empty_c.ogg | tools/synth.py（thrown.sleeve_bolt.empty，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/launch_a.ogg | tools/synth.py（thrown.plum_dart.launch，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/launch_b.ogg | tools/synth.py（thrown.plum_dart.launch，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/launch_c.ogg | tools/synth.py（thrown.plum_dart.launch，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/hit_a.ogg | tools/synth.py（thrown.plum_dart.hit，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/hit_b.ogg | tools/synth.py（thrown.plum_dart.hit，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/hit_c.ogg | tools/synth.py（thrown.plum_dart.hit，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/land/wood_a.ogg | tools/synth.py（thrown.plum_dart.land.wood，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/land/wood_b.ogg | tools/synth.py（thrown.plum_dart.land.wood，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/land/wood_c.ogg | tools/synth.py（thrown.plum_dart.land.wood，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/land/stone_a.ogg | tools/synth.py（thrown.plum_dart.land.stone，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/land/stone_b.ogg | tools/synth.py（thrown.plum_dart.land.stone，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/plum_dart/land/stone_c.ogg | tools/synth.py（thrown.plum_dart.land.stone，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/launch_a.ogg | tools/synth.py（thrown.iron_lotus_seed.launch，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/launch_b.ogg | tools/synth.py（thrown.iron_lotus_seed.launch，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/launch_c.ogg | tools/synth.py（thrown.iron_lotus_seed.launch，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/hit_a.ogg | tools/synth.py（thrown.iron_lotus_seed.hit，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/hit_b.ogg | tools/synth.py（thrown.iron_lotus_seed.hit，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/hit_c.ogg | tools/synth.py（thrown.iron_lotus_seed.hit，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/land/wood_a.ogg | tools/synth.py（thrown.iron_lotus_seed.land.wood，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/land/wood_b.ogg | tools/synth.py（thrown.iron_lotus_seed.land.wood，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/land/wood_c.ogg | tools/synth.py（thrown.iron_lotus_seed.land.wood，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/land/stone_a.ogg | tools/synth.py（thrown.iron_lotus_seed.land.stone，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/land/stone_b.ogg | tools/synth.py（thrown.iron_lotus_seed.land.stone，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/iron_lotus_seed/land/stone_c.ogg | tools/synth.py（thrown.iron_lotus_seed.land.stone，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/launch_a.ogg | tools/synth.py（thrown.locust_stone.launch，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/launch_b.ogg | tools/synth.py（thrown.locust_stone.launch，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/launch_c.ogg | tools/synth.py（thrown.locust_stone.launch，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/hit_a.ogg | tools/synth.py（thrown.locust_stone.hit，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/hit_b.ogg | tools/synth.py（thrown.locust_stone.hit，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/hit_c.ogg | tools/synth.py（thrown.locust_stone.hit，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/land/wood_a.ogg | tools/synth.py（thrown.locust_stone.land.wood，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/land/wood_b.ogg | tools/synth.py（thrown.locust_stone.land.wood，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/land/wood_c.ogg | tools/synth.py（thrown.locust_stone.land.wood，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/land/stone_a.ogg | tools/synth.py（thrown.locust_stone.land.stone，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/land/stone_b.ogg | tools/synth.py（thrown.locust_stone.land.stone，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| thrown/locust_stone/land/stone_c.ogg | tools/synth.py（thrown.locust_stone.land.stone，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| voice/hurt/male_a.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 001 开头 | EmoPreben | CC0；截 0–0.5 秒，高通 60 Hz，规整响度 |
+| voice/hurt/male_b.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 002 开头 | EmoPreben | CC0；截 0–0.57 秒，高通 60 Hz，规整响度 |
+| voice/hurt/male_c.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 004 开头 | EmoPreben | CC0；截 0.1–0.63 秒，高通 60 Hz，规整响度 |
+| voice/hurt/male_d.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 005 开头 | EmoPreben | CC0；截 0–0.57 秒，高通 60 Hz，规整响度 |
+| voice/hurt/male_e.ogg | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds)，文件名以 004 开头 | qubodup | CC0；截 0.03–0.6 秒，高通 60 Hz，规整响度 |
+| voice/hurt/female_a.ogg | [Female Hurt Grunts & Groans](https://opengameart.org/content/female-hurt-grunts-groans)，文件名以 female 开头 | Nocturnal_Vanguard | CC0；截 0.47–1.15 秒，高通 60 Hz，规整响度 |
+| voice/hurt/female_b.ogg | [Female Hurt Grunts & Groans](https://opengameart.org/content/female-hurt-grunts-groans)，文件名以 female 开头 | Nocturnal_Vanguard | CC0；截 2.07–2.72 秒，高通 60 Hz，规整响度 |
+| voice/hurt/female_c.ogg | [Female Hurt Grunts & Groans](https://opengameart.org/content/female-hurt-grunts-groans)，文件名以 female 开头 | Nocturnal_Vanguard | CC0；截 3.69–4.16 秒，高通 60 Hz，规整响度 |
+| voice/hurt/female_d.ogg | [Female Hurt Grunts & Groans](https://opengameart.org/content/female-hurt-grunts-groans)，文件名以 female 开头 | Nocturnal_Vanguard | CC0；截 7.34–8.14 秒，高通 60 Hz，规整响度 |
+| voice/strain/male_a.ogg | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds)，文件名以 009 开头 | qubodup | CC0；截 0.03–0.7 秒，高通 60 Hz，规整响度 |
+| voice/strain/male_b.ogg | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds)，文件名以 005 开头 | qubodup | CC0；截 0.05–0.47 秒，高通 60 Hz，规整响度 |
+| voice/strain/male_c.ogg | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds)，文件名以 014 开头 | qubodup | CC0；截 0.08–0.7 秒，高通 60 Hz，规整响度 |
+| voice/death/male_a.ogg | [grunts of male death and pain](https://opengameart.org/content/grunts-male-death-and-pain)，文件名以 death 开头 | thebardofblasphemy | CC0；截 14.47–16.1 秒，高通 60 Hz，规整响度 |
+| voice/death/male_b.ogg | [grunts of male death and pain](https://opengameart.org/content/grunts-male-death-and-pain)，文件名以 death 开头 | thebardofblasphemy | CC0；截 23.9–25.8 秒，高通 60 Hz，规整响度 |
+| voice/death/male_c.ogg | [grunts of male death and pain](https://opengameart.org/content/grunts-male-death-and-pain)，文件名以 death 开头 | thebardofblasphemy | CC0；截 4.0–6.1 秒，高通 60 Hz，规整响度 |
+| voice/death/male_d.ogg | [grunts of male death and pain](https://opengameart.org/content/grunts-male-death-and-pain)，文件名以 death 开头 | thebardofblasphemy | CC0；截 36.0–37.35 秒，高通 60 Hz，规整响度 |
+| voice/scream/female_a.ogg | [Female Scream 1](https://opengameart.org/content/female-scream-1)，文件名以 female 开头 | Nocturnal_Vanguard | CC0；截 0.55–1.5 秒，高通 60 Hz，规整响度 |
+| voice/scream/female_b.ogg | [Female Hurt Grunts & Groans](https://opengameart.org/content/female-hurt-grunts-groans)，文件名以 female 开头 | Nocturnal_Vanguard | CC0；截 4.95–6.15 秒，高通 60 Hz，规整响度 |
+| voice/cough/old_a.ogg | [Old Man Cough](https://opengameart.org/content/old-man-cough)，文件名以 old 开头 | AntumDeluge | CC0；截 0–2.4 秒，高通 60 Hz，规整响度 |
+| voice/cough/old_b.ogg | [Old Man Cough](https://opengameart.org/content/old-man-cough)，文件名以 old 开头 | AntumDeluge | CC0；截 0–1.25 秒，高通 60 Hz，变调 ×0.92，规整响度 |
+| voice/cough/old_c.ogg | [Old Man Cough](https://opengameart.org/content/old-man-cough)，文件名以 old 开头 | AntumDeluge | CC0；截 1.2–2.35 秒，高通 60 Hz，变调 ×1.06，规整响度 |
+| voice/cough/adult_a.ogg | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx)，文件名以 017 开头 | rubberduck | CC0；截 0–0.43 秒，高通 60 Hz，规整响度 |
+| voice/cough/adult_b.ogg | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx)，文件名以 018 开头 | rubberduck | CC0；截 0–0.35 秒，高通 60 Hz，规整响度 |
+| voice/cough/adult_c.ogg | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx)，文件名以 019 开头 | rubberduck | CC0；截 0–0.84 秒，高通 60 Hz，规整响度 |
+| ui/page/turn_a.ogg | [10 Book Page Flips](https://opengameart.org/content/10-book-page-flips)，文件名以 000 开头 | StarNinjas | CC0；截 0.12–0.95 秒，高通 60 Hz，规整响度 |
+| ui/page/turn_b.ogg | [10 Book Page Flips](https://opengameart.org/content/10-book-page-flips)，文件名以 001 开头 | StarNinjas | CC0；截 0.05–0.65 秒，高通 60 Hz，规整响度 |
+| ui/page/turn_c.ogg | [10 Book Page Flips](https://opengameart.org/content/10-book-page-flips)，文件名以 004 开头 | StarNinjas | CC0；截 0.15–0.8 秒，高通 60 Hz，规整响度 |
+| ui/page/turn_d.ogg | [10 Book Page Flips](https://opengameart.org/content/10-book-page-flips)，文件名以 005 开头 | StarNinjas | CC0；截 0–0.5 秒，高通 60 Hz，规整响度 |
+| ui/page/turn_e.ogg | [10 Book Page Flips](https://opengameart.org/content/10-book-page-flips)，文件名以 003 开头 | StarNinjas | CC0；截 0.1–0.65 秒，高通 60 Hz，规整响度 |
+| ui/scroll/open_a.ogg | [Book Flip Sounds](https://opengameart.org/content/book-flip-sounds)，文件名以 006 开头 | Voltiment555 | CC0；截 0.1–1.5 秒，高通 90 Hz，变调 ×0.85，规整响度 |
+| ui/scroll/open_b.ogg | [Book Flip Sounds](https://opengameart.org/content/book-flip-sounds)，文件名以 008 开头 | Voltiment555 | CC0；截 0–1.3 秒，高通 90 Hz，变调 ×0.85，规整响度 |
+| ui/coin_a.ogg | [Coin Drop](https://opengameart.org/content/coin-drop)，文件名以 coin 开头 | Vinrax | CC0；截 0.42–1.2 秒，高通 60 Hz，规整响度 |
+| ui/coin_b.ogg | [coin sounds](https://opengameart.org/content/coin-sounds)，文件名以 coin 开头 | syncopika | CC0；截 0.35–1.1 秒，高通 60 Hz，规整响度 |
+| ui/coin_c.ogg | [coin sounds](https://opengameart.org/content/coin-sounds)，文件名以 coin 开头 | syncopika | CC0；截 6.9–7.72 秒，高通 60 Hz，规整响度 |
+| ui/coin_d.ogg | [coin sounds](https://opengameart.org/content/coin-sounds)，文件名以 coin 开头 | syncopika | CC0；截 9.56–10.3 秒，高通 60 Hz，规整响度 |
+| ui/coin_e.ogg | [coin sounds](https://opengameart.org/content/coin-sounds)，文件名以 coin 开头 | syncopika | CC0；截 12.6–13.15 秒，高通 60 Hz，规整响度 |
+| town/door/open_a.ogg | [Door Open, Door Close Set](https://opengameart.org/content/door-open-door-close-set)，文件名以 016 开头 | qubodup | CC0；截 0–0.85 秒，高通 60 Hz，规整响度 |
+| town/door/open_b.ogg | [Door Open, Door Close Set](https://opengameart.org/content/door-open-door-close-set)，文件名以 010 开头 | qubodup | CC0；截 0–0.6 秒，高通 60 Hz，规整响度 |
+| town/door/open_c.ogg | [Door Open, Door Close Set](https://opengameart.org/content/door-open-door-close-set)，文件名以 014 开头 | qubodup | CC0；截 0–0.45 秒，高通 60 Hz，规整响度 |
+| town/door/close_a.ogg | [Door Open, Door Close Set](https://opengameart.org/content/door-open-door-close-set)，文件名以 005 开头 | qubodup | CC0；截 0–0.65 秒，高通 60 Hz，规整响度 |
+| town/door/close_b.ogg | [Door Open, Door Close Set](https://opengameart.org/content/door-open-door-close-set)，文件名以 008 开头 | qubodup | CC0；截 0–0.65 秒，高通 60 Hz，规整响度 |
+| town/door/close_c.ogg | [Door Open, Door Close Set](https://opengameart.org/content/door-open-door-close-set)，文件名以 009 开头 | qubodup | CC0；截 0–0.6 秒，高通 60 Hz，规整响度 |
+| town/gate/creak_a.ogg | [Creaky Door Hinge Spooky](https://opengameart.org/content/creaky-door-hinge-spooky)，文件名以 creaky 开头 | w.forster.1 | CC0；截 0.2–3.2 秒，高通 60 Hz，规整响度 |
+| town/dishes_a.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx)，文件名以 003 开头 | rubberduck | CC0；截 0–0.8 秒，高通 60 Hz，规整响度 |
+| town/dishes_b.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx)，文件名以 004 开头 | rubberduck | CC0；截 0–0.8 秒，高通 60 Hz，规整响度 |
+| town/dishes_c.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx)，文件名以 005 开头 | rubberduck | CC0；截 0–0.8 秒，高通 60 Hz，规整响度 |
+| town/dishes_d.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx)，文件名以 006 开头 | rubberduck | CC0；截 0–0.8 秒，高通 60 Hz，规整响度 |
+| town/dog/bark_a.ogg | [Dog sounds](https://opengameart.org/content/dog-sounds)，文件名以 002 开头 | pauliuw | CC0；截 0–0.21 秒，高通 60 Hz，规整响度 |
+| town/dog/bark_b.ogg | [Dog sounds](https://opengameart.org/content/dog-sounds)，文件名以 003 开头 | pauliuw | CC0；截 0–0.33 秒，高通 60 Hz，规整响度 |
+| town/dog/bark_c.ogg | [Dog sounds](https://opengameart.org/content/dog-sounds)，文件名以 004 开头 | pauliuw | CC0；截 0–0.3 秒，高通 60 Hz，规整响度 |
+| town/dog/bark_d.ogg | [Dog sounds](https://opengameart.org/content/dog-sounds)，文件名以 005 开头 | pauliuw | CC0；截 0–0.39 秒，高通 60 Hz，规整响度 |
+| town/dog/growl_a.ogg | [Dog Growl](https://opengameart.org/content/dog-growl)，文件名以 dog 开头 | bonebrah | CC0；截 0–0.61 秒，高通 60 Hz，规整响度 |
+| town/dog/growl_b.ogg | [Dog Growl](https://opengameart.org/content/dog-growl)，文件名以 dog 开头 | bonebrah | CC0；截 0–0.6 秒，高通 60 Hz，变调 ×0.84，规整响度 |
+| town/dog/growl_c.ogg | [Dog Growl](https://opengameart.org/content/dog-growl)，文件名以 dog 开头 | bonebrah | CC0；截 0.05–0.55 秒，高通 60 Hz，变调 ×1.15，规整响度 |
+| town/horse/trot_a.ogg | [Horse Trotting](https://opengameart.org/content/horse-trotting)，文件名以 Trot 开头 | EZduzziteh | CC0；截 0.05–4.1 秒，高通 90 Hz，规整响度 |
+| town/horse/trot_b.ogg | [Horse Trotting](https://opengameart.org/content/horse-trotting)，文件名以 Trot 开头 | EZduzziteh | CC0；截 4.2–8.2 秒，高通 90 Hz，规整响度 |
+| town/smith/hammer_a.ogg | [Hammer on Anvil](https://opengameart.org/content/hammer-on-anvil)，文件名以 forger 开头 | themightyglider | CC0；截 0.05–1.8 秒，高通 60 Hz，规整响度 |
+| town/smith/hammer_b.ogg | [Hammer on Anvil](https://opengameart.org/content/hammer-on-anvil)，文件名以 forger 开头 | themightyglider | CC0；截 0.05–1.4 秒，高通 60 Hz，变调 ×0.9，规整响度 |
+| town/smith/hammer_c.ogg | [Hammer on Anvil](https://opengameart.org/content/hammer-on-anvil)，文件名以 forger 开头 | themightyglider | CC0；截 0.05–1.1 秒，高通 60 Hz，变调 ×1.1，规整响度 |
+| town/crowd/applause_a.ogg | [Applause in a large hall or church](https://opengameart.org/content/applause-in-a-large-hall-or-church)，文件名以 app 开头 | eXpl0it3r | CC0；截 2–5.5 秒，高通 60 Hz，规整响度 |
+| town/crowd/applause_b.ogg | [Applause in a large hall or church](https://opengameart.org/content/applause-in-a-large-hall-or-church)，文件名以 app 开头 | eXpl0it3r | CC0；截 12–15.5 秒，高通 60 Hz，规整响度 |
+| town/crowd/applause_c.ogg | [Applause in a large hall or church](https://opengameart.org/content/applause-in-a-large-hall-or-church)，文件名以 app 开头 | eXpl0it3r | CC0；截 22–25.5 秒，高通 60 Hz，规整响度 |
+| body/bone/shatter_a.ogg | [Fleshy Bone Break/Snap SFX](https://opengameart.org/content/fleshy-bone-breaksnap-sfx)，文件名以 001 开头 | Zane Little Music | CC0；截 0–0.55 秒，高通 60 Hz，规整响度 |
+| body/bone/shatter_b.ogg | [Fleshy Bone Break/Snap SFX](https://opengameart.org/content/fleshy-bone-breaksnap-sfx)，文件名以 002 开头 | Zane Little Music | CC0；截 0.03–0.65 秒，高通 60 Hz，规整响度 |
+| body/bone/shatter_c.ogg | [Fleshy Bone Break/Snap SFX](https://opengameart.org/content/fleshy-bone-breaksnap-sfx)，文件名以 005 开头 | Zane Little Music | CC0；截 0–0.6 秒，高通 60 Hz，规整响度 |
+| body/bone/shatter_d.ogg | [Fleshy Bone Break/Snap SFX](https://opengameart.org/content/fleshy-bone-breaksnap-sfx)，文件名以 008 开头 | Zane Little Music | CC0；截 0.04–0.78 秒，高通 60 Hz，规整响度 |
+| move/water/splash_a.ogg | [6 Short water splashes](https://opengameart.org/content/6-short-water-splashes)，文件名以 000 开头 | ezwa | CC0；截 0–0.75 秒，高通 60 Hz，规整响度 |
+| move/water/splash_b.ogg | [6 Short water splashes](https://opengameart.org/content/6-short-water-splashes)，文件名以 002 开头 | ezwa | CC0；截 0–0.72 秒，高通 60 Hz，规整响度 |
+| move/water/splash_c.ogg | [6 Short water splashes](https://opengameart.org/content/6-short-water-splashes)，文件名以 005 开头 | ezwa | CC0；截 0–1.16 秒，高通 60 Hz，规整响度 |
+| wild/bear/growl_a.ogg | [Bear Growls](https://opengameart.org/content/bear-growls)，文件名以 003 开头 | AntumDeluge | CC0；截 0–1.19 秒，高通 60 Hz，规整响度 |
+| wild/bear/growl_b.ogg | [Bear Growls](https://opengameart.org/content/bear-growls)，文件名以 003 开头 | AntumDeluge | CC0；截 0–1.1 秒，高通 60 Hz，变调 ×0.82，规整响度 |
+| wild/bear/growl_c.ogg | [Bear Growls](https://opengameart.org/content/bear-growls)，文件名以 003 开头 | AntumDeluge | CC0；截 0.1–1.0 秒，高通 60 Hz，变调 ×0.92，规整响度 |
+| wild/tiger/roar_a.ogg | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2)，文件名以 063 开头 | rubberduck | CC0；截 0–0.91 秒，高通 60 Hz，变调 ×0.72，规整响度 |
+| wild/tiger/roar_b.ogg | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2)，文件名以 064 开头 | rubberduck | CC0；截 0–1.13 秒，高通 60 Hz，变调 ×0.75，规整响度 |
+| wild/tiger/roar_c.ogg | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2)，文件名以 065 开头 | rubberduck | CC0；截 0–0.95 秒，高通 60 Hz，变调 ×0.72，规整响度 |
+| wild/ice/crack_a.ogg | [Ice breaking/shattering](https://opengameart.org/content/ice-breakingshattering)，文件名以 000 开头 | IgnasD | CC0；截 0–0.45 秒，高通 60 Hz，规整响度 |
+| wild/ice/crack_b.ogg | [Ice breaking/shattering](https://opengameart.org/content/ice-breakingshattering)，文件名以 001 开头 | IgnasD | CC0；截 0.04–0.4 秒，高通 60 Hz，规整响度 |
+| wild/ice/crack_c.ogg | [Ice breaking/shattering](https://opengameart.org/content/ice-breakingshattering)，文件名以 002 开头 | IgnasD | CC0；截 0.03–0.7 秒，高通 60 Hz，规整响度 |
+| wild/ice/crack_d.ogg | [Ice breaking/shattering](https://opengameart.org/content/ice-breakingshattering)，文件名以 003 开头 | IgnasD | CC0；截 0.03–0.7 秒，高通 60 Hz，规整响度 |
+| wild/ice/crack_e.ogg | [Ice breaking/shattering](https://opengameart.org/content/ice-breakingshattering)，文件名以 004 开头 | IgnasD | CC0；截 0.06–0.84 秒，高通 60 Hz，规整响度 |
+| wild/thunder_a.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2)，文件名以 092 开头 | rubberduck | CC0；截 0–5.26 秒，高通 60 Hz，规整响度 |
+| wild/thunder_b.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2)，文件名以 092 开头 | rubberduck | CC0；截 0–3.4 秒，高通 60 Hz，变调 ×0.8，规整响度 |
+| wild/thunder_c.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2)，文件名以 092 开头 | rubberduck | CC0；截 0.5–4.6 秒，高通 60 Hz，变调 ×1.12，规整响度 |
+| ambience/crowd_a.ogg | [Crowd Shouting/Speaking Ambience](https://opengameart.org/content/crowd-shoutingspeaking-ambience)，文件名以 crowd 开头 | StarNinjas | CC0；截 1–16 秒，高通 60 Hz，首尾叠成循环，规整响度 |
+| ambience/crickets_a.ogg | [Crickets Ambient Noise - loopable](https://opengameart.org/content/crickets-ambient-noise-loopable)，文件名以 crickets 开头 | Wolfgang_ | CC0；截 0.1–11.3 秒，高通 300 Hz，首尾叠成循环，规整响度 |
+| ambience/cave/drip_a.ogg | [Dripping water loop](https://opengameart.org/content/dripping-water-loop)，文件名以 atmos 开头 | Independent.nu | CC0；截 0–15 秒，高通 60 Hz，首尾叠成循环，规整响度 |
+

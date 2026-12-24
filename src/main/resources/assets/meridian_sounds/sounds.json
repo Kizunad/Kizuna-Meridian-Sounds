@@ -1,0 +1,1082 @@
+{
+  "weapon.sword.swing": {
+    "subtitle": "subtitles.meridian_sounds.weapon.sword.swing",
+    "sounds": [
+      "meridian_sounds:weapon/sword/swing_a",
+      "meridian_sounds:weapon/sword/swing_b",
+      "meridian_sounds:weapon/sword/swing_c"
+    ]
+  },
+  "weapon.blade.swing": {
+    "subtitle": "subtitles.meridian_sounds.weapon.blade.swing",
+    "sounds": [
+      "meridian_sounds:weapon/blade/swing_a",
+      "meridian_sounds:weapon/blade/swing_b",
+      "meridian_sounds:weapon/blade/swing_c"
+    ]
+  },
+  "weapon.polearm.swing": {
+    "subtitle": "subtitles.meridian_sounds.weapon.polearm.swing",
+    "sounds": [
+      "meridian_sounds:weapon/polearm/swing_a",
+      "meridian_sounds:weapon/polearm/swing_b",
+      "meridian_sounds:weapon/polearm/swing_c"
+    ]
+  },
+  "weapon.hammer.swing": {
+    "subtitle": "subtitles.meridian_sounds.weapon.hammer.swing",
+    "sounds": [
+      "meridian_sounds:weapon/hammer/swing_a",
+      "meridian_sounds:weapon/hammer/swing_b"
+    ]
+  },
+  "weapon.fist.swing": {
+    "subtitle": "subtitles.meridian_sounds.weapon.fist.swing",
+    "sounds": [
+      "meridian_sounds:weapon/fist/swing_a",
+      "meridian_sounds:weapon/fist/swing_b",
+      "meridian_sounds:weapon/fist/swing_c"
+    ]
+  },
+  "weapon.throw.release": {
+    "subtitle": "subtitles.meridian_sounds.weapon.throw.release",
+    "sounds": [
+      "meridian_sounds:weapon/throw/release_a",
+      "meridian_sounds:weapon/throw/release_b",
+      "meridian_sounds:weapon/throw/release_c"
+    ]
+  },
+  "weapon.sword.draw": {
+    "subtitle": "subtitles.meridian_sounds.weapon.sword.draw",
+    "sounds": [
+      "meridian_sounds:weapon/sword/draw_a",
+      "meridian_sounds:weapon/sword/draw_b"
+    ]
+  },
+  "weapon.sword.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.weapon.sword.sheathe",
+    "sounds": [
+      "meridian_sounds:weapon/sword/sheathe_a",
+      "meridian_sounds:weapon/sword/sheathe_b"
+    ]
+  },
+  "weapon.blade.draw": {
+    "subtitle": "subtitles.meridian_sounds.weapon.blade.draw",
+    "sounds": [
+      "meridian_sounds:weapon/blade/draw_a",
+      "meridian_sounds:weapon/blade/draw_b"
+    ]
+  },
+  "weapon.blade.sheathe": {
+    "subtitle": "subtitles.meridian_sounds.weapon.blade.sheathe",
+    "sounds": [
+      "meridian_sounds:weapon/blade/sheathe_a",
+      "meridian_sounds:weapon/blade/sheathe_b"
+    ]
+  },
+  "weapon.bow.draw": {
+    "subtitle": "subtitles.meridian_sounds.weapon.bow.draw",
+    "sounds": [
+      "meridian_sounds:weapon/bow/draw_a",
+      "meridian_sounds:weapon/bow/draw_b"
+    ]
+  },
+  "weapon.bow.release": {
+    "subtitle": "subtitles.meridian_sounds.weapon.bow.release",
+    "sounds": [
+      "meridian_sounds:weapon/bow/release_a",
+      "meridian_sounds:weapon/bow/release_b",
+      "meridian_sounds:weapon/bow/release_c"
+    ]
+  },
+  "weapon.crossbow.load": {
+    "subtitle": "subtitles.meridian_sounds.weapon.crossbow.load",
+    "sounds": [
+      "meridian_sounds:weapon/crossbow/load_a",
+      "meridian_sounds:weapon/crossbow/load_b"
+    ]
+  },
+  "weapon.crossbow.release": {
+    "subtitle": "subtitles.meridian_sounds.weapon.crossbow.release",
+    "sounds": [
+      "meridian_sounds:weapon/crossbow/release_a",
+      "meridian_sounds:weapon/crossbow/release_b",
+      "meridian_sounds:weapon/crossbow/release_c"
+    ]
+  },
+  "hit.flesh.slash": {
+    "subtitle": "subtitles.meridian_sounds.hit.flesh.slash",
+    "sounds": [
+      "meridian_sounds:hit/flesh/slash_a",
+      "meridian_sounds:hit/flesh/slash_b",
+      "meridian_sounds:hit/flesh/slash_c"
+    ]
+  },
+  "hit.flesh.pierce": {
+    "subtitle": "subtitles.meridian_sounds.hit.flesh.pierce",
+    "sounds": [
+      "meridian_sounds:hit/flesh/pierce_a",
+      "meridian_sounds:hit/flesh/pierce_b"
+    ]
+  },
+  "hit.flesh.blunt": {
+    "subtitle": "subtitles.meridian_sounds.hit.flesh.blunt",
+    "sounds": [
+      "meridian_sounds:hit/flesh/blunt_a",
+      "meridian_sounds:hit/flesh/blunt_b",
+      "meridian_sounds:hit/flesh/blunt_c"
+    ]
+  },
+  "hit.armor.leather": {
+    "subtitle": "subtitles.meridian_sounds.hit.armor.leather",
+    "sounds": [
+      "meridian_sounds:hit/armor/leather_a",
+      "meridian_sounds:hit/armor/leather_b",
+      "meridian_sounds:hit/armor/leather_c"
+    ]
+  },
+  "hit.armor.chain": {
+    "subtitle": "subtitles.meridian_sounds.hit.armor.chain",
+    "sounds": [
+      "meridian_sounds:hit/armor/chain_a",
+      "meridian_sounds:hit/armor/chain_b",
+      "meridian_sounds:hit/armor/chain_c"
+    ]
+  },
+  "hit.armor.plate": {
+    "subtitle": "subtitles.meridian_sounds.hit.armor.plate",
+    "sounds": [
+      "meridian_sounds:hit/armor/plate_a",
+      "meridian_sounds:hit/armor/plate_b",
+      "meridian_sounds:hit/armor/plate_c"
+    ]
+  },
+  "hit.shield.wood": {
+    "subtitle": "subtitles.meridian_sounds.hit.shield.wood",
+    "sounds": [
+      "meridian_sounds:hit/shield/wood_a",
+      "meridian_sounds:hit/shield/wood_b",
+      "meridian_sounds:hit/shield/wood_c"
+    ]
+  },
+  "hit.parry": {
+    "subtitle": "subtitles.meridian_sounds.hit.parry",
+    "sounds": [
+      "meridian_sounds:hit/parry_a",
+      "meridian_sounds:hit/parry_b",
+      "meridian_sounds:hit/parry_c",
+      "meridian_sounds:hit/parry_d"
+    ]
+  },
+  "hit.clash": {
+    "subtitle": "subtitles.meridian_sounds.hit.clash",
+    "sounds": [
+      "meridian_sounds:hit/clash_a",
+      "meridian_sounds:hit/clash_b",
+      "meridian_sounds:hit/clash_c"
+    ]
+  },
+  "body.bone.break": {
+    "subtitle": "subtitles.meridian_sounds.body.bone.break",
+    "sounds": [
+      "meridian_sounds:body/bone/break_a",
+      "meridian_sounds:body/bone/break_b",
+      "meridian_sounds:body/bone/break_c"
+    ]
+  },
+  "body.joint.reset": {
+    "subtitle": "subtitles.meridian_sounds.body.joint.reset",
+    "sounds": [
+      "meridian_sounds:body/joint/reset_a",
+      "meridian_sounds:body/joint/reset_b"
+    ]
+  },
+  "body.bandage.wrap": {
+    "subtitle": "subtitles.meridian_sounds.body.bandage.wrap",
+    "sounds": [
+      "meridian_sounds:body/bandage/wrap_a",
+      "meridian_sounds:body/bandage/wrap_b",
+      "meridian_sounds:body/bandage/wrap_c"
+    ]
+  },
+  "body.cloth.tear": {
+    "subtitle": "subtitles.meridian_sounds.body.cloth.tear",
+    "sounds": [
+      "meridian_sounds:body/cloth/tear_a",
+      "meridian_sounds:body/cloth/tear_b",
+      "meridian_sounds:body/cloth/tear_c"
+    ]
+  },
+  "body.salve.apply": {
+    "subtitle": "subtitles.meridian_sounds.body.salve.apply",
+    "sounds": [
+      "meridian_sounds:body/salve/apply_a",
+      "meridian_sounds:body/salve/apply_b"
+    ]
+  },
+  "body.splint.fix": {
+    "subtitle": "subtitles.meridian_sounds.body.splint.fix",
+    "sounds": [
+      "meridian_sounds:body/splint/fix_a",
+      "meridian_sounds:body/splint/fix_b"
+    ]
+  },
+  "body.arrow.extract": {
+    "subtitle": "subtitles.meridian_sounds.body.arrow.extract",
+    "sounds": [
+      "meridian_sounds:body/arrow/extract_a",
+      "meridian_sounds:body/arrow/extract_b"
+    ]
+  },
+  "body.fall": {
+    "subtitle": "subtitles.meridian_sounds.body.fall",
+    "sounds": [
+      "meridian_sounds:body/fall_a",
+      "meridian_sounds:body/fall_b",
+      "meridian_sounds:body/fall_c"
+    ]
+  },
+  "body.roll": {
+    "subtitle": "subtitles.meridian_sounds.body.roll",
+    "sounds": [
+      "meridian_sounds:body/roll_a",
+      "meridian_sounds:body/roll_b"
+    ]
+  },
+  "body.pant": {
+    "subtitle": "subtitles.meridian_sounds.body.pant",
+    "sounds": [
+      "meridian_sounds:body/pant_a",
+      "meridian_sounds:body/pant_b",
+      "meridian_sounds:body/pant_c"
+    ]
+  },
+  "wild.wind.gust": {
+    "subtitle": "subtitles.meridian_sounds.wild.wind.gust",
+    "sounds": [
+      "meridian_sounds:wild/wind/gust_a",
+      "meridian_sounds:wild/wind/gust_b",
+      "meridian_sounds:wild/wind/gust_c"
+    ]
+  },
+  "town.bell.temple": {
+    "subtitle": "subtitles.meridian_sounds.town.bell.temple",
+    "sounds": [
+      "meridian_sounds:town/bell/temple_a",
+      "meridian_sounds:town/bell/temple_b",
+      "meridian_sounds:town/bell/temple_c"
+    ]
+  },
+  "town.drum.big": {
+    "subtitle": "subtitles.meridian_sounds.town.drum.big",
+    "sounds": [
+      "meridian_sounds:town/drum/big_a",
+      "meridian_sounds:town/drum/big_b",
+      "meridian_sounds:town/drum/big_c"
+    ]
+  },
+  "town.clapper.watch": {
+    "subtitle": "subtitles.meridian_sounds.town.clapper.watch",
+    "sounds": [
+      "meridian_sounds:town/clapper/watch_a",
+      "meridian_sounds:town/clapper/watch_b",
+      "meridian_sounds:town/clapper/watch_c"
+    ]
+  },
+  "town.abacus": {
+    "subtitle": "subtitles.meridian_sounds.town.abacus",
+    "sounds": [
+      "meridian_sounds:town/abacus_a",
+      "meridian_sounds:town/abacus_b",
+      "meridian_sounds:town/abacus_c"
+    ]
+  },
+  "town.pour.tea": {
+    "subtitle": "subtitles.meridian_sounds.town.pour.tea",
+    "sounds": [
+      "meridian_sounds:town/pour/tea_a",
+      "meridian_sounds:town/pour/tea_b",
+      "meridian_sounds:town/pour/tea_c"
+    ]
+  },
+  "town.pour.wine": {
+    "subtitle": "subtitles.meridian_sounds.town.pour.wine",
+    "sounds": [
+      "meridian_sounds:town/pour/wine_a",
+      "meridian_sounds:town/pour/wine_b",
+      "meridian_sounds:town/pour/wine_c"
+    ]
+  },
+  "town.cart.roll": {
+    "subtitle": "subtitles.meridian_sounds.town.cart.roll",
+    "sounds": [
+      "meridian_sounds:town/cart/roll_a",
+      "meridian_sounds:town/cart/roll_b"
+    ]
+  },
+  "move.tile.step": {
+    "subtitle": "subtitles.meridian_sounds.move.tile.step",
+    "sounds": [
+      "meridian_sounds:move/tile/step_a",
+      "meridian_sounds:move/tile/step_b",
+      "meridian_sounds:move/tile/step_c",
+      "meridian_sounds:move/tile/step_d"
+    ]
+  },
+  "move.cloth.flap": {
+    "subtitle": "subtitles.meridian_sounds.move.cloth.flap",
+    "sounds": [
+      "meridian_sounds:move/cloth/flap_a",
+      "meridian_sounds:move/cloth/flap_b",
+      "meridian_sounds:move/cloth/flap_c"
+    ]
+  },
+  "move.land.light": {
+    "subtitle": "subtitles.meridian_sounds.move.land.light",
+    "sounds": [
+      "meridian_sounds:move/land/light_a",
+      "meridian_sounds:move/land/light_b",
+      "meridian_sounds:move/land/light_c"
+    ]
+  },
+  "move.land.heavy": {
+    "subtitle": "subtitles.meridian_sounds.move.land.heavy",
+    "sounds": [
+      "meridian_sounds:move/land/heavy_a",
+      "meridian_sounds:move/land/heavy_b",
+      "meridian_sounds:move/land/heavy_c"
+    ]
+  },
+  "move.wall.kick": {
+    "subtitle": "subtitles.meridian_sounds.move.wall.kick",
+    "sounds": [
+      "meridian_sounds:move/wall/kick_a",
+      "meridian_sounds:move/wall/kick_b",
+      "meridian_sounds:move/wall/kick_c"
+    ]
+  },
+  "move.slide": {
+    "subtitle": "subtitles.meridian_sounds.move.slide",
+    "sounds": [
+      "meridian_sounds:move/slide_a",
+      "meridian_sounds:move/slide_b",
+      "meridian_sounds:move/slide_c"
+    ]
+  },
+  "move.climb": {
+    "subtitle": "subtitles.meridian_sounds.move.climb",
+    "sounds": [
+      "meridian_sounds:move/climb_a",
+      "meridian_sounds:move/climb_b",
+      "meridian_sounds:move/climb_c"
+    ]
+  },
+  "qi.circulate": {
+    "subtitle": "subtitles.meridian_sounds.qi.circulate",
+    "sounds": [
+      "meridian_sounds:qi/circulate_a",
+      "meridian_sounds:qi/circulate_b",
+      "meridian_sounds:qi/circulate_c"
+    ]
+  },
+  "qi.gather": {
+    "subtitle": "subtitles.meridian_sounds.qi.gather",
+    "sounds": [
+      "meridian_sounds:qi/gather_a",
+      "meridian_sounds:qi/gather_b",
+      "meridian_sounds:qi/gather_c"
+    ]
+  },
+  "qi.breakthrough": {
+    "subtitle": "subtitles.meridian_sounds.qi.breakthrough",
+    "sounds": [
+      "meridian_sounds:qi/breakthrough_a",
+      "meridian_sounds:qi/breakthrough_b"
+    ]
+  },
+  "qi.deviation": {
+    "subtitle": "subtitles.meridian_sounds.qi.deviation",
+    "sounds": [
+      "meridian_sounds:qi/deviation_a",
+      "meridian_sounds:qi/deviation_b"
+    ]
+  },
+  "qi.element.wind": {
+    "subtitle": "subtitles.meridian_sounds.qi.element.wind",
+    "sounds": [
+      "meridian_sounds:qi/element/wind_a",
+      "meridian_sounds:qi/element/wind_b"
+    ]
+  },
+  "qi.element.fire": {
+    "subtitle": "subtitles.meridian_sounds.qi.element.fire",
+    "sounds": [
+      "meridian_sounds:qi/element/fire_a",
+      "meridian_sounds:qi/element/fire_b"
+    ]
+  },
+  "qi.element.water": {
+    "subtitle": "subtitles.meridian_sounds.qi.element.water",
+    "sounds": [
+      "meridian_sounds:qi/element/water_a",
+      "meridian_sounds:qi/element/water_b"
+    ]
+  },
+  "qi.element.thunder": {
+    "subtitle": "subtitles.meridian_sounds.qi.element.thunder",
+    "sounds": [
+      "meridian_sounds:qi/element/thunder_a",
+      "meridian_sounds:qi/element/thunder_b"
+    ]
+  },
+  "qi.element.ice": {
+    "subtitle": "subtitles.meridian_sounds.qi.element.ice",
+    "sounds": [
+      "meridian_sounds:qi/element/ice_a",
+      "meridian_sounds:qi/element/ice_b"
+    ]
+  },
+  "ui.seal.stamp": {
+    "subtitle": "subtitles.meridian_sounds.ui.seal.stamp",
+    "sounds": [
+      "meridian_sounds:ui/seal/stamp_a",
+      "meridian_sounds:ui/seal/stamp_b",
+      "meridian_sounds:ui/seal/stamp_c"
+    ]
+  },
+  "ui.gain": {
+    "subtitle": "subtitles.meridian_sounds.ui.gain",
+    "sounds": [
+      "meridian_sounds:ui/gain_a",
+      "meridian_sounds:ui/gain_b",
+      "meridian_sounds:ui/gain_c"
+    ]
+  },
+  "ui.notice": {
+    "subtitle": "subtitles.meridian_sounds.ui.notice",
+    "sounds": [
+      "meridian_sounds:ui/notice_a",
+      "meridian_sounds:ui/notice_b",
+      "meridian_sounds:ui/notice_c"
+    ]
+  },
+  "ui.fail": {
+    "subtitle": "subtitles.meridian_sounds.ui.fail",
+    "sounds": [
+      "meridian_sounds:ui/fail_a",
+      "meridian_sounds:ui/fail_b",
+      "meridian_sounds:ui/fail_c"
+    ]
+  },
+  "ui.bounty.take": {
+    "subtitle": "subtitles.meridian_sounds.ui.bounty.take",
+    "sounds": [
+      "meridian_sounds:ui/bounty/take_a",
+      "meridian_sounds:ui/bounty/take_b",
+      "meridian_sounds:ui/bounty/take_c"
+    ]
+  },
+  "wild.wolf.howl": {
+    "subtitle": "subtitles.meridian_sounds.wild.wolf.howl",
+    "sounds": [
+      "meridian_sounds:wild/wolf/howl_a",
+      "meridian_sounds:wild/wolf/howl_b",
+      "meridian_sounds:wild/wolf/howl_c"
+    ]
+  },
+  "wild.eagle.cry": {
+    "subtitle": "subtitles.meridian_sounds.wild.eagle.cry",
+    "sounds": [
+      "meridian_sounds:wild/eagle/cry_a",
+      "meridian_sounds:wild/eagle/cry_b",
+      "meridian_sounds:wild/eagle/cry_c"
+    ]
+  },
+  "wild.snake.hiss": {
+    "subtitle": "subtitles.meridian_sounds.wild.snake.hiss",
+    "sounds": [
+      "meridian_sounds:wild/snake/hiss_a",
+      "meridian_sounds:wild/snake/hiss_b",
+      "meridian_sounds:wild/snake/hiss_c"
+    ]
+  },
+  "wild.fire.earth": {
+    "subtitle": "subtitles.meridian_sounds.wild.fire.earth",
+    "sounds": [
+      "meridian_sounds:wild/fire/earth_a",
+      "meridian_sounds:wild/fire/earth_b"
+    ]
+  },
+  "ambience.bamboo": {
+    "subtitle": "subtitles.meridian_sounds.ambience.bamboo",
+    "sounds": [
+      "meridian_sounds:ambience/bamboo_a"
+    ]
+  },
+  "ambience.pines": {
+    "subtitle": "subtitles.meridian_sounds.ambience.pines",
+    "sounds": [
+      "meridian_sounds:ambience/pines_a"
+    ]
+  },
+  "ambience.waterfall.near": {
+    "subtitle": "subtitles.meridian_sounds.ambience.waterfall.near",
+    "sounds": [
+      "meridian_sounds:ambience/waterfall/near_a"
+    ]
+  },
+  "ambience.waterfall.far": {
+    "subtitle": "subtitles.meridian_sounds.ambience.waterfall.far",
+    "sounds": [
+      "meridian_sounds:ambience/waterfall/far_a"
+    ]
+  },
+  "restraint.shackle.close": {
+    "subtitle": "subtitles.meridian_sounds.restraint.shackle.close",
+    "sounds": [
+      "meridian_sounds:restraint/shackle/close_a",
+      "meridian_sounds:restraint/shackle/close_b",
+      "meridian_sounds:restraint/shackle/close_c"
+    ]
+  },
+  "restraint.shackle.open": {
+    "subtitle": "subtitles.meridian_sounds.restraint.shackle.open",
+    "sounds": [
+      "meridian_sounds:restraint/shackle/open_a",
+      "meridian_sounds:restraint/shackle/open_b",
+      "meridian_sounds:restraint/shackle/open_c"
+    ]
+  },
+  "restraint.chain.rattle": {
+    "subtitle": "subtitles.meridian_sounds.restraint.chain.rattle",
+    "sounds": [
+      "meridian_sounds:restraint/chain/rattle_a",
+      "meridian_sounds:restraint/chain/rattle_b",
+      "meridian_sounds:restraint/chain/rattle_c",
+      "meridian_sounds:restraint/chain/rattle_d"
+    ]
+  },
+  "restraint.chain.drop": {
+    "subtitle": "subtitles.meridian_sounds.restraint.chain.drop",
+    "sounds": [
+      "meridian_sounds:restraint/chain/drop_a",
+      "meridian_sounds:restraint/chain/drop_b",
+      "meridian_sounds:restraint/chain/drop_c"
+    ]
+  },
+  "restraint.chain.snap": {
+    "subtitle": "subtitles.meridian_sounds.restraint.chain.snap",
+    "sounds": [
+      "meridian_sounds:restraint/chain/snap_a",
+      "meridian_sounds:restraint/chain/snap_b",
+      "meridian_sounds:restraint/chain/snap_c"
+    ]
+  },
+  "weapon.whetstone": {
+    "subtitle": "subtitles.meridian_sounds.weapon.whetstone",
+    "sounds": [
+      "meridian_sounds:weapon/whetstone_a",
+      "meridian_sounds:weapon/whetstone_b",
+      "meridian_sounds:weapon/whetstone_c"
+    ]
+  },
+  "body.bandage.unwrap": {
+    "subtitle": "subtitles.meridian_sounds.body.bandage.unwrap",
+    "sounds": [
+      "meridian_sounds:body/bandage/unwrap_a",
+      "meridian_sounds:body/bandage/unwrap_b",
+      "meridian_sounds:body/bandage/unwrap_c"
+    ]
+  },
+  "body.splint.remove": {
+    "subtitle": "subtitles.meridian_sounds.body.splint.remove",
+    "sounds": [
+      "meridian_sounds:body/splint/remove_a",
+      "meridian_sounds:body/splint/remove_b",
+      "meridian_sounds:body/splint/remove_c"
+    ]
+  },
+  "hit.shield.break": {
+    "subtitle": "subtitles.meridian_sounds.hit.shield.break",
+    "sounds": [
+      "meridian_sounds:hit/shield/break_a",
+      "meridian_sounds:hit/shield/break_b",
+      "meridian_sounds:hit/shield/break_c"
+    ]
+  },
+  "hit.dummy.wood": {
+    "subtitle": "subtitles.meridian_sounds.hit.dummy.wood",
+    "sounds": [
+      "meridian_sounds:hit/dummy/wood_a",
+      "meridian_sounds:hit/dummy/wood_b",
+      "meridian_sounds:hit/dummy/wood_c",
+      "meridian_sounds:hit/dummy/wood_d"
+    ]
+  },
+  "ui.lots.shake": {
+    "subtitle": "subtitles.meridian_sounds.ui.lots.shake",
+    "sounds": [
+      "meridian_sounds:ui/lots/shake_a",
+      "meridian_sounds:ui/lots/shake_b",
+      "meridian_sounds:ui/lots/shake_c"
+    ]
+  },
+  "ui.lots.draw": {
+    "subtitle": "subtitles.meridian_sounds.ui.lots.draw",
+    "sounds": [
+      "meridian_sounds:ui/lots/draw_a",
+      "meridian_sounds:ui/lots/draw_b",
+      "meridian_sounds:ui/lots/draw_c"
+    ]
+  },
+  "ui.item.pickup": {
+    "subtitle": "subtitles.meridian_sounds.ui.item.pickup",
+    "sounds": [
+      "meridian_sounds:ui/item/pickup_a",
+      "meridian_sounds:ui/item/pickup_b",
+      "meridian_sounds:ui/item/pickup_c"
+    ]
+  },
+  "town.flint.strike": {
+    "subtitle": "subtitles.meridian_sounds.town.flint.strike",
+    "sounds": [
+      "meridian_sounds:town/flint/strike_a",
+      "meridian_sounds:town/flint/strike_b",
+      "meridian_sounds:town/flint/strike_c"
+    ]
+  },
+  "town.rooster.crow": {
+    "subtitle": "subtitles.meridian_sounds.town.rooster.crow",
+    "sounds": [
+      "meridian_sounds:town/rooster/crow_a",
+      "meridian_sounds:town/rooster/crow_b",
+      "meridian_sounds:town/rooster/crow_c"
+    ]
+  },
+  "town.horse.neigh": {
+    "subtitle": "subtitles.meridian_sounds.town.horse.neigh",
+    "sounds": [
+      "meridian_sounds:town/horse/neigh_a",
+      "meridian_sounds:town/horse/neigh_b",
+      "meridian_sounds:town/horse/neigh_c"
+    ]
+  },
+  "status.acupoint.seal": {
+    "subtitle": "subtitles.meridian_sounds.status.acupoint.seal",
+    "sounds": [
+      "meridian_sounds:status/acupoint/seal_a",
+      "meridian_sounds:status/acupoint/seal_b",
+      "meridian_sounds:status/acupoint/seal_c"
+    ]
+  },
+  "status.slow": {
+    "subtitle": "subtitles.meridian_sounds.status.slow",
+    "sounds": [
+      "meridian_sounds:status/slow_a",
+      "meridian_sounds:status/slow_b",
+      "meridian_sounds:status/slow_c"
+    ]
+  },
+  "status.poison": {
+    "subtitle": "subtitles.meridian_sounds.status.poison",
+    "sounds": [
+      "meridian_sounds:status/poison_a",
+      "meridian_sounds:status/poison_b",
+      "meridian_sounds:status/poison_c"
+    ]
+  },
+  "status.poison.slow": {
+    "subtitle": "subtitles.meridian_sounds.status.poison.slow",
+    "sounds": [
+      "meridian_sounds:status/poison/slow_a",
+      "meridian_sounds:status/poison/slow_b",
+      "meridian_sounds:status/poison/slow_c"
+    ]
+  },
+  "status.dazed": {
+    "subtitle": "subtitles.meridian_sounds.status.dazed",
+    "sounds": [
+      "meridian_sounds:status/dazed_a",
+      "meridian_sounds:status/dazed_b",
+      "meridian_sounds:status/dazed_c"
+    ]
+  },
+  "restraint.rope.tie": {
+    "subtitle": "subtitles.meridian_sounds.restraint.rope.tie",
+    "sounds": [
+      "meridian_sounds:restraint/rope/tie_a",
+      "meridian_sounds:restraint/rope/tie_b",
+      "meridian_sounds:restraint/rope/tie_c"
+    ]
+  },
+  "restraint.rope.untie": {
+    "subtitle": "subtitles.meridian_sounds.restraint.rope.untie",
+    "sounds": [
+      "meridian_sounds:restraint/rope/untie_a",
+      "meridian_sounds:restraint/rope/untie_b",
+      "meridian_sounds:restraint/rope/untie_c"
+    ]
+  },
+  "thrown.sleeve_bolt.launch": {
+    "subtitle": "subtitles.meridian_sounds.thrown.sleeve_bolt.launch",
+    "sounds": [
+      "meridian_sounds:thrown/sleeve_bolt/launch_a",
+      "meridian_sounds:thrown/sleeve_bolt/launch_b",
+      "meridian_sounds:thrown/sleeve_bolt/launch_c"
+    ]
+  },
+  "thrown.sleeve_bolt.hit": {
+    "subtitle": "subtitles.meridian_sounds.thrown.sleeve_bolt.hit",
+    "sounds": [
+      "meridian_sounds:thrown/sleeve_bolt/hit_a",
+      "meridian_sounds:thrown/sleeve_bolt/hit_b",
+      "meridian_sounds:thrown/sleeve_bolt/hit_c"
+    ]
+  },
+  "thrown.sleeve_bolt.land.wood": {
+    "subtitle": "subtitles.meridian_sounds.thrown.sleeve_bolt.land.wood",
+    "sounds": [
+      "meridian_sounds:thrown/sleeve_bolt/land/wood_a",
+      "meridian_sounds:thrown/sleeve_bolt/land/wood_b",
+      "meridian_sounds:thrown/sleeve_bolt/land/wood_c"
+    ]
+  },
+  "thrown.sleeve_bolt.land.stone": {
+    "subtitle": "subtitles.meridian_sounds.thrown.sleeve_bolt.land.stone",
+    "sounds": [
+      "meridian_sounds:thrown/sleeve_bolt/land/stone_a",
+      "meridian_sounds:thrown/sleeve_bolt/land/stone_b",
+      "meridian_sounds:thrown/sleeve_bolt/land/stone_c"
+    ]
+  },
+  "thrown.sleeve_bolt.empty": {
+    "subtitle": "subtitles.meridian_sounds.thrown.sleeve_bolt.empty",
+    "sounds": [
+      "meridian_sounds:thrown/sleeve_bolt/empty_a",
+      "meridian_sounds:thrown/sleeve_bolt/empty_b",
+      "meridian_sounds:thrown/sleeve_bolt/empty_c"
+    ]
+  },
+  "thrown.plum_dart.launch": {
+    "subtitle": "subtitles.meridian_sounds.thrown.plum_dart.launch",
+    "sounds": [
+      "meridian_sounds:thrown/plum_dart/launch_a",
+      "meridian_sounds:thrown/plum_dart/launch_b",
+      "meridian_sounds:thrown/plum_dart/launch_c"
+    ]
+  },
+  "thrown.plum_dart.hit": {
+    "subtitle": "subtitles.meridian_sounds.thrown.plum_dart.hit",
+    "sounds": [
+      "meridian_sounds:thrown/plum_dart/hit_a",
+      "meridian_sounds:thrown/plum_dart/hit_b",
+      "meridian_sounds:thrown/plum_dart/hit_c"
+    ]
+  },
+  "thrown.plum_dart.land.wood": {
+    "subtitle": "subtitles.meridian_sounds.thrown.plum_dart.land.wood",
+    "sounds": [
+      "meridian_sounds:thrown/plum_dart/land/wood_a",
+      "meridian_sounds:thrown/plum_dart/land/wood_b",
+      "meridian_sounds:thrown/plum_dart/land/wood_c"
+    ]
+  },
+  "thrown.plum_dart.land.stone": {
+    "subtitle": "subtitles.meridian_sounds.thrown.plum_dart.land.stone",
+    "sounds": [
+      "meridian_sounds:thrown/plum_dart/land/stone_a",
+      "meridian_sounds:thrown/plum_dart/land/stone_b",
+      "meridian_sounds:thrown/plum_dart/land/stone_c"
+    ]
+  },
+  "thrown.iron_lotus_seed.launch": {
+    "subtitle": "subtitles.meridian_sounds.thrown.iron_lotus_seed.launch",
+    "sounds": [
+      "meridian_sounds:thrown/iron_lotus_seed/launch_a",
+      "meridian_sounds:thrown/iron_lotus_seed/launch_b",
+      "meridian_sounds:thrown/iron_lotus_seed/launch_c"
+    ]
+  },
+  "thrown.iron_lotus_seed.hit": {
+    "subtitle": "subtitles.meridian_sounds.thrown.iron_lotus_seed.hit",
+    "sounds": [
+      "meridian_sounds:thrown/iron_lotus_seed/hit_a",
+      "meridian_sounds:thrown/iron_lotus_seed/hit_b",
+      "meridian_sounds:thrown/iron_lotus_seed/hit_c"
+    ]
+  },
+  "thrown.iron_lotus_seed.land.wood": {
+    "subtitle": "subtitles.meridian_sounds.thrown.iron_lotus_seed.land.wood",
+    "sounds": [
+      "meridian_sounds:thrown/iron_lotus_seed/land/wood_a",
+      "meridian_sounds:thrown/iron_lotus_seed/land/wood_b",
+      "meridian_sounds:thrown/iron_lotus_seed/land/wood_c"
+    ]
+  },
+  "thrown.iron_lotus_seed.land.stone": {
+    "subtitle": "subtitles.meridian_sounds.thrown.iron_lotus_seed.land.stone",
+    "sounds": [
+      "meridian_sounds:thrown/iron_lotus_seed/land/stone_a",
+      "meridian_sounds:thrown/iron_lotus_seed/land/stone_b",
+      "meridian_sounds:thrown/iron_lotus_seed/land/stone_c"
+    ]
+  },
+  "thrown.locust_stone.launch": {
+    "subtitle": "subtitles.meridian_sounds.thrown.locust_stone.launch",
+    "sounds": [
+      "meridian_sounds:thrown/locust_stone/launch_a",
+      "meridian_sounds:thrown/locust_stone/launch_b",
+      "meridian_sounds:thrown/locust_stone/launch_c"
+    ]
+  },
+  "thrown.locust_stone.hit": {
+    "subtitle": "subtitles.meridian_sounds.thrown.locust_stone.hit",
+    "sounds": [
+      "meridian_sounds:thrown/locust_stone/hit_a",
+      "meridian_sounds:thrown/locust_stone/hit_b",
+      "meridian_sounds:thrown/locust_stone/hit_c"
+    ]
+  },
+  "thrown.locust_stone.land.wood": {
+    "subtitle": "subtitles.meridian_sounds.thrown.locust_stone.land.wood",
+    "sounds": [
+      "meridian_sounds:thrown/locust_stone/land/wood_a",
+      "meridian_sounds:thrown/locust_stone/land/wood_b",
+      "meridian_sounds:thrown/locust_stone/land/wood_c"
+    ]
+  },
+  "thrown.locust_stone.land.stone": {
+    "subtitle": "subtitles.meridian_sounds.thrown.locust_stone.land.stone",
+    "sounds": [
+      "meridian_sounds:thrown/locust_stone/land/stone_a",
+      "meridian_sounds:thrown/locust_stone/land/stone_b",
+      "meridian_sounds:thrown/locust_stone/land/stone_c"
+    ]
+  },
+  "voice.hurt.male": {
+    "subtitle": "subtitles.meridian_sounds.voice.hurt.male",
+    "sounds": [
+      "meridian_sounds:voice/hurt/male_a",
+      "meridian_sounds:voice/hurt/male_b",
+      "meridian_sounds:voice/hurt/male_c",
+      "meridian_sounds:voice/hurt/male_d",
+      "meridian_sounds:voice/hurt/male_e"
+    ]
+  },
+  "voice.hurt.female": {
+    "subtitle": "subtitles.meridian_sounds.voice.hurt.female",
+    "sounds": [
+      "meridian_sounds:voice/hurt/female_a",
+      "meridian_sounds:voice/hurt/female_b",
+      "meridian_sounds:voice/hurt/female_c",
+      "meridian_sounds:voice/hurt/female_d"
+    ]
+  },
+  "voice.strain.male": {
+    "subtitle": "subtitles.meridian_sounds.voice.strain.male",
+    "sounds": [
+      "meridian_sounds:voice/strain/male_a",
+      "meridian_sounds:voice/strain/male_b",
+      "meridian_sounds:voice/strain/male_c"
+    ]
+  },
+  "voice.death.male": {
+    "subtitle": "subtitles.meridian_sounds.voice.death.male",
+    "sounds": [
+      "meridian_sounds:voice/death/male_a",
+      "meridian_sounds:voice/death/male_b",
+      "meridian_sounds:voice/death/male_c",
+      "meridian_sounds:voice/death/male_d"
+    ]
+  },
+  "voice.scream.female": {
+    "subtitle": "subtitles.meridian_sounds.voice.scream.female",
+    "sounds": [
+      "meridian_sounds:voice/scream/female_a",
+      "meridian_sounds:voice/scream/female_b"
+    ]
+  },
+  "voice.cough.old": {
+    "subtitle": "subtitles.meridian_sounds.voice.cough.old",
+    "sounds": [
+      "meridian_sounds:voice/cough/old_a",
+      "meridian_sounds:voice/cough/old_b",
+      "meridian_sounds:voice/cough/old_c"
+    ]
+  },
+  "voice.cough.adult": {
+    "subtitle": "subtitles.meridian_sounds.voice.cough.adult",
+    "sounds": [
+      "meridian_sounds:voice/cough/adult_a",
+      "meridian_sounds:voice/cough/adult_b",
+      "meridian_sounds:voice/cough/adult_c"
+    ]
+  },
+  "ui.page.turn": {
+    "subtitle": "subtitles.meridian_sounds.ui.page.turn",
+    "sounds": [
+      "meridian_sounds:ui/page/turn_a",
+      "meridian_sounds:ui/page/turn_b",
+      "meridian_sounds:ui/page/turn_c",
+      "meridian_sounds:ui/page/turn_d",
+      "meridian_sounds:ui/page/turn_e"
+    ]
+  },
+  "ui.scroll.open": {
+    "subtitle": "subtitles.meridian_sounds.ui.scroll.open",
+    "sounds": [
+      "meridian_sounds:ui/scroll/open_a",
+      "meridian_sounds:ui/scroll/open_b"
+    ]
+  },
+  "ui.coin": {
+    "subtitle": "subtitles.meridian_sounds.ui.coin",
+    "sounds": [
+      "meridian_sounds:ui/coin_a",
+      "meridian_sounds:ui/coin_b",
+      "meridian_sounds:ui/coin_c",
+      "meridian_sounds:ui/coin_d",
+      "meridian_sounds:ui/coin_e"
+    ]
+  },
+  "town.door.open": {
+    "subtitle": "subtitles.meridian_sounds.town.door.open",
+    "sounds": [
+      "meridian_sounds:town/door/open_a",
+      "meridian_sounds:town/door/open_b",
+      "meridian_sounds:town/door/open_c"
+    ]
+  },
+  "town.door.close": {
+    "subtitle": "subtitles.meridian_sounds.town.door.close",
+    "sounds": [
+      "meridian_sounds:town/door/close_a",
+      "meridian_sounds:town/door/close_b",
+      "meridian_sounds:town/door/close_c"
+    ]
+  },
+  "town.gate.creak": {
+    "subtitle": "subtitles.meridian_sounds.town.gate.creak",
+    "sounds": [
+      "meridian_sounds:town/gate/creak_a"
+    ]
+  },
+  "town.dishes": {
+    "subtitle": "subtitles.meridian_sounds.town.dishes",
+    "sounds": [
+      "meridian_sounds:town/dishes_a",
+      "meridian_sounds:town/dishes_b",
+      "meridian_sounds:town/dishes_c",
+      "meridian_sounds:town/dishes_d"
+    ]
+  },
+  "town.dog.bark": {
+    "subtitle": "subtitles.meridian_sounds.town.dog.bark",
+    "sounds": [
+      "meridian_sounds:town/dog/bark_a",
+      "meridian_sounds:town/dog/bark_b",
+      "meridian_sounds:town/dog/bark_c",
+      "meridian_sounds:town/dog/bark_d"
+    ]
+  },
+  "town.dog.growl": {
+    "subtitle": "subtitles.meridian_sounds.town.dog.growl",
+    "sounds": [
+      "meridian_sounds:town/dog/growl_a",
+      "meridian_sounds:town/dog/growl_b",
+      "meridian_sounds:town/dog/growl_c"
+    ]
+  },
+  "town.horse.trot": {
+    "subtitle": "subtitles.meridian_sounds.town.horse.trot",
+    "sounds": [
+      "meridian_sounds:town/horse/trot_a",
+      "meridian_sounds:town/horse/trot_b"
+    ]
+  },
+  "town.smith.hammer": {
+    "subtitle": "subtitles.meridian_sounds.town.smith.hammer",
+    "sounds": [
+      "meridian_sounds:town/smith/hammer_a",
+      "meridian_sounds:town/smith/hammer_b",
+      "meridian_sounds:town/smith/hammer_c"
+    ]
+  },
+  "town.crowd.applause": {
+    "subtitle": "subtitles.meridian_sounds.town.crowd.applause",
+    "sounds": [
+      "meridian_sounds:town/crowd/applause_a",
+      "meridian_sounds:town/crowd/applause_b",
+      "meridian_sounds:town/crowd/applause_c"
+    ]
+  },
+  "body.bone.shatter": {
+    "subtitle": "subtitles.meridian_sounds.body.bone.shatter",
+    "sounds": [
+      "meridian_sounds:body/bone/shatter_a",
+      "meridian_sounds:body/bone/shatter_b",
+      "meridian_sounds:body/bone/shatter_c",
+      "meridian_sounds:body/bone/shatter_d"
+    ]
+  },
+  "move.water.splash": {
+    "subtitle": "subtitles.meridian_sounds.move.water.splash",
+    "sounds": [
+      "meridian_sounds:move/water/splash_a",
+      "meridian_sounds:move/water/splash_b",
+      "meridian_sounds:move/water/splash_c"
+    ]
+  },
+  "wild.bear.growl": {
+    "subtitle": "subtitles.meridian_sounds.wild.bear.growl",
+    "sounds": [
+      "meridian_sounds:wild/bear/growl_a",
+      "meridian_sounds:wild/bear/growl_b",
+      "meridian_sounds:wild/bear/growl_c"
+    ]
+  },
+  "wild.tiger.roar": {
+    "subtitle": "subtitles.meridian_sounds.wild.tiger.roar",
+    "sounds": [
+      "meridian_sounds:wild/tiger/roar_a",
+      "meridian_sounds:wild/tiger/roar_b",
+      "meridian_sounds:wild/tiger/roar_c"
+    ]
+  },
+  "wild.ice.crack": {
+    "subtitle": "subtitles.meridian_sounds.wild.ice.crack",
+    "sounds": [
+      "meridian_sounds:wild/ice/crack_a",
+      "meridian_sounds:wild/ice/crack_b",
+      "meridian_sounds:wild/ice/crack_c",
+      "meridian_sounds:wild/ice/crack_d",
+      "meridian_sounds:wild/ice/crack_e"
+    ]
+  },
+  "wild.thunder": {
+    "subtitle": "subtitles.meridian_sounds.wild.thunder",
+    "sounds": [
+      "meridian_sounds:wild/thunder_a",
+      "meridian_sounds:wild/thunder_b",
+      "meridian_sounds:wild/thunder_c"
+    ]
+  },
+  "ambience.crowd": {
+    "subtitle": "subtitles.meridian_sounds.ambience.crowd",
+    "sounds": [
+      "meridian_sounds:ambience/crowd_a"
+    ]
+  },
+  "ambience.crickets": {
+    "subtitle": "subtitles.meridian_sounds.ambience.crickets",
+    "sounds": [
+      "meridian_sounds:ambience/crickets_a"
+    ]
+  },
+  "ambience.cave.drip": {
+    "subtitle": "subtitles.meridian_sounds.ambience.cave.drip",
+    "sounds": [
+      "meridian_sounds:ambience/cave/drip_a"
+    ]
+  }
+}
