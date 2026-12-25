@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """人声：Qwen3-TTS VoiceDesign，音色只用文字描述。原始 wav 存 <输出目录>，已有的跳过，断了能接着跑。
-用法：KZ_NEED_MB=<实测峰值×1.3> nice -n 10 kz-gradle-lock ~/models/tts/venv/bin/python tools/voice.py <输出目录> [事件前缀…]
+用法：KZ_BG_NEED_MB=9500 kz-bg -- ~/models/tts/venv/bin/python tools/voice.py <输出目录> [事件前缀…]（实测峰值 9.4 GiB，在 WSL 编译机上跑）；TTS_TURN=<种子偏移> 出备选
 入库：python3 tools/voice.py --ingest <输出目录>（系统 python，裁静音、规整响度、转 ogg；缺变体的事件整个跳过）。
 峰值超过 10 GiB 自己停。"""
 import os, resource, sys, threading, time, zlib
@@ -59,6 +59,10 @@ V = {
 # orch 12-23：35 条要是超过 3 小时，只做这 15 条
 FIRST = ('voice.fight.shout', 'voice.guard.halt', 'voice.hawk.grinder', 'voice.hawk.tea')
 LIMIT_HOURS = 3
+# 重录过的条目：种子往后挪几位（识别核字、量音高后挑的）
+RETAKE = {'voice.guard.halt_a': 50, 'voice.guard.halt_b': 30, 'voice.fight.shout_a': 50, 'voice.fight.shout_b': 10, 'voice.fight.shout_d': 50,
+          'voice.fight.shout_e': 20, 'voice.kid.play_c': 10, 'voice.hawk.food_d': 10}
+CAP = 125      # 12.5 帧一秒，最长 10 秒
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'src/main/resources/assets/meridian_sounds/sounds'
 EVENTS = {n: dict(zh=zh, en=en, when=when, n=len(vs), lines=vs) for n, (zh, en, when, vs) in V.items()}
@@ -101,16 +105,25 @@ def items(prefixes=()):
                 yield ev, i, who, text
 
 
-def shrink(torch, net):
-    """这台机器的 CPU 没有 bf16 指令，半精度慢到不能用。线性层逐个换成动态 int8，输出头和其余层转 fp32；逐个换是为了不把整份 fp32 同时放进内存。"""
-    from torch.ao.nn.quantized.dynamic import Linear
-    from torch.ao.quantization import default_dynamic_qconfig
-    for parent in list(net.modules()):
-        for name, c in list(parent.named_children()):
-            if type(c) is torch.nn.Linear and 'head' not in name:
-                c.float().qconfig = default_dynamic_qconfig
-                setattr(parent, name, Linear.from_float(c))
-    net.float()
+def widen(net):
+    """这类 CPU 没有 bf16 指令，半精度全靠软件模拟，慢到不能用；int8 动态量化又会让模型停不下来、越念越含糊（12-25 试过，六条全废）。
+    所以逐层转 fp32，转一层就把权重文件映射进来的内存页还给系统，免得半精度和单精度两份同时占着。"""
+    import ctypes
+    libc = ctypes.CDLL(None, use_errno=True)
+
+    def release():
+        for line in Path('/proc/self/maps').read_text().splitlines():
+            if line.endswith('.safetensors'):
+                a, b = (int(v, 16) for v in line.split()[0].split('-'))
+                libc.madvise(ctypes.c_void_p(a), ctypes.c_size_t(b - a), 21)      # MADV_PAGEOUT
+    release()
+    size = 0
+    for c in net.modules():
+        for q in c.parameters(recurse=False):
+            q.data = q.data.float(); size += q.numel()
+            if size > 5e7:
+                release(); size = 0
+    net.float(); release()
 
 
 def main():
@@ -131,17 +144,22 @@ def main():
     import torch, soundfile as sf
     from qwen_tts import Qwen3TTSModel
     torch.set_num_threads(int(os.environ.get('TTS_THREADS', 4)))
-    torch.backends.quantized.engine = 'fbgemm'
     m = Qwen3TTSModel.from_pretrained(str(Path.home() / 'models/tts/Qwen3-TTS-12Hz-1.7B-VoiceDesign'), device_map='cpu', dtype=torch.bfloat16)
-    shrink(torch, m.model.talker)
-    print(f'载入并量化完，峰值 {peak():.1f} GiB', flush=True)
+    widen(m.model.talker); widen(m.model.speech_tokenizer.model)
+    print(f'载入完，峰值 {peak():.1f} GiB', flush=True)
     spent, cut = [], False
     for ev, i, who, text in todo:
         if cut and ev not in FIRST:
             break
         t = time.time(); name = f'{ev}_{"abcdefgh"[i]}'
-        torch.manual_seed(zlib.crc32(name.encode()))
-        w, sr = m.generate_voice_design(text=text, language='Chinese', instruct=who + '。', max_new_tokens=96)
+        for turn in range(4):                      # 念到上限还没停 = 没念好，换种子重来
+            torch.manual_seed(zlib.crc32(name.encode()) + turn + int(os.environ.get('TTS_TURN', RETAKE.get(name, 0))))
+            w, sr = m.generate_voice_design(text=text, language='Chinese', instruct=who + '。', max_new_tokens=CAP)
+            if len(w[0]) / sr < (CAP - 2) / 12.5:
+                break
+            print(f'{name} 第 {turn + 1} 次念到上限没停', flush=True)
+        else:
+            continue
         sf.write(out / f'.{name}.tmp.wav', w[0], sr); (out / f'.{name}.tmp.wav').rename(out / f'{name}.wav')
         print(f'{name} {text} {len(w[0]) / sr:.1f}s 用 {time.time() - t:.0f}s 峰值 {peak():.1f} GiB', flush=True)
         spent.append(time.time() - t)

@@ -743,4 +743,46 @@
 | ambience/crowd_a.ogg | [Crowd Shouting/Speaking Ambience](https://opengameart.org/content/crowd-shoutingspeaking-ambience)，文件名以 crowd 开头 | StarNinjas | CC0；截 1–16 秒，高通 60 Hz，首尾叠成循环，规整响度 |
 | ambience/crickets_a.ogg | [Crickets Ambient Noise - loopable](https://opengameart.org/content/crickets-ambient-noise-loopable)，文件名以 crickets 开头 | Wolfgang_ | CC0；截 0.1–11.3 秒，高通 300 Hz，首尾叠成循环，规整响度 |
 | ambience/cave/drip_a.ogg | [Dripping water loop](https://opengameart.org/content/dripping-water-loop)，文件名以 atmos 开头 | Independent.nu | CC0；截 0–15 秒，高通 60 Hz，首尾叠成循环，规整响度 |
+| voice/hawk/grinder_a.ogg | Qwen3-TTS VoiceDesign，念「磨剪子嘞，戗菜刀！」 | 本项目 | 文字描述的音色：六十多岁的老汉，嗓音沙哑苍老，走街串巷吆喝，拖长腔，尾音上扬；裁静音、规整响度 |
+| voice/hawk/grinder_b.ogg | Qwen3-TTS VoiceDesign，念「磨刀嘞，磨剪子！」 | 本项目 | 文字描述的音色：五十来岁的瘦小汉子，嗓音尖亮，吆喝声拉得很长；裁静音、规整响度 |
+| voice/hawk/grinder_c.ogg | Qwen3-TTS VoiceDesign，念「戗刀磨剪子嘞！」 | 本项目 | 文字描述的音色：四十多岁的粗壮汉子，嗓音浑厚，慢悠悠地吆喝；裁静音、规整响度 |
+| voice/hawk/tea_a.ogg | Qwen3-TTS VoiceDesign，念「热茶，刚沏的热茶！」 | 本项目 | 文字描述的音色：十七八岁的姑娘，嗓音清脆，热情叫卖；裁静音、规整响度 |
+| voice/hawk/tea_b.ogg | Qwen3-TTS VoiceDesign，念「喝碗茶再走吧！」 | 本项目 | 文字描述的音色：五十多岁的大娘，嗓门敞亮，和气地招呼路人；裁静音、规整响度 |
+| voice/hawk/tea_c.ogg | Qwen3-TTS VoiceDesign，念「大碗茶，解渴嘞！」 | 本项目 | 文字描述的音色：二十来岁的小伙计，嗓音明快，叫卖声短促；裁静音、规整响度 |
+| voice/hawk/food_a.ogg | Qwen3-TTS VoiceDesign，念「包子，热腾腾的肉包子！」 | 本项目 | 文字描述的音色：三十多岁的汉子，嗓音洪亮，早市上叫卖；裁静音、规整响度 |
+| voice/hawk/food_b.ogg | Qwen3-TTS VoiceDesign，念「冰糖葫芦嘞！」 | 本项目 | 文字描述的音色：六十岁的老伯，嗓音苍老温厚，拖着长腔叫卖；裁静音、规整响度 |
+| voice/hawk/food_c.ogg | Qwen3-TTS VoiceDesign，念「炊饼，新出炉的炊饼！」 | 本项目 | 文字描述的音色：四十岁的妇人，嗓音爽利，叫卖声一口气喊完；裁静音、规整响度 |
+| voice/hawk/food_d.ogg | Qwen3-TTS VoiceDesign，念「瓜子花生，桂花糕！」 | 本项目 | 文字描述的音色：十四五岁的少年，嗓音清亮，边走边喊；裁静音、规整响度 |
+| voice/greet/keeper_a.ogg | Qwen3-TTS VoiceDesign，念「客官，里边请！」 | 本项目 | 文字描述的音色：四十多岁的男掌柜，嗓音圆润和气，热络招呼客人；裁静音、规整响度 |
+| voice/greet/keeper_b.ogg | Qwen3-TTS VoiceDesign，念「哟，来啦，随便看看。」 | 本项目 | 文字描述的音色：三十多岁的老板娘，嗓音爽朗带笑；裁静音、规整响度 |
+| voice/greet/keeper_c.ogg | Qwen3-TTS VoiceDesign，念「贵客临门，请坐。」 | 本项目 | 文字描述的音色：六十多岁的老掌柜，嗓音低缓，斯文客气；裁静音、规整响度 |
+| voice/greet/keeper_d.ogg | Qwen3-TTS VoiceDesign，念「来嘞！您几位？」 | 本项目 | 文字描述的音色：二十来岁的店小二，嗓音又亮又快，殷勤；裁静音、规整响度 |
+| voice/guard/halt_a.ogg | Qwen3-TTS VoiceDesign，念「站住！」 | 本项目 | 文字描述的音色：三十多岁的壮年差役，嗓音粗硬低沉，厉声喝令，短促有力；裁静音、规整响度 |
+| voice/guard/halt_b.ogg | Qwen3-TTS VoiceDesign，念「什么人！」 | 本项目 | 文字描述的音色：四十多岁的捕头，嗓音沙哑威严，冷声喝问；裁静音、规整响度 |
+| voice/guard/halt_c.ogg | Qwen3-TTS VoiceDesign，念「不许动！」 | 本项目 | 文字描述的音色：二十多岁的年轻差役，嗓音紧绷高亢，大声喝止；裁静音、规整响度 |
+| voice/guard/halt_d.ogg | Qwen3-TTS VoiceDesign，念「让开，都让开！」 | 本项目 | 文字描述的音色：五十岁的老差役，嗓音浑厚，不耐烦地呵斥；裁静音、规整响度 |
+| voice/crowd/cheer_a.ogg | Qwen3-TTS VoiceDesign，念「好！好功夫！」 | 本项目 | 文字描述的音色：三十岁的汉子，在人群里扯着嗓子大声喝彩；裁静音、规整响度 |
+| voice/crowd/cheer_b.ogg | Qwen3-TTS VoiceDesign，念「好！再来一个！」 | 本项目 | 文字描述的音色：二十来岁的女子，惊喜地高声叫好；裁静音、规整响度 |
+| voice/crowd/cheer_c.ogg | Qwen3-TTS VoiceDesign，念「好！」 | 本项目 | 文字描述的音色：六十岁的老汉，哑着嗓子由衷喝彩；裁静音、规整响度 |
+| voice/crowd/cheer_d.ogg | Qwen3-TTS VoiceDesign，念「打得好！」 | 本项目 | 文字描述的音色：十来岁的男孩，激动地尖声叫好；裁静音、规整响度 |
+| voice/kid/play_a.ogg | Qwen3-TTS VoiceDesign，念「快来呀，来追我呀！」 | 本项目 | 文字描述的音色：七八岁的小男孩，童声稚嫩，兴奋地嚷嚷；裁静音、规整响度 |
+| voice/kid/play_b.ogg | Qwen3-TTS VoiceDesign，念「嘻嘻，抓不到我！」 | 本项目 | 文字描述的音色：六七岁的小女孩，童声清甜，咯咯笑着说；裁静音、规整响度 |
+| voice/kid/play_c.ogg | Qwen3-TTS VoiceDesign，念「我赢啦！」 | 本项目 | 文字描述的音色：九岁的男孩，童声响亮，得意地喊；裁静音、规整响度 |
+| voice/monk/chant_a.ogg | Qwen3-TTS VoiceDesign，念「南无阿弥陀佛，南无阿弥陀佛。」 | 本项目 | 文字描述的音色：五十多岁的僧人，嗓音低沉平缓，音调几乎不变，绵长地诵经；裁静音、规整响度 |
+| voice/monk/chant_b.ogg | Qwen3-TTS VoiceDesign，念「观自在菩萨，行深般若波罗蜜多时。」 | 本项目 | 文字描述的音色：三十岁的僧人，嗓音清朗平和，匀速诵经；裁静音、规整响度 |
+| voice/monk/chant_c.ogg | Qwen3-TTS VoiceDesign，念「如是我闻，一时佛在舍卫国。」 | 本项目 | 文字描述的音色：七十岁的老僧，嗓音苍老低哑，缓慢诵念；裁静音、规整响度 |
+| voice/watch/night_a.ogg | Qwen3-TTS VoiceDesign，念「天干物燥，小心火烛！」 | 本项目 | 文字描述的音色：五十多岁的更夫，嗓音苍凉，深夜里拖长腔喊；裁静音、规整响度 |
+| voice/watch/night_b.ogg | Qwen3-TTS VoiceDesign，念「夜深喽，关门落锁！」 | 本项目 | 文字描述的音色：六十岁的更夫，嗓音沙哑疲惫，慢慢地喊；裁静音、规整响度 |
+| voice/fight/shout_a.ogg | Qwen3-TTS VoiceDesign，念「喝！」 | 本项目 | 文字描述的音色：二十多岁的习武男子，从丹田发力的短促喝声，爆发力强，不像念字；裁静音、规整响度 |
+| voice/fight/shout_b.ogg | Qwen3-TTS VoiceDesign，念「哈！」 | 本项目 | 文字描述的音色：四十多岁的武师，嗓音雄浑，沉声断喝；裁静音、规整响度 |
+| voice/fight/shout_c.ogg | Qwen3-TTS VoiceDesign，念「嘿！」 | 本项目 | 文字描述的音色：二十来岁的习武女子，清亮短促的喝声；裁静音、规整响度 |
+| voice/fight/shout_d.ogg | Qwen3-TTS VoiceDesign，念「嗨！」 | 本项目 | 文字描述的音色：五十多岁的老拳师，沙哑的发力声；裁静音、规整响度 |
+| voice/fight/shout_e.ogg | Qwen3-TTS VoiceDesign，念「呀！」 | 本项目 | 文字描述的音色：十六七岁的少年，嗓音清亮，用尽全力的喝声；裁静音、规整响度 |
 
+## 语音合成所用模型
+
+人声（voice.*）由 Qwen3-TTS-12Hz-1.7B-VoiceDesign 生成，音色只用文字描述，没有使用任何真人录音作参考。
+
+- 权重：https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign ，提交 5ecdb67327fd37bb2e042aab12ff7391903235d3
+- 模型卡许可行：`license: apache-2.0`；官方代码仓 https://github.com/QwenLM/Qwen3-TTS 的 LICENSE 为 Apache-2.0（Copyright 2026 Alibaba Cloud）
+- 核对日期：2026-12-23

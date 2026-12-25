@@ -9,7 +9,8 @@ from synth import EVENTS as SYN, path
 from cc0 import EVENTS as CC0
 from voice import ready
 
-EVENTS = {**SYN, **CC0, **ready()}
+TTSV = ready()
+EVENTS = {**SYN, **CC0, **TTSV}
 
 CLASSES = {'weapon': ('兵器', '1-兵器挥空、出鞘、弓'), 'hit': ('命中', '2-命中和格挡'), 'body': ('身体和治疗', '3-身体和治疗'),
            'voice': ('人声', '4-人声'), 'ui.town': ('界面和城镇', '5-界面和城镇'), 'qi': ('真炁内功', '7-真炁内功'), 'restraint.status': ('束缚和状态', '9-束缚和状态'), 'thrown': ('暗器', '10-暗器'), 'move.wild.ambience': ('野外和氛围', '6-移动、野外和氛围')}
@@ -18,7 +19,9 @@ FILL = {'body.choke', 'weapon.whetstone.done', 'weapon.whetstone.slip', 'weapon.
         'ui.incense.plant', 'ui.lots.settle', 'ui.goal.done', 'ui.goal.revealed', 'ui.study.done'}
 SHORT = {'form.taiji.great_star', 'form.taiji.close_sword', 'form.wayfarer.arrow_rain', 'form.basic.stone_lock_lift', 'form.basic.sand_palm', 'form.brewing.stir',
          'form.door_breaker.ram_hit', 'ui.goal.done'}
-PICK = {'divine1': ('神兵·前四把', '12-神兵前四把', lambda n: n.startswith('divine.') and n.split('.')[1] in FIRST, 9),      # 按条件挑事件；末位是每个事件最多放几个变体
+PICK = {'voice0': ('人声·短片', '16-人声短片', lambda n: n in TTSV and n.split('.')[1] not in ('monk', 'watch'), 1),
+        'voice1': ('人声·全部', '16-人声全部', lambda n: n in TTSV, 9),
+        'divine1': ('神兵·前四把', '12-神兵前四把', lambda n: n.startswith('divine.') and n.split('.')[1] in FIRST, 9),      # 按条件挑事件；末位是每个事件最多放几个变体
         'divine2': ('神兵·后十件', '13-神兵后十件', lambda n: n.startswith('divine.') and n.split('.')[1] not in FIRST, 9),
         'divine0': ('神兵·短片', '12-神兵短片', lambda n: n.startswith('divine.') and n.split('.')[1] in FIRST and n.split('.')[2] in ('draw', 'swing', 'release', 'hit'), 1),
         'form0': ('功法各式·短片', '14-功法各式短片', lambda n: any(n.startswith(x) for x in SHORT), 1),
@@ -39,7 +42,7 @@ for key in sys.argv[2:] or CLASSES:
         start = now
         for i in range(min(most, e['n'])):
             raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path(n, i)), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-            x = np.concatenate([np.zeros(int(.25 * FS)), np.frombuffer(raw, '<f4')[:int(6 * FS)], np.zeros(int(.45 * FS))])
+            x = np.concatenate([np.zeros(int(.25 * FS)), np.frombuffer(raw, '<f4')[:int(8 * FS)], np.zeros(int(.45 * FS))])
             lines.append((now, now + len(x) / FS, 'V', f'变体 {i + 1} / {e["n"]}'))
             audio.append(x); now += len(x) / FS
         audio.append(np.zeros(int(.5 * FS))); now += int(.5 * FS) / FS

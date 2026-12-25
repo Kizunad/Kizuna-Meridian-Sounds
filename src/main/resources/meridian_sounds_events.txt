@@ -266,3 +266,13 @@ wild.thunder
 ambience.crowd
 ambience.crickets
 ambience.cave.drip
+voice.hawk.grinder
+voice.hawk.tea
+voice.hawk.food
+voice.greet.keeper
+voice.guard.halt
+voice.crowd.cheer
+voice.kid.play
+voice.monk.chant
+voice.watch.night
+voice.fight.shout

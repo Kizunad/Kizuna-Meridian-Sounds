@@ -2079,5 +2079,90 @@
     "sounds": [
       "meridian_sounds:ambience/cave/drip_a"
     ]
+  },
+  "voice.hawk.grinder": {
+    "subtitle": "subtitles.meridian_sounds.voice.hawk.grinder",
+    "sounds": [
+      "meridian_sounds:voice/hawk/grinder_a",
+      "meridian_sounds:voice/hawk/grinder_b",
+      "meridian_sounds:voice/hawk/grinder_c"
+    ]
+  },
+  "voice.hawk.tea": {
+    "subtitle": "subtitles.meridian_sounds.voice.hawk.tea",
+    "sounds": [
+      "meridian_sounds:voice/hawk/tea_a",
+      "meridian_sounds:voice/hawk/tea_b",
+      "meridian_sounds:voice/hawk/tea_c"
+    ]
+  },
+  "voice.hawk.food": {
+    "subtitle": "subtitles.meridian_sounds.voice.hawk.food",
+    "sounds": [
+      "meridian_sounds:voice/hawk/food_a",
+      "meridian_sounds:voice/hawk/food_b",
+      "meridian_sounds:voice/hawk/food_c",
+      "meridian_sounds:voice/hawk/food_d"
+    ]
+  },
+  "voice.greet.keeper": {
+    "subtitle": "subtitles.meridian_sounds.voice.greet.keeper",
+    "sounds": [
+      "meridian_sounds:voice/greet/keeper_a",
+      "meridian_sounds:voice/greet/keeper_b",
+      "meridian_sounds:voice/greet/keeper_c",
+      "meridian_sounds:voice/greet/keeper_d"
+    ]
+  },
+  "voice.guard.halt": {
+    "subtitle": "subtitles.meridian_sounds.voice.guard.halt",
+    "sounds": [
+      "meridian_sounds:voice/guard/halt_a",
+      "meridian_sounds:voice/guard/halt_b",
+      "meridian_sounds:voice/guard/halt_c",
+      "meridian_sounds:voice/guard/halt_d"
+    ]
+  },
+  "voice.crowd.cheer": {
+    "subtitle": "subtitles.meridian_sounds.voice.crowd.cheer",
+    "sounds": [
+      "meridian_sounds:voice/crowd/cheer_a",
+      "meridian_sounds:voice/crowd/cheer_b",
+      "meridian_sounds:voice/crowd/cheer_c",
+      "meridian_sounds:voice/crowd/cheer_d"
+    ]
+  },
+  "voice.kid.play": {
+    "subtitle": "subtitles.meridian_sounds.voice.kid.play",
+    "sounds": [
+      "meridian_sounds:voice/kid/play_a",
+      "meridian_sounds:voice/kid/play_b",
+      "meridian_sounds:voice/kid/play_c"
+    ]
+  },
+  "voice.monk.chant": {
+    "subtitle": "subtitles.meridian_sounds.voice.monk.chant",
+    "sounds": [
+      "meridian_sounds:voice/monk/chant_a",
+      "meridian_sounds:voice/monk/chant_b",
+      "meridian_sounds:voice/monk/chant_c"
+    ]
+  },
+  "voice.watch.night": {
+    "subtitle": "subtitles.meridian_sounds.voice.watch.night",
+    "sounds": [
+      "meridian_sounds:voice/watch/night_a",
+      "meridian_sounds:voice/watch/night_b"
+    ]
+  },
+  "voice.fight.shout": {
+    "subtitle": "subtitles.meridian_sounds.voice.fight.shout",
+    "sounds": [
+      "meridian_sounds:voice/fight/shout_a",
+      "meridian_sounds:voice/fight/shout_b",
+      "meridian_sounds:voice/fight/shout_c",
+      "meridian_sounds:voice/fight/shout_d",
+      "meridian_sounds:voice/fight/shout_e"
+    ]
   }
 }

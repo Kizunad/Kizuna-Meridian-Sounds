@@ -266,5 +266,15 @@
   "subtitles.meridian_sounds.wild.thunder": "Thunder",
   "subtitles.meridian_sounds.ambience.crowd": "Crowd murmurs",
   "subtitles.meridian_sounds.ambience.crickets": "Crickets at night",
-  "subtitles.meridian_sounds.ambience.cave.drip": "Water drips in a cave"
+  "subtitles.meridian_sounds.ambience.cave.drip": "Water drips in a cave",
+  "subtitles.meridian_sounds.voice.hawk.grinder": "Knife grinder calls out",
+  "subtitles.meridian_sounds.voice.hawk.tea": "Tea seller calls out",
+  "subtitles.meridian_sounds.voice.hawk.food": "Food seller calls out",
+  "subtitles.meridian_sounds.voice.greet.keeper": "Shopkeeper greets",
+  "subtitles.meridian_sounds.voice.guard.halt": "Guard shouts an order",
+  "subtitles.meridian_sounds.voice.crowd.cheer": "Onlookers cheer",
+  "subtitles.meridian_sounds.voice.kid.play": "Children play",
+  "subtitles.meridian_sounds.voice.monk.chant": "Monk chants",
+  "subtitles.meridian_sounds.voice.watch.night": "Night watchman calls",
+  "subtitles.meridian_sounds.voice.fight.shout": "Fighter shouts"
 }

@@ -266,5 +266,15 @@
   "subtitles.meridian_sounds.wild.thunder": "雷声",
   "subtitles.meridian_sounds.ambience.crowd": "人声嘈杂",
   "subtitles.meridian_sounds.ambience.crickets": "夜虫",
-  "subtitles.meridian_sounds.ambience.cave.drip": "洞中滴水"
+  "subtitles.meridian_sounds.ambience.cave.drip": "洞中滴水",
+  "subtitles.meridian_sounds.voice.hawk.grinder": "磨刀匠吆喝",
+  "subtitles.meridian_sounds.voice.hawk.tea": "茶摊叫卖",
+  "subtitles.meridian_sounds.voice.hawk.food": "吃食叫卖",
+  "subtitles.meridian_sounds.voice.greet.keeper": "掌柜招呼",
+  "subtitles.meridian_sounds.voice.guard.halt": "差人喝令",
+  "subtitles.meridian_sounds.voice.crowd.cheer": "围观叫好",
+  "subtitles.meridian_sounds.voice.kid.play": "孩童嬉闹",
+  "subtitles.meridian_sounds.voice.monk.chant": "和尚念经",
+  "subtitles.meridian_sounds.voice.watch.night": "更夫报更",
+  "subtitles.meridian_sounds.voice.fight.shout": "出招喝声"
 }
