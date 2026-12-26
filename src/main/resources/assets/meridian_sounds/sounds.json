@@ -1854,6 +1854,78 @@
       "meridian_sounds:ui/study/done_b"
     ]
   },
+  "trap.plate.click": {
+    "subtitle": "subtitles.meridian_sounds.trap.plate.click",
+    "sounds": [
+      "meridian_sounds:trap/plate/click_a",
+      "meridian_sounds:trap/plate/click_b",
+      "meridian_sounds:trap/plate/click_c"
+    ]
+  },
+  "trap.pit.creak": {
+    "subtitle": "subtitles.meridian_sounds.trap.pit.creak",
+    "sounds": [
+      "meridian_sounds:trap/pit/creak_a",
+      "meridian_sounds:trap/pit/creak_b",
+      "meridian_sounds:trap/pit/creak_c"
+    ]
+  },
+  "trap.pit.swing": {
+    "subtitle": "subtitles.meridian_sounds.trap.pit.swing",
+    "sounds": [
+      "meridian_sounds:trap/pit/swing_a",
+      "meridian_sounds:trap/pit/swing_b",
+      "meridian_sounds:trap/pit/swing_c"
+    ]
+  },
+  "trap.ceiling.grit": {
+    "subtitle": "subtitles.meridian_sounds.trap.ceiling.grit",
+    "sounds": [
+      "meridian_sounds:trap/ceiling/grit_a",
+      "meridian_sounds:trap/ceiling/grit_b",
+      "meridian_sounds:trap/ceiling/grit_c"
+    ]
+  },
+  "trap.ceiling.crush": {
+    "subtitle": "subtitles.meridian_sounds.trap.ceiling.crush",
+    "sounds": [
+      "meridian_sounds:trap/ceiling/crush_a",
+      "meridian_sounds:trap/ceiling/crush_b",
+      "meridian_sounds:trap/ceiling/crush_c"
+    ]
+  },
+  "trap.lever.pull": {
+    "subtitle": "subtitles.meridian_sounds.trap.lever.pull",
+    "sounds": [
+      "meridian_sounds:trap/lever/pull_a",
+      "meridian_sounds:trap/lever/pull_b",
+      "meridian_sounds:trap/lever/pull_c"
+    ]
+  },
+  "trap.lever.back": {
+    "subtitle": "subtitles.meridian_sounds.trap.lever.back",
+    "sounds": [
+      "meridian_sounds:trap/lever/back_a",
+      "meridian_sounds:trap/lever/back_b",
+      "meridian_sounds:trap/lever/back_c"
+    ]
+  },
+  "trap.door.sink": {
+    "subtitle": "subtitles.meridian_sounds.trap.door.sink",
+    "sounds": [
+      "meridian_sounds:trap/door/sink_a",
+      "meridian_sounds:trap/door/sink_b"
+    ]
+  },
+  "trap.disarm.work": {
+    "subtitle": "subtitles.meridian_sounds.trap.disarm.work",
+    "sounds": [
+      "meridian_sounds:trap/disarm/work_a",
+      "meridian_sounds:trap/disarm/work_b",
+      "meridian_sounds:trap/disarm/work_c",
+      "meridian_sounds:trap/disarm/work_d"
+    ]
+  },
   "voice.hurt.male": {
     "subtitle": "subtitles.meridian_sounds.voice.hurt.male",
     "sounds": [

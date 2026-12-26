@@ -2426,6 +2426,113 @@ def _(r, v):
     return put(x, puff(r, .8, 1, True, .3), .1, .12)
 
 
+# ---------- 古墓机关 ----------
+SLAB = np.array([1, 1.37, 1.93, 2.71, 3.6])
+
+
+def slab(r, f, ring=.06, g=1.0):
+    """整块石板受力：低、闷，共振收得快。"""
+    return g * (modes(r, .5, f * SLAB, [ring, ring * .7, ring * .5, ring * .3, ring * .2], [1, .7, .5, .3, .2]) + 1.2 * tick(r, .5, .012, f * 3.2, 1.0))
+
+
+def grind(r, dur, fc, env, rate=70, depth=1.0):
+    """石头磨石头：低频带噪声，粗糙度按重尾起伏。env(t) 为力度。"""
+    return rustle(r, tfnoise(r, dur, lambda t, f: (band(f, fc, .8) + .45 * band(f, fc * 5, .7)) * env(t)), rate, depth)
+
+
+def rubble(r, dur, n, lo, hi, a=1.1, b=2.6):
+    """碎石滚开：一颗颗石子，越往后越稀越轻。"""
+    x = silence(dur + .2)
+    for _ in range(n):
+        k = r.beta(a, b); put(x, pebble(r, r.uniform(lo, hi)), dur * k, r.uniform(.15, .9) * (1 - .75 * k))
+    return x
+
+
+@event('trap.plate.click', 3, '脚下机括一响', 'Pressure plate clicks', '踩中墓砖，机关将发')
+def _(r, v):
+    x = silence(.32); at = pick(v, .055, .045, .065)
+    put(x, slab(r, pick(v, 210, 190, 235), .025, .35), 0)                       # 砖一沉
+    put(x, copper(r, .2, pick(v, 2150, 1950, 2400), .035), at, .55)             # 墙里铜机括
+    put(x, tick(r, .03, .0022, 3400), at, 2.4)
+    return put(x, tick(r, .02, .0015, 4600), at + .028, .9)
+
+
+@event('trap.pit.creak', 3, '石板下轴承吃力', 'Pit axle groans', '翻板将翻')
+def _(r, v):
+    d = pick(v, .32, .36, .29)
+    x = creak(r, d, pick(v, 34, 29, 40), pick(v, 52, 44, 60), [pick(v, 185, 165, 205), 390, 720], .06)
+    x = lpf(x, 1100) * np.sin(np.pi * np.linspace(0, 1, len(x))) ** .5
+    return put(x / (np.abs(x).max() + 1e-9), slab(r, 120, .05, .3), .02, .6)
+
+
+@event('trap.pit.swing', 3, '石板翻转', 'Pit slab swings over', '翻板翻过去')
+def _(r, v):
+    x = silence(1.0); at = pick(v, .42, .47, .38)
+    put(x, level(grind(r, at, 240, lambda t: (t / at) ** .7 * np.minimum(1, (at - t) / .03)), .10), 0)
+    put(x, level(creak(r, at, 26, pick(v, 70, 62, 80), [310, 640, 1180], .05), .05), 0)       # 铁轴
+    put(x, slab(r, pick(v, 105, 95, 118), .10, .9), at)
+    put(x, thump(r, .35, 120, 52, .09), at, .7)
+    return room(r, put(x, slab(r, pick(v, 150, 135, 165), .06, .35), at + pick(v, .13, .15, .11)), .14, .16)
+
+
+@event('trap.ceiling.grit', 3, '头顶落灰', 'Grit trickles down', '塌顶将落')
+def _(r, v):
+    d = pick(v, .85, .95, .78)
+    x = level(rustle(r, tfnoise(r, d, lambda t, f: band(f, 4300, .8) * bell(t, .22, .1, .28)), 130, 1.1), .045)
+    return put(x, level(rubble(r, d - .2, pick(v, 26, 32, 22), 2600, 6200, 1.4, 1.8), .05), 0)
+
+
+@event('trap.ceiling.crush', 3, '石块砸落', 'Stones crash down', '塌顶砸在地上')
+def _(r, v):
+    x = silence(1.75)
+    for k, (t, f) in enumerate(zip(pick(v, (0, .09, .21), (0, .13, .2, .31), (0, .06, .24)), (88, 124, 104, 150))):
+        g = 1 - .2 * k
+        put(x, slab(r, f * r.uniform(.92, 1.08), .10, .9 * g), t)
+        put(x, thump(r, .4, 135, 46, .11), t, .8 * g)
+        put(x, cracks(r, .25, 9, 1500), t, .5 * g)
+    put(x, level(grind(r, .9, 420, lambda t: np.exp(-t / .25)), .05), .05)
+    return room(r, put(x, rubble(r, 1.35, pick(v, 34, 40, 30), 1200, 3800, 1.3, 2.0), .22, 1.1), .16, .15)
+
+
+@event('trap.lever.pull', 3, '铜拉杆扳到底', 'Bronze lever drops home', '扳下墓里的拉杆')
+def _(r, v):
+    x = silence(.62); at = pick(v, .27, .31, .24)
+    for i in range(5):                                                         # 棘齿一格格过去
+        put(x, tick(r, .03, .003, 2300 + 120 * i, .7), at * (i + .4) / 5.4, .5 + .1 * i)
+    put(x, copper(r, .34, pick(v, 760, 690, 830), .09), at, .8)
+    put(x, tick(r, .05, .006, 1300), at, 2.4)
+    return room(r, put(x, slab(r, 170, .04, .4), at))
+
+
+@event('trap.lever.back', 3, '拉杆弹回', 'Lever springs back', '拉杆自己回位')
+def _(r, v):
+    x = silence(.46); f = pick(v, 980, 900, 1070)
+    d = .24; t = tt(d)                                                         # 弹簧松开：音高往下走的细颤
+    put(x, np.sin(2 * np.pi * np.cumsum(520 - 900 * t) / FS) * (1 + .6 * np.sin(2 * np.pi * 47 * t)) * np.exp(-t / .07), 0, .16)
+    put(x, tick(r, .03, .003, 2600), 0, .8)
+    return room(r, put(put(x, copper(r, .22, f, .05), .15, .45), tick(r, .04, .004, 1900), .15, 1.1))
+
+
+@event('trap.door.sink', 2, '石门沉入地下', 'Stone door sinks away', '暗门打开')
+def _(r, v):
+    d = pick(v, 1.3, 1.42); x = silence(d + .45)
+    put(x, slab(r, 130, .05, .4), 0)
+    put(x, level(grind(r, d, pick(v, 300, 265), lambda t: np.minimum(1, t / .12) * np.minimum(1, (d - t) / .04), 42, 1.1), .24), .03)
+    put(x, level(creak(r, d, 15, 24, [230, 510, 940], .09), .035), .03)          # 两边墙的涩劲
+    put(x, slab(r, pick(v, 78, 72), .13, 1.0), d)
+    put(x, thump(r, .4, 100, 40, .12), d, .9)
+    return room(r, put(x, rubble(r, .3, 8, 2200, 4600), d + .03, .2), .18, .16)
+
+
+@event('trap.disarm.work', 4, '指间拨弄铜片', 'Fiddling with bronze works', '拆机关，每 0.8 秒一次')
+def _(r, v):
+    d = .42; x = silence(d + .05); f = pick(v, 3100, 2750, 3500, 2900)
+    for a, l in pick(v, ((0, .13), (.2, .16)), ((.02, .24),), ((0, .08), (.12, .08), (.25, .12)), ((0, .17), (.27, .09))):
+        put(x, level(rustle(r, tfnoise(r, l, lambda t, g: band(g, f, .35) * np.sin(np.pi * np.clip(t / l, 0, 1))), 260, 1.1), .06), a)
+        put(x, tick(r, .02, .0018, f * 1.3), a + l * .9, .55)
+    return put(x, copper(r, .15, f * .8, .025), pick(v, .34, .27, .36, .18), .22)
+
+
 def files():
     return [(n, i) for n, e in EVENTS.items() for i in range(e['n'])]
 

@@ -657,6 +657,33 @@
 | ui/goal/revealed_b.ogg | tools/synth.py（ui.goal.revealed，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
 | ui/study/done_a.ogg | tools/synth.py（ui.study.done，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
 | ui/study/done_b.ogg | tools/synth.py（ui.study.done，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/plate/click_a.ogg | tools/synth.py（trap.plate.click，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/plate/click_b.ogg | tools/synth.py（trap.plate.click，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/plate/click_c.ogg | tools/synth.py（trap.plate.click，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/pit/creak_a.ogg | tools/synth.py（trap.pit.creak，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/pit/creak_b.ogg | tools/synth.py（trap.pit.creak，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/pit/creak_c.ogg | tools/synth.py（trap.pit.creak，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/pit/swing_a.ogg | tools/synth.py（trap.pit.swing，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/pit/swing_b.ogg | tools/synth.py（trap.pit.swing，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/pit/swing_c.ogg | tools/synth.py（trap.pit.swing，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/ceiling/grit_a.ogg | tools/synth.py（trap.ceiling.grit，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/ceiling/grit_b.ogg | tools/synth.py（trap.ceiling.grit，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/ceiling/grit_c.ogg | tools/synth.py（trap.ceiling.grit，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/ceiling/crush_a.ogg | tools/synth.py（trap.ceiling.crush，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/ceiling/crush_b.ogg | tools/synth.py（trap.ceiling.crush，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/ceiling/crush_c.ogg | tools/synth.py（trap.ceiling.crush，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/lever/pull_a.ogg | tools/synth.py（trap.lever.pull，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/lever/pull_b.ogg | tools/synth.py（trap.lever.pull，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/lever/pull_c.ogg | tools/synth.py（trap.lever.pull，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/lever/back_a.ogg | tools/synth.py（trap.lever.back，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/lever/back_b.ogg | tools/synth.py（trap.lever.back，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/lever/back_c.ogg | tools/synth.py（trap.lever.back，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/door/sink_a.ogg | tools/synth.py（trap.door.sink，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/door/sink_b.ogg | tools/synth.py（trap.door.sink，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/disarm/work_a.ogg | tools/synth.py（trap.disarm.work，变体 1） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/disarm/work_b.ogg | tools/synth.py（trap.disarm.work，变体 2） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/disarm/work_c.ogg | tools/synth.py（trap.disarm.work，变体 3） | 本项目 | 自制合成，未用任何外部素材 |
+| trap/disarm/work_d.ogg | tools/synth.py（trap.disarm.work，变体 4） | 本项目 | 自制合成，未用任何外部素材 |
 | voice/hurt/male_a.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 001 开头 | EmoPreben | CC0；截 0–0.5 秒，高通 60 Hz，规整响度 |
 | voice/hurt/male_b.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 002 开头 | EmoPreben | CC0；截 0–0.57 秒，高通 60 Hz，规整响度 |
 | voice/hurt/male_c.ogg | [Pain sounds by EmoPreben](https://opengameart.org/content/pain-sounds-by-emopreben)，文件名以 004 开头 | EmoPreben | CC0；截 0.1–0.63 秒，高通 60 Hz，规整响度 |

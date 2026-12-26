@@ -238,6 +238,15 @@ ui.lots.settle
 ui.goal.done
 ui.goal.revealed
 ui.study.done
+trap.plate.click
+trap.pit.creak
+trap.pit.swing
+trap.ceiling.grit
+trap.ceiling.crush
+trap.lever.pull
+trap.lever.back
+trap.door.sink
+trap.disarm.work
 voice.hurt.male
 voice.hurt.female
 voice.strain.male

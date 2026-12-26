@@ -19,7 +19,8 @@ FILL = {'body.choke', 'weapon.whetstone.done', 'weapon.whetstone.slip', 'weapon.
         'ui.incense.plant', 'ui.lots.settle', 'ui.goal.done', 'ui.goal.revealed', 'ui.study.done'}
 SHORT = {'form.taiji.great_star', 'form.taiji.close_sword', 'form.wayfarer.arrow_rain', 'form.basic.stone_lock_lift', 'form.basic.sand_palm', 'form.brewing.stir',
          'form.door_breaker.ram_hit', 'ui.goal.done'}
-PICK = {'voice0': ('人声·短片', '16-人声短片', lambda n: n in TTSV and n.split('.')[1] not in ('monk', 'watch'), 1),
+PICK = {'trap0': ('古墓机关', '18-古墓机关', lambda n: n.startswith('trap.'), 4),
+        'voice0': ('人声·短片', '16-人声短片', lambda n: n in TTSV and n.split('.')[1] not in ('monk', 'watch'), 1),
         'voice1': ('人声·全部', '16-人声全部', lambda n: n in TTSV, 9),
         'divine1': ('神兵·前四把', '12-神兵前四把', lambda n: n.startswith('divine.') and n.split('.')[1] in FIRST, 9),      # 按条件挑事件；末位是每个事件最多放几个变体
         'divine2': ('神兵·后十件', '13-神兵后十件', lambda n: n.startswith('divine.') and n.split('.')[1] not in FIRST, 9),
